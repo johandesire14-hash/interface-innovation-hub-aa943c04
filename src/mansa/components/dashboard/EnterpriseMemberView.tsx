@@ -3855,19 +3855,10 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
+                    {!isCompanyOwner && Number(offer.affiliateCommissionRate || 0) > 0 && (
                     <button
                       type="button"
                       onClick={() => {
-                        if (isCompanyOwner) {
-                          setAffiliateLinkError("Le créateur ne peut pas s’affilier à sa propre offre.");
-                          setIsAffiliateSharePageOpen(true);
-                          return;
-                        }
-                        if (Number(offer.affiliateCommissionRate || 0) <= 0) {
-                          setAffiliateLinkError("Le créateur n’a pas activé l’affiliation pour ce produit.");
-                          setIsAffiliateSharePageOpen(true);
-                          return;
-                        }
                         void handleOpenAffiliateSharePage(offer);
                       }}
                       disabled={isCreatingAffiliateLink}
@@ -3877,6 +3868,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                     >
                       <Share2 className="size-4" />
                     </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => setSelectedProductDetailOffer(null)}
