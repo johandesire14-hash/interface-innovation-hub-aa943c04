@@ -267,7 +267,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     }
     const rate = Number(offer.affiliateCommissionRate || 0);
     if (rate <= 0) {
-      setAffiliateLinkError("Le créateur n’a pas activé l’affiliation pour ce produit.");
+      setIsAffiliateSharePageOpen(false);
       return;
     }
     setIsCreatingAffiliateLink(true);
@@ -2054,7 +2054,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       const data = await resp.json();
       if (!resp.ok || !data.authorized) {
         setAccessDeniedToast(
-          data.error || "Accès non autorisé : ce canal Telegram requiert l'offre correspondante.",
+          "Le lien n’a pas pu être ouvert. Réessayez.",
         );
         setTimeout(() => setAccessDeniedToast(null), 5000);
         return;
@@ -2132,7 +2132,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       const data = await resp.json();
       if (!resp.ok || !data.authorized) {
         setAccessDeniedToast(
-          data.error || "Accès non autorisé : ce serveur Discord requiert l'offre correspondante.",
+          "Le lien n’a pas pu être ouvert. Réessayez.",
         );
         setTimeout(() => setAccessDeniedToast(null), 5000);
         return;
@@ -3562,9 +3562,6 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                     <h2 className="text-base font-bold text-white flex items-center gap-2">
                       <TelegramIcon className="size-5" /> Vos accès Telegram
                     </h2>
-                    <p className="mt-1 text-xs text-zinc-400">
-                      Seuls les canaux inclus dans vos offres sont visibles ici.
-                    </p>
                   </div>
                   {authorizedTelegramChannels.length === 0 ? (
                     <div className="rounded-2xl border border-white/10 bg-[#111318] p-6 text-center text-xs text-zinc-400">
@@ -3720,9 +3717,6 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                     <h2 className="text-base font-bold text-white flex items-center gap-2">
                       <DiscordIcon className="size-5" /> Vos accès Discord
                     </h2>
-                    <p className="mt-1 text-xs text-zinc-400">
-                      Seuls les serveurs inclus dans vos offres sont visibles ici.
-                    </p>
                   </div>
                   {authorizedDiscordChannels.length === 0 ? (
                     <div className="rounded-2xl border border-white/10 bg-[#111318] p-6 text-center text-xs text-zinc-400">

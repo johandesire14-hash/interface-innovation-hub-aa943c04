@@ -41,3 +41,6 @@ use the editor.
 - **Mobile UX and typography:** Follow the mobile usability and typographic recommendations supplied by the user. Preserve readable type hierarchy and spacing on small screens; make controls and forms touch-friendly; prevent horizontal overflow; allow long labels and filenames to remain legible; and ensure tabs or dense content can be navigated on narrow viewports. Keep keyboard behavior appropriate for the input (including numeric OTP fields) and support expected keyboard submission for messaging forms.
 - **Preview:** Keep the project's Vite preview hostname explicitly allowed in `vite.config.ts` when that hostname is in use, and verify the preview URL returns a successful HTTP response after starting the development server.
 - **Delivery:** For requested GitHub updates, push the intended changes to `origin/main` and verify that the local `HEAD` and `origin/main` resolve to the same commit. Do not include unrelated generated or temporary files in the change.
+
+## UI copy
+- Never render "you can't / not allowed / reserved to / only X can" restriction text. Hide or omit the action for users it doesn't apply to; keep permission checks silent in logic and services. Why: the owner finds such messages confusing and unwanted. Genuine failure messages ("couldn't load, retry") are fine.

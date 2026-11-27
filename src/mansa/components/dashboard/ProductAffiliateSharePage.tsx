@@ -205,12 +205,12 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
           prévue par le créateur, selon les conditions du programme.
         </p>
 
-        {!affiliateUrl && (
+        {!affiliateUrl && (linkError || isCreatingLink) && (
           <p
             role={linkError ? "alert" : "status"}
             className={`mt-7 w-full rounded-xl border p-4 text-sm ${linkError ? "border-rose-400/20 bg-rose-400/10 text-rose-200" : "border-white/10 bg-white/[0.04] text-zinc-300"}`}
           >
-            {linkError || (isCreatingLink ? "Création de votre lien affilié…" : "Le lien affilié n’est pas disponible pour ce produit.")}
+            {linkError || "Création de votre lien affilié…"}
           </p>
         )}
 
