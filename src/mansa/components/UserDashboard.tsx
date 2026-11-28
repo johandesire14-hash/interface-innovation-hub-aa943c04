@@ -2255,7 +2255,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                       <span>{lang === "fr" ? "Découvrir" : "Discover"}</span>
                     </button>
 
-                    {/* Affiliés */}
+                    {/* Parrainage personnel */}
                     <button
                       onClick={() => switchTab("affilies")}
                       className={`w-full flex items-center justify-between px-3 py-2 rounded-lg transition-colors cursor-pointer ${
@@ -2271,7 +2271,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                             activeNav === "affilies" ? "text-white" : "text-zinc-200 font-semibold"
                           }
                         >
-                          {lang === "fr" ? "Affiliés" : "Affiliates"}
+                          {lang === "fr" ? "Parrainage" : "Referrals"}
                         </span>
                       </div>
                       <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#0055ff]/20 text-[#6699ff]">
@@ -2449,7 +2449,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                       </span>
                     </div>
 
-                    {/* Affiliés */}
+                    {/* Parrains de l’entreprise */}
                     <button
                       onClick={() => switchTab("affilies")}
                       className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg transition-colors cursor-pointer ${
@@ -2459,7 +2459,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                       }`}
                     >
                       <Share2 className="size-4 text-zinc-300" />
-                      <span>{lang === "fr" ? "Affiliés (Vendeur)" : "Affiliates (Seller)"}</span>
+                      <span>{lang === "fr" ? "Parrains" : "Referrers"}</span>
                     </button>
                   </nav>
                 )}
@@ -2685,7 +2685,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           <span>{lang === "fr" ? "Découvrir" : "Discover"}</span>
                         </button>
 
-                        {/* Affiliés */}
+                        {/* Parrainage personnel */}
                         <button
                           onClick={() => switchTab("affilies")}
                           className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors cursor-pointer min-h-[44px] ${
@@ -2703,7 +2703,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                   : "text-zinc-200 font-semibold"
                               }
                             >
-                              {lang === "fr" ? "Affiliés" : "Affiliates"}
+                              {lang === "fr" ? "Parrainage" : "Referrals"}
                             </span>
                           </div>
 
@@ -2884,7 +2884,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                         >
                           <Share2 className="size-4 text-zinc-300" />
                           <span>
-                            {lang === "fr" ? "Affiliés (Vendeur)" : "Affiliates (Seller)"}
+                            {lang === "fr" ? "Parrains" : "Referrers"}
                           </span>
                         </button>
                       </nav>
@@ -4094,7 +4094,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 </React.Suspense>
               ))}
 
-            {/* VIEW: AFFILIÉS */}
+            {/* VIEW: PARRAINAGE */}
             {activeNav === "affilies" &&
               (isTabLoading ? (
                 <div className="max-w-7xl mx-auto space-y-5">

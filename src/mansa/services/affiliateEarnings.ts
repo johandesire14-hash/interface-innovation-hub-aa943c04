@@ -51,7 +51,7 @@ export function summarizeByAffiliate(
     const id = row.link.affiliateUid;
     const current = map.get(id) ?? {
       affiliateUid: id,
-      affiliateName: names[id] || "Affilié",
+      affiliateName: names[id] || "Parrain",
       links: 0,
       sales: 0,
       revenue: 0,

@@ -56,7 +56,7 @@ describe("AffiliatesView", () => {
     expect(screen.getByTestId("accepted-rate")).toHaveTextContent("12.75 %");
     expect(screen.getByText(/n’employez pas de pratiques trompeuses/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/Les ventes et commissions associées ne sont pas suivies pour le moment/i),
+      screen.getByText(/une commission est comptabilisée uniquement lorsqu’un achat confirmé lui est attribué/i),
     ).toBeInTheDocument();
     expect(screen.queryByText(/Firebase|Firestore|backend|webhook|dépôt|UID/i)).not.toBeInTheDocument();
     const acceptButton = screen.getByRole("button", {
@@ -75,8 +75,8 @@ describe("AffiliatesView", () => {
         eligibleProduct,
       ),
     );
-    expect(await screen.findByText(/Lien affilié créé/i)).toBeInTheDocument();
-    expect(screen.getByRole("textbox", { name: "Votre lien affilié" })).toHaveValue(
+    expect(await screen.findByText(/Lien de parrainage créé/i)).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Votre lien de parrainage" })).toHaveValue(
       "/affiliate/QmFzZTY0VXJsU2VjdXJlVG9rZW4xMjM0",
     );
     expect(screen.getByText(/Vous pouvez le copier et le partager avec votre audience/i)).toBeInTheDocument();
@@ -108,10 +108,10 @@ describe("AffiliatesView", () => {
     render(<AffiliatesView />);
 
     expect(
-      await screen.findByRole("heading", { name: "Aucun programme d’affiliation disponible" }),
+      await screen.findByRole("heading", { name: "Aucun programme de parrainage disponible" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/aucun produit actif proposé par un autre créateur avec un taux d’affiliation valide/i),
+        screen.getByText(/aucun produit actif proposé par un autre créateur avec une commission de parrainage valide/i),
     ).toBeInTheDocument();
     expect(getAffiliateEligibleProductsMock).toHaveBeenCalledTimes(1);
 

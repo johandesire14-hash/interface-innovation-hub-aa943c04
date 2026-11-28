@@ -68,10 +68,10 @@ export function CreatorAffiliateManagement({
           Instructions
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Ajoute des instructions claires pour guider les affiliés dans la promotion de ton offre.
+          Ajoute des instructions claires pour guider les parrains dans la promotion de ton offre.
         </p>
         <label htmlFor="affiliate-instructions" className="sr-only">
-          Instructions pour les affiliés
+          Instructions pour les parrains
         </label>
         <textarea
           id="affiliate-instructions"
@@ -91,7 +91,7 @@ export function CreatorAffiliateManagement({
           Commission
         </h2>
         <p className="mb-4 text-sm text-muted-foreground">
-          Modifie le taux de chaque produit directement ici. Un taux de 0 % désactive son programme d’affiliation.
+          Modifie la commission de chaque produit directement ici. Une commission de 0 % désactive son programme de parrainage.
         </p>
         <AffiliateTable
           columns={["Offre", "Statut", "Commission sur le produit"]}

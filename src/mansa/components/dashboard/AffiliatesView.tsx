@@ -203,7 +203,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
     return (
       <main
         className="min-h-screen pb-16 text-white"
-        aria-label="Conditions du programme d’affiliation"
+        aria-label="Conditions du programme de parrainage"
       >
         <button
           type="button"
@@ -255,7 +255,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                 pratiques trompeuses, de spam ou de promesses non autorisées.
               </li>
               <li>
-                Indiquez clairement à votre audience que vous partagez un lien affilié lorsque la
+                Indiquez clairement à votre audience que vous partagez un lien de parrainage lorsque la
                 loi ou les règles de la plateforme l’exigent.
               </li>
               <li>
@@ -266,8 +266,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
             <div className="flex gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] p-4 text-amber-100">
               <AlertTriangle className="mt-0.5 size-5 shrink-0" />
               <p className="text-xs leading-relaxed">
-                Le lien identifie l’affilié, mais ne confirme pas une vente. Les ventes et commissions
-                associées ne sont pas suivies pour le moment.
+                Le lien identifie le parrain; une commission est comptabilisée uniquement lorsqu’un achat confirmé lui est attribué.
               </p>
             </div>
           </div>
@@ -315,7 +314,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
               role="status"
             >
               <div className="flex items-center gap-2 font-semibold text-emerald-200">
-                <ShieldCheck className="size-5" /> Lien affilié créé
+                <ShieldCheck className="size-5" /> Lien de parrainage créé
               </div>
               <p className="mt-2 text-xs leading-relaxed text-zinc-300">
                 Votre lien est associé à votre compte et au produit sélectionné. Vous pouvez le
@@ -325,7 +324,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                 <input
                   readOnly
                   value={publicAffiliateUrl(createdLink.code)}
-                  aria-label="Votre lien affilié"
+                  aria-label="Votre lien de parrainage"
                   className="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/30 px-3 py-2 font-mono text-xs text-zinc-200"
                 />
                 <button
@@ -368,9 +367,9 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
       )}
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight">Affiliés</h1>
+          <h1 className="text-xl font-bold tracking-tight">Parrainage</h1>
           <p className="mt-1 text-sm text-zinc-400">
-            Découvrez les produits actifs dont le créateur a activé un taux d’affiliation.
+            Découvrez les produits actifs proposés au parrainage par leur créateur.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -388,7 +387,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
           role="alert"
           className="mt-5 rounded-xl border border-amber-400/20 bg-amber-400/10 p-4 text-sm text-amber-100"
         >
-          Connectez-vous à votre compte pour consulter et créer des liens affiliés.
+          Connectez-vous à votre compte pour consulter et créer vos liens de parrainage.
         </p>
       )}
       {loadError && (
@@ -401,11 +400,11 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
       )}
       <Tabs defaultValue="revenue" className="mt-5">
         <TabsList className="h-auto w-full justify-start overflow-x-auto rounded-none border-b border-border bg-transparent p-0">
-          <TabsTrigger value="revenue" className={affiliateTab}>Revenu</TabsTrigger>
+          <TabsTrigger value="revenue" className={affiliateTab}>Revenus</TabsTrigger>
           <TabsTrigger value="history" className={affiliateTab}>Historique</TabsTrigger>
         </TabsList>
         <TabsContent value="revenue">
-      {!loading && !loadError && <PersonalAffiliateRevenue performance={myPerformance} products={products} currency={currency} {...(demo?.companyNames ? { companyNames: demo.companyNames } : {})} />}
+      {!loading && !loadError && <PersonalAffiliateRevenue performance={myPerformance} products={products} links={links} invitations={invitations} currency={currency} {...(demo?.companyNames ? { companyNames: demo.companyNames } : {})} />}
       <section className="mt-6" aria-labelledby="affiliate-products-heading">
         <h2 id="affiliate-products-heading" className="mb-3 text-base font-bold">
           Produits disponibles
@@ -424,11 +423,11 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                 <Link2 className="size-5" />
               </div>
               <h3 className="mt-3 font-semibold text-zinc-100">
-                Aucun programme d’affiliation disponible
+          Aucun programme de parrainage disponible
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
                 Le catalogue ne contient actuellement aucun produit actif proposé par un autre
-                créateur avec un taux d’affiliation valide. Revenez plus tard ou actualisez pour
+                créateur avec une commission de parrainage valide. Revenez plus tard ou actualisez pour
                 vérifier les nouveaux programmes.
               </p>
               <button
@@ -478,7 +477,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                       </p>
                     )}
                     <p className="mt-3 text-xs leading-relaxed text-zinc-300">
-                      Deviens affilié et gagne l’argent sur ta commission.
+                      Deviens parrain et gagne une commission sur les ventes apportées.
                     </p>
                     {existingLink && (
                       <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -521,11 +520,11 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
       </section>
       <section className="mt-9" aria-labelledby="affiliate-links-heading">
         <h2 id="affiliate-links-heading" className="mb-1 text-base font-bold">
-          Mes liens affiliés
+          Mes liens parrainés
         </h2>
         <p className="mb-3 text-xs leading-relaxed text-zinc-400">
-          Vos liens sont associés à votre compte. Les vues, ventes et commissions ne sont pas suivies
-          pour le moment.
+          Tous vos liens de parrainage sont associés à votre compte; les achats attribués et vos
+          gains confirmés apparaissent dans l’onglet Revenus.
         </p>
         {copyError && (
           <p
@@ -552,8 +551,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                     <p className="font-semibold">{link.productName}</p>
                     <p className="mt-1 font-mono text-xs text-zinc-400">{url}</p>
                     <p className="mt-1 text-xs text-emerald-300">
-                      Taux accepté : {percentLabel(link.commissionRate)} · aucune commission
-                      enregistrée pour le moment
+                      Commission acceptée : {percentLabel(link.commissionRate)} · {myPerformance.find((row) => row.link.id === link.id)?.sales ?? 0} achat(s) confirmé(s)
                     </p>
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-2">
