@@ -38,6 +38,7 @@ import { AffiliateHistory } from "./AffiliateHistory";
 import { PersonalAffiliateRevenue } from "./PersonalAffiliateRevenue";
 import { matchesAffiliateSale } from "./affiliatePresentation";
 import { UserProfileLink } from "../common/UserProfileLink";
+import { ProductAffiliateSharePage } from "./ProductAffiliateSharePage";
 
 interface AffiliatesViewProps {
   lang?: "fr" | "en";
@@ -93,6 +94,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
   const [createdLink, setCreatedLink] = useState<AffiliateLink | null>(null);
   const [copiedUrl, setCopiedUrl] = useState("");
   const [copyError, setCopyError] = useState("");
+  const [sharedLink, setSharedLink] = useState<AffiliateLink | null>(null);
   const [invitations, setInvitations] = useState<AffiliateInvitation[]>([]);
   const [showInvitationHistory, setShowInvitationHistory] = useState(false);
   const activeCurrency = (currency as CurrencyCode) || "XOF";
@@ -194,17 +196,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
   };
 
   const shareUrl = async (link: AffiliateLink) => {
-    const url = publicAffiliateUrl(link.code);
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: link.productName, text: `Découvre ${link.productName}`, url });
-        return;
-      } catch {
-        // L’utilisateur peut avoir annulé le partage : on ne montre pas d’erreur.
-        return;
-      }
-    }
-    await copyUrl(url);
+    setSharedLink(link);
   };
 
   if (selectedProduct) {
@@ -366,6 +358,14 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
 
   return (
     <main className="min-h-screen pb-16 text-white">
+      {sharedLink && (
+        <ProductAffiliateSharePage
+          productName={sharedLink.productName}
+          affiliateUrl={publicAffiliateUrl(sharedLink.code)}
+          affiliateUid={affiliateUid}
+          onBack={() => setSharedLink(null)}
+        />
+      )}
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
         <div>
           <h1 className="text-xl font-bold tracking-tight">Affiliés</h1>

@@ -45,6 +45,7 @@ import { CurrencySelector } from "./dashboard/CurrencySelector";
 import { siteUrl } from "@/lib/site";
 import { getUserFacingErrorMessage } from "../utils/userFacingError";
 import { CheckoutPreviewModal } from "./dashboard/CheckoutPreviewModal";
+import { ProductShareButton } from "./dashboard/ProductShareButton";
 import { getStoredTelegramChannels, TelegramChannelItem } from "../utils/telegramStorage";
 import type { Company } from "../types";
 import { saveDigitalAsset } from "../utils/digitalAssetStorage";
@@ -1498,10 +1499,13 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                     <Star className="size-3 fill-amber-400" />
                     <span>4.9 / 5.0 (184 avis)</span>
                   </div>
-                  <button className="flex items-center gap-1 hover:text-white px-2 py-1 rounded bg-white/5 hover:bg-white/10 transition-colors cursor-pointer">
-                    <Share2 className="size-3.5" />
-                    <span>Partager</span>
-                  </button>
+                  <ProductShareButton
+                    productName={productName || effectiveCompanyName}
+                    isCompanyOwner={true}
+                    commissionRate={0}
+                    isCreatingLink={false}
+                    onAffiliateShare={async () => {}}
+                  />
                 </div>
               </div>
 

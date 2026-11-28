@@ -53,6 +53,8 @@ interface ProductAffiliateSharePageProps {
   productName: string;
   productImage?: string;
   affiliateUrl?: string;
+  publicUrl?: string;
+  shareMode?: "affiliate" | "ordinary";
   isCreatingLink?: boolean;
   linkError?: string;
   /** Signed-in user id, used to load that person's own invitation history. */
@@ -68,12 +70,16 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
   productName,
   productImage,
   affiliateUrl,
+  publicUrl,
+  shareMode = "affiliate",
   isCreatingLink = false,
   linkError = "",
   affiliateUid = "",
   currency = "XOF",
   onBack,
 }) => {
+  const isAffiliate = shareMode === "affiliate";
+  const url = isAffiliate ? affiliateUrl : publicUrl;
   const [copied, setCopied] = useState(false);
   const [email, setEmail] = useState("");
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -84,24 +90,24 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
   const [links, setLinks] = useState<AffiliateLink[]>([]);
 
   const copyLink = async () => {
-    if (!affiliateUrl) return;
+    if (!url) return;
     try {
-      await navigator.clipboard.writeText(affiliateUrl);
+      await navigator.clipboard.writeText(url);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.prompt("Copiez votre lien affilié :", affiliateUrl);
+      window.prompt(isAffiliate ? "Copiez votre lien affilié :" : "Copiez votre lien :", url);
     }
   };
 
   const share = async () => {
-    if (!affiliateUrl) return;
+    if (!url) return;
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({
           title: productName,
-          text: "Deviens affilié et gagne l’argent sur ta commission.",
-          url: affiliateUrl,
+          text: isAffiliate ? "Deviens affilié et gagne l’argent sur ta commission." : `Découvre ${productName}.`,
+          url,
         });
         return;
       } catch (error) {
@@ -142,9 +148,9 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
     }
   };
 
-  const message = affiliateUrl ? shareMessage(productName, affiliateUrl) : "";
+  const message = url ? (isAffiliate ? shareMessage(productName, url) : `Découvre ${productName} : ${url}`) : "";
   const encodedMessage = encodeURIComponent(message);
-  const encodedUrl = encodeURIComponent(affiliateUrl || "");
+  const encodedUrl = encodeURIComponent(url || "");
   const emailHref = email.trim()
     ? `mailto:${encodeURIComponent(email.trim())}?subject=${encodeURIComponent(`Découvre ${productName}`)}&body=${encodeURIComponent(message)}`
     : `mailto:?subject=${encodeURIComponent(`Découvre ${productName}`)}&body=${encodeURIComponent(message)}`;
@@ -164,7 +170,7 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
   return createPortal(
     <main
       className="fixed inset-0 z-[200] flex h-dvh shrink-0 flex-col overflow-y-auto overscroll-contain bg-[#191919] text-white"
-      aria-label="Partager le lien affilié"
+      aria-label={isAffiliate ? "Partager le lien affilié" : "Partager le lien"}
     >
       <header className="relative flex min-h-20 shrink-0 items-center justify-center border-b border-white/[0.06] px-16">
         <button
@@ -198,14 +204,16 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
         </div>
 
         <h2 className="mt-8 text-3xl font-bold leading-tight sm:text-4xl">
-          Deviens affilié et gagne l’argent sur ta commission.
+          {isAffiliate ? "Deviens affilié et gagne l’argent sur ta commission." : productName}
         </h2>
+        {isAffiliate && (
         <p className="mt-4 max-w-lg text-base leading-relaxed text-zinc-400">
           Partage ton lien personnel pour faire découvrir « {productName} » et toucher la commission
           prévue par le créateur, selon les conditions du programme.
         </p>
+        )}
 
-        {!affiliateUrl && (linkError || isCreatingLink) && (
+        {!url && (linkError || isCreatingLink) && (
           <p
             role={linkError ? "alert" : "status"}
             className={`mt-7 w-full rounded-xl border p-4 text-sm ${linkError ? "border-rose-400/20 bg-rose-400/10 text-rose-200" : "border-white/10 bg-white/[0.04] text-zinc-300"}`}
@@ -216,13 +224,13 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
 
         {(
           <>
-            <div className={`mt-8 w-full ${affiliateUrl ? "" : "pointer-events-none opacity-50"}`} aria-disabled={!affiliateUrl}>
+            <div className={`mt-8 w-full ${url ? "" : "pointer-events-none opacity-50"}`} aria-disabled={!url}>
               <button
                 type="button"
                 onClick={() => void share()}
                 className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl bg-white px-5 py-4 text-lg font-semibold text-[#191919] transition hover:bg-zinc-200"
               >
-                <Share2 className="size-6" /> Partager le lien affilié
+                <Share2 className="size-6" /> {isAffiliate ? "Partager le lien affilié" : "Partager le lien"}
               </button>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-5" aria-label="Partager sur les réseaux sociaux">
                 <a
@@ -284,7 +292,7 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
               <span className="h-px flex-1 bg-white/10" />
             </div>
             <form
-              aria-disabled={!affiliateUrl}
+              aria-disabled={!url}
               className="flex min-h-16 w-full items-center gap-2 rounded-2xl border border-white/[0.06] bg-white/[0.04] p-2"
               onSubmit={(event) => {
                 event.preventDefault();
@@ -303,14 +311,14 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
               />
               <button
                 type="submit"
-                disabled={!affiliateUrl}
+                disabled={!url}
                 className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#191919] hover:bg-zinc-200"
               >
                 <Send className="size-4" /> Envoyer
               </button>
             </form>
 
-            <button
+            {isAffiliate && <button
               type="button"
               onClick={() => void toggleHistory()}
               aria-expanded={historyOpen}
@@ -319,7 +327,7 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
             >
               <History className="size-4" /> Historique des invitations
               <ChevronRight className={`size-4 transition-transform ${historyOpen ? "rotate-90" : ""}`} />
-            </button>
+            </button>}
 
             {historyOpen && (
               <div
@@ -377,12 +385,12 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
               </div>
             )}
 
-            {affiliateUrl && (
+            {url && (
             <div className="mt-7 flex w-full items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] p-2">
               <input
                 readOnly
-                value={affiliateUrl}
-                aria-label="Lien affilié à copier"
+                value={url}
+                aria-label={isAffiliate ? "Lien affilié à copier" : "Lien à copier"}
                 className="min-w-0 flex-1 bg-transparent px-3 py-3 font-mono text-sm text-white outline-none"
                 onFocus={(event) => event.currentTarget.select()}
               />

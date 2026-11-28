@@ -33,7 +33,7 @@ use the editor.
 - Affiliate presentation uses shared table/history adapters; creator rows are restricted to the active company's exact offer IDs, and personal history requires attributable own links, to avoid cross-workspace totals.
 - Affiliate commission editing opens the existing offer editor; instructions remain a visibly unpublished draft until storage exists, to avoid claiming unsupported persistence.
 - Render optional profile media through ProfileImage and initialize branding fields empty; this prevents absent or broken images from creating synthetic profile visuals.
-- ProductShareButton separates ordinary page sharing from affiliate-link creation; this keeps sharing available without bypassing affiliate eligibility.
+- ProductShareButton opens the shared in-app sharing panel in ordinary mode or delegates eligible affiliate sharing; this avoids depending on native sharing permissions in embedded previews without bypassing affiliate eligibility.
 
 ## User-requested product and UX requirements
 

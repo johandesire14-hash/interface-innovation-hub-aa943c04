@@ -1,5 +1,10 @@
 # Images de profil et bannières
 
+# Partage (demande actuelle)
+
+- [ ] Rétablir l'ouverture du partage et vérifier les autres actions de partage et copie de liens.
+- [ ] Vérifier le parcours connecté — aucune session accessible dans cet environnement.
+
 - [x] Retirer les bannières et avatars automatiques et préserver les images choisies ; tests des images et du remplacement réussis.
 - [ ] Vérifier les pages connectées avec un compte réel — aucune session accessible dans cet environnement.
 

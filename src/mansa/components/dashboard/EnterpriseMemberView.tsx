@@ -140,6 +140,7 @@ import { getVisibleIncludedAppNames } from "../../utils/memberAppAccess";
 import { createOrGetAffiliateLink } from "../../services/affiliateService";
 import { siteUrl } from "@/lib/site";
 import { getUserFacingErrorMessage } from "../../utils/userFacingError";
+import { copySharedLink } from "../../utils/copySharedLink";
 import { fetchPublicCreatorProfileIdentity } from "../../services/supabaseProfileService";
 import type { PublicCreatorProfileIdentity } from "../../services/supabaseProfileService";
 import logoImg from "../../assets/images/afhub_logo_africa_1787956612844.webp";
@@ -2016,17 +2017,15 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     setTelegramFlowStep("telegram_gateway");
   };
 
-  const handleCopyLink = () => {
+  const handleCopyLink = async () => {
     if (selectedChannel?.inviteLink) {
-      navigator.clipboard.writeText(selectedChannel.inviteLink);
-      setCopiedLink(true);
+      setCopiedLink(await copySharedLink(selectedChannel.inviteLink));
       setTimeout(() => setCopiedLink(false), 2500);
     }
   };
 
-  const handleCopyShareLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopiedShareToast(true);
+  const handleCopyShareLink = async () => {
+    setCopiedShareToast(await copySharedLink(window.location.href));
     setTimeout(() => setCopiedShareToast(false), 2500);
   };
 
@@ -2095,17 +2094,15 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     setDiscordFlowStep("discord_gateway");
   };
 
-  const handleCopyDiscordLink = () => {
+  const handleCopyDiscordLink = async () => {
     if (selectedDiscordChannel?.inviteLink) {
-      navigator.clipboard.writeText(selectedDiscordChannel.inviteLink);
-      setCopiedDiscordLink(true);
+      setCopiedDiscordLink(await copySharedLink(selectedDiscordChannel.inviteLink));
       setTimeout(() => setCopiedDiscordLink(false), 2500);
     }
   };
 
-  const handleCopyDiscordShareLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopiedDiscordShareToast(true);
+  const handleCopyDiscordShareLink = async () => {
+    setCopiedDiscordShareToast(await copySharedLink(window.location.href));
     setTimeout(() => setCopiedDiscordShareToast(false), 2500);
   };
 
@@ -2917,9 +2914,9 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                           <div className="absolute right-0 top-full mt-2 w-52 rounded-xl bg-[#14161f] border border-white/10 shadow-2xl p-1.5 z-30 space-y-0.5 animate-in fade-in duration-150">
                             {/* Action 1 : COPIER LE LIEN */}
                             <button
-                              onClick={() => {
+                              onClick={async () => {
                                 const publicUrl = window.location.href;
-                                navigator.clipboard.writeText(publicUrl);
+                                await copySharedLink(publicUrl);
                                 setOptionsDropdownOpen(false);
                               }}
                               className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-zinc-200 hover:bg-white/10 hover:text-white transition-colors text-left cursor-pointer"
@@ -3304,17 +3301,13 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                               </button>
                             </div>
 
-                            <button
-                              onClick={() => {
-                                navigator.clipboard.writeText(window.location.href);
-                                setCopiedProfileShare(true);
-                                setTimeout(() => setCopiedProfileShare(false), 2500);
-                              }}
-                              className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer py-1 px-2 rounded-lg hover:bg-white/5"
-                            >
-                              <Share2 className="size-3.5" />
-                              <span>Partager</span>
-                            </button>
+                            <ProductShareButton
+                              productName={currentSub.companyName}
+                              isCompanyOwner={true}
+                              commissionRate={0}
+                              isCreatingLink={false}
+                              onAffiliateShare={async () => {}}
+                            />
                           </div>
 
                           {/* Section commentaires */}
