@@ -69,6 +69,7 @@ import { SupportInboxView } from "./SupportInboxView";
 import { UserProfileLink } from "../common/UserProfileLink";
 import { OfferCheckoutModal, CreatorPlatformOffer } from "./OfferCheckoutModal";
 import { ProductAffiliateSharePage } from "./ProductAffiliateSharePage";
+import { ProductShareButton } from "./ProductShareButton";
 import {
   saveSubscription,
   updateSubscriptionBranding,
@@ -3849,20 +3850,13 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    {!isCompanyOwner && Number(offer.affiliateCommissionRate || 0) > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        void handleOpenAffiliateSharePage(offer);
-                      }}
-                      disabled={isCreatingAffiliateLink}
-                      aria-label="Partager"
-                      title="Partager"
-                      className="flex size-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10 hover:text-white disabled:opacity-50"
-                    >
-                      <Share2 className="size-4" />
-                    </button>
-                    )}
+                    <ProductShareButton
+                      productName={offer.title}
+                      isCompanyOwner={isCompanyOwner}
+                      commissionRate={Number(offer.affiliateCommissionRate || 0)}
+                      isCreatingLink={isCreatingAffiliateLink}
+                      onAffiliateShare={() => handleOpenAffiliateSharePage(offer)}
+                    />
                     <button
                       type="button"
                       onClick={() => setSelectedProductDetailOffer(null)}
