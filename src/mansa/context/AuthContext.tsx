@@ -142,16 +142,33 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     // Get current session from Supabase
     withAuthTimeout(supabase.auth.getSession())
-      .then(({ data: { session }, error: sessionError }) => {
+      .then(async ({ data: { session }, error: sessionError }) => {
         if (!isMounted) return;
         if (sessionError) {
           console.error("Supabase getSession error:", sessionError);
           syncUserFromSession(null);
           setError("Impossible de vérifier votre connexion. Réessayez dans quelques instants.");
         } else if (session && !isActiveSupabaseSession(session)) {
-          syncUserFromSession(null);
-          setError(SESSION_EXPIRED_MESSAGE);
-          void supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
+          let refreshResult;
+          try {
+            refreshResult = await withAuthTimeout(supabase.auth.refreshSession());
+          } catch (refreshError) {
+            console.warn("Supabase session refresh failed:", refreshError);
+            syncUserFromSession(null);
+            setError(SESSION_EXPIRED_MESSAGE);
+            void supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
+            return;
+          }
+
+          const refreshedSession = refreshResult.data.session;
+          if (refreshResult.error || !isActiveSupabaseSession(refreshedSession)) {
+            syncUserFromSession(null);
+            setError(SESSION_EXPIRED_MESSAGE);
+            void supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
+          } else {
+            syncUserFromSession(refreshedSession);
+            setError(null);
+          }
         } else {
           syncUserFromSession(session);
           setError(null);

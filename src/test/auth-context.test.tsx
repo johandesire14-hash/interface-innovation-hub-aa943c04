@@ -9,6 +9,7 @@ vi.mock("../mansa/services/supabase", () => {
     supabase: {
       auth: {
         getSession: vi.fn().mockResolvedValue({ data: { session: null }, error: null }),
+        refreshSession: vi.fn().mockResolvedValue({ data: { session: null }, error: null }),
         onAuthStateChange: vi.fn().mockReturnValue({
           data: { subscription: { unsubscribe: vi.fn() } },
         }),
@@ -203,7 +204,7 @@ describe("AuthContext with Supabase", () => {
     vi.useRealTimers();
   });
 
-  it("rejects an expired session returned by getSession", async () => {
+  it("refreshes an expired session returned by getSession", async () => {
     vi.mocked(supabase.auth.getSession).mockResolvedValueOnce({
       data: {
         session: {
@@ -212,6 +213,36 @@ describe("AuthContext with Supabase", () => {
         } as any,
       },
       error: null,
+    } as any);
+    vi.mocked(supabase.auth.refreshSession).mockResolvedValueOnce({
+      data: { session: activeSession as any, user: activeSession.user as any },
+      error: null,
+    } as any);
+
+    render(
+      <AuthProvider>
+        <TestConsumer />
+      </AuthProvider>,
+    );
+
+    expect(await screen.findByTestId("user-status")).toHaveTextContent("Connecté: test@example.com");
+    expect(supabase.auth.refreshSession).toHaveBeenCalledTimes(1);
+    expect(supabase.auth.signOut).not.toHaveBeenCalled();
+  });
+
+  it("rejects an expired session only when refresh fails", async () => {
+    vi.mocked(supabase.auth.getSession).mockResolvedValueOnce({
+      data: {
+        session: {
+          ...activeSession,
+          expires_at: 1,
+        } as any,
+      },
+      error: null,
+    } as any);
+    vi.mocked(supabase.auth.refreshSession).mockResolvedValueOnce({
+      data: { session: null, user: null },
+      error: { message: "Invalid Refresh Token" } as any,
     } as any);
 
     render(
