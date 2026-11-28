@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate, useRouterState } from "@tanstack/react-ro
 import { useEffect } from "react";
 import { AppLoadingScreen } from "@/mansa/components/common/AppLoadingScreen";
 import { useAuth } from "@/mansa/context/AuthContext";
+import { consumeOpenStudioIntent } from "@/mansa/utils/navigationState";
 import App from "@/mansa/App";
 
 export const Route = createFileRoute("/app")({
@@ -22,6 +23,15 @@ function AppRoute() {
   const locationState = useRouterState({
     select: (state) => state.location.state as { openStudio?: boolean },
   });
+
+  useEffect(() => {
+    if (!locationState?.openStudio) return;
+    void navigate({
+      to: "/app",
+      replace: true,
+      state: (previous) => consumeOpenStudioIntent(previous),
+    });
+  }, [locationState?.openStudio, navigate]);
 
   useEffect(() => {
     if (!loading && !user)
