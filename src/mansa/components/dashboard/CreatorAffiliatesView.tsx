@@ -45,7 +45,7 @@ export const CreatorAffiliatesView: React.FC<Props> = ({ currency = "XOF", compa
     try {
       const [l, s] = await Promise.all([getAffiliateLinksForCreator(creatorUid), getCreatorAffiliateSales(creatorUid)]);
       setLinks(l); setSales(s);
-    } catch (e) { setError(getUserFacingErrorMessage(e, "Impossible de charger vos affiliés. Réessayez.")); }
+    } catch (e) { setError(getUserFacingErrorMessage(e, "Impossible de charger vos parrains. Réessayez.")); }
     finally { setLoading(false); }
   }, [creatorUid, demo]);
   useEffect(() => { void load(); }, [load]);
@@ -59,8 +59,8 @@ export const CreatorAffiliatesView: React.FC<Props> = ({ currency = "XOF", compa
       const entries = await Promise.all(affiliateUids.map(async (uid) => {
         if (demo?.names?.[uid]) return [uid, demo.names[uid]] as const;
         const identity = await fetchPublicCreatorProfileIdentity(uid).catch(() => null);
-        const handle = identity?.handle?.trim();
-        return [uid, handle ? (handle.startsWith("@") ? handle : `@${handle}`) : identity?.displayName || `Affilié · ${uid.slice(0, 6)}`] as const;
+      const handle = identity?.handle?.trim();
+        return [uid, handle ? (handle.startsWith("@") ? handle : `@${handle}`) : identity?.displayName || `Parrain · ${uid.slice(0, 6)}`] as const;
       }));
       if (active) setProfileNames(Object.fromEntries(entries));
     };
@@ -69,7 +69,7 @@ export const CreatorAffiliatesView: React.FC<Props> = ({ currency = "XOF", compa
   }, [affiliateUidsKey, demo]);
   const names = useMemo(() => Object.fromEntries(scoped.links.map((link) => [
     link.affiliateUid,
-    demo?.names?.[link.affiliateUid] || profileNames[link.affiliateUid] || `Affilié · ${link.affiliateUid.slice(0, 6)}`,
+    demo?.names?.[link.affiliateUid] || profileNames[link.affiliateUid] || `Parrain · ${link.affiliateUid.slice(0, 6)}`,
   ])), [scoped.links, demo, profileNames]);
   const affiliates = useMemo(() => summarizeByAffiliate(performance, new Set(offers.map((offer) => offer.id)), names), [performance, offers, names]);
   const totals = affiliates.reduce((t, a) => ({ sales: t.sales + a.sales, revenue: t.revenue + a.revenue, commission: t.commission + a.commission }), { sales: 0, revenue: 0, commission: 0 });
@@ -89,7 +89,7 @@ export const CreatorAffiliatesView: React.FC<Props> = ({ currency = "XOF", compa
 
   return <main className="min-w-0 pb-16 text-foreground">
     <header className="flex flex-wrap items-start justify-between gap-4 pb-6">
-      <div><h1 className="text-xl font-bold">Affiliés{companyName ? ` — ${companyName}` : ""}</h1><p className="mt-1 text-sm text-muted-foreground">Programme d’affiliation de votre entreprise</p></div>
+      <div><h1 className="text-xl font-bold">Parrains{companyName ? ` — ${companyName}` : ""}</h1><p className="mt-1 text-sm text-muted-foreground">Personnes qui partagent les liens de vos produits</p></div>
     </header>
     <Tabs defaultValue="dashboard">
       <TabsList className="h-auto w-full justify-start overflow-x-auto rounded-none border-b border-border bg-transparent p-0">
@@ -98,7 +98,7 @@ export const CreatorAffiliatesView: React.FC<Props> = ({ currency = "XOF", compa
         <TabsTrigger value="management" className={affiliateTab}>Gestion</TabsTrigger>
       </TabsList>
       {error && <p role="alert" className="my-5 rounded-lg border border-destructive/30 p-4 text-sm text-destructive">{error}</p>}
-      {loading && <p role="status" className="py-8 text-sm text-muted-foreground">Chargement de vos affiliés…</p>}
+      {loading && <p role="status" className="py-8 text-sm text-muted-foreground">Chargement de vos parrains…</p>}
       {!loading && !error && <>
         <TabsContent value="dashboard" className="mt-0 space-y-8 py-6">
           <section aria-labelledby="affiliate-chart-title">
@@ -118,8 +118,8 @@ export const CreatorAffiliatesView: React.FC<Props> = ({ currency = "XOF", compa
             {totals.sales === 0 && <p className="mt-3 text-xs text-muted-foreground">Aucun parrainage confirmé enregistré. Le suivi automatique des ventes n’est pas encore disponible.</p>}
           </section>
           <section aria-labelledby="affiliate-ranking-title">
-            <h2 id="affiliate-ranking-title" className="mb-4 flex items-center gap-2 text-base font-semibold"><Trophy className="size-4" />Meilleurs affiliés</h2>
-            <AffiliateTable columns={["Utilisateur", "Parrainage", "Récompense"]} empty={affiliates.length ? undefined : "Aucun affilié pour les offres de cette entreprise."}>
+            <h2 id="affiliate-ranking-title" className="mb-4 flex items-center gap-2 text-base font-semibold"><Trophy className="size-4" />Meilleurs parrains</h2>
+            <AffiliateTable columns={["Parrain", "Personnes apportées", "Ventes générées"]} empty={affiliates.length ? undefined : "Aucun parrain pour les produits de cette entreprise."}>
               {affiliates.map((affiliate, index) => <tr key={affiliate.affiliateUid} className="hover:bg-muted/40">
                 <td className={affiliateCell}>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -138,18 +138,18 @@ export const CreatorAffiliatesView: React.FC<Props> = ({ currency = "XOF", compa
           </section>
         </TabsContent>
         <TabsContent value="revenue" className="mt-0 py-6">
-          <div className="mb-6 flex flex-wrap gap-x-10 gap-y-4"><div><p className="text-xs text-muted-foreground">Gagné par l’entreprise</p><p className="mt-1 text-xl font-bold">{money(totals.revenue - totals.commission)}</p></div><div><p className="text-xs text-muted-foreground">Part des affiliés</p><p className="mt-1 text-xl font-bold">{money(totals.commission)}</p></div></div>
-          <AffiliateTable columns={["Utilisateur", "Produit", "Gagné", "Part"]} empty={performance.some((row) => row.sales > 0) ? undefined : "Aucun revenu de parrainage enregistré."}>
+          <div className="mb-6 flex flex-wrap gap-x-10 gap-y-4"><div><p className="text-xs text-muted-foreground">Gagné par l’entreprise</p><p className="mt-1 text-xl font-bold">{money(totals.revenue - totals.commission)}</p></div><div><p className="text-xs text-muted-foreground">Commissions des parrains</p><p className="mt-1 text-xl font-bold">{money(totals.commission)}</p></div></div>
+          <AffiliateTable columns={["Parrain", "Produit", "Gagné par l’entreprise", "Commission du parrain"]} empty={performance.some((row) => row.sales > 0) ? undefined : "Aucun revenu de parrainage enregistré."}>
             {performance.filter((row) => row.sales > 0).map((row) => <tr key={row.link.id}><td className={affiliateCell}><UserProfileLink userId={row.link.affiliateUid}>{names[row.link.affiliateUid]}</UserProfileLink></td><td className={affiliateCell}>{row.link.productName}</td><td className={affiliateCell}>{money(row.revenue - row.commission)}</td><td className={affiliateCell}>{money(row.commission)}<span className="mt-1 block text-xs text-muted-foreground">{row.link.commissionRate} %</span></td></tr>)}
           </AffiliateTable>
-          <p className="mt-3 text-xs text-muted-foreground">Gagné : prix des achats moins la part affiliée, avant autres frais éventuels.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Gagné par l’entreprise : prix des achats moins la commission du parrain, avant autres frais éventuels.</p>
         </TabsContent>
       </>}
       <TabsContent value="management"><CreatorAffiliateManagement offers={offers} onUpdateRate={onUpdateRate} /></TabsContent>
     </Tabs>
     <Dialog open={selectedAffiliate !== null} onOpenChange={(open) => { if (!open) setSelectedAffiliate(null); }}>
       <DialogContent className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-lg">
-        <DialogHeader><DialogTitle>Parrainages de {selectedAffiliate ? names[selectedAffiliate] : "l’affilié"}</DialogTitle><DialogDescription>Historique des parrainages associés aux offres de cette entreprise.</DialogDescription></DialogHeader>
+        <DialogHeader><DialogTitle>Parrainages de {selectedAffiliate ? names[selectedAffiliate] : "un parrain"}</DialogTitle><DialogDescription>Historique des personnes apportées par ce parrain sur les produits de l’entreprise.</DialogDescription></DialogHeader>
         <AffiliateHistory sales={selectedSales} links={selectedLinks} currency={currency} />
       </DialogContent>
     </Dialog>
