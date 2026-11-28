@@ -108,6 +108,23 @@ describe("métadonnées publiques de l’entreprise", () => {
     expect(await screen.findByText("@awa-bah-mis-a-jour")).toBeInTheDocument();
   });
 
+  it("réserve le bouton de publication à l’onglet des publications", async () => {
+    render(
+      <EnterpriseMemberView
+        lang="fr"
+        user={{ uid: "creator-public-test", name: "Awa Bah", email: "creator@example.test" }}
+        subscription={subscription}
+      />,
+    );
+
+    expect(await screen.findByRole("button", { name: "Créer une publication" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Assistance" }));
+    expect(screen.queryByRole("button", { name: "Créer une publication" })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Accueil" }));
+    expect(screen.getByRole("button", { name: "Créer une publication" })).toBeInTheDocument();
+  });
+
   it("masque la date d’adhésion au créateur lui-même", async () => {
     render(
       <EnterpriseMemberView

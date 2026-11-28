@@ -3750,8 +3750,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         )}
       </div>
 
-      {/* Creator-only publication composer */}
-      {canManageCompany && companyTab === "accueil" && (
+      {/* Creator-only publication composer: visible only in the publications workspace. */}
+      {canManageCompany && activeTab === "accueil" && companyTab === "accueil" && (
         <>
           <button
             type="button"
