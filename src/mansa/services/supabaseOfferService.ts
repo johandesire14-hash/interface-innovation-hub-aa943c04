@@ -201,14 +201,14 @@ export async function fetchCompanyOffersFromSupabase(
         .order("sort_order", { ascending: true });
 
       const telegramChannels: TelegramChannelItem[] = (tgData || []).map((t) => ({
-        id: t.id || t.channel_id || `tg-${offerId}`,
+        id: t.channel_id || t.id || `tg-${offerId}`,
         name: t.name || "Canal Telegram VIP",
         inviteLink: t.invite_link || "",
         quote: t.description || "",
       }));
 
       const discordChannels: DiscordChannelItem[] = (dcData || []).map((d) => ({
-        id: d.id || d.server_id || `dc-${offerId}`,
+        id: d.server_id || d.id || `dc-${offerId}`,
         name: d.name || "Serveur Discord VIP",
         inviteLink: d.invite_link || "",
       }));
@@ -482,6 +482,7 @@ export async function upsertOfferToSupabase(input: {
         .filter((t) => t.inviteLink?.trim())
         .map((t) => ({
           offer_id: offerId,
+          channel_id: t.id?.replace(/^tg-/i, "") || null,
           name: t.name || input.name,
           invite_link: t.inviteLink,
           description: t.quote || "",
@@ -500,6 +501,7 @@ export async function upsertOfferToSupabase(input: {
         .filter((d) => d.inviteLink?.trim())
         .map((d) => ({
           offer_id: offerId,
+          server_id: d.id?.replace(/^dc-/i, "") || null,
           name: d.name || input.name,
           invite_link: d.inviteLink,
         }));

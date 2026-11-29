@@ -108,19 +108,9 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
     try {
       const res = await fetch("/api/telegram/generate-code");
       const data = await res.json();
-      if (data && data.code) {
-        setDynamicCode(data.code);
-      } else {
-        const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-        let fb = "";
-        for (let i = 0; i < 6; i++) fb += chars.charAt(Math.floor(Math.random() * chars.length));
-        setDynamicCode(fb);
-      }
-    } catch (e) {
-      const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-      let fb = "";
-      for (let i = 0; i < 6; i++) fb += chars.charAt(Math.floor(Math.random() * chars.length));
-      setDynamicCode(fb);
+      setDynamicCode(res.ok && typeof data.code === "string" ? data.code : "");
+    } catch {
+      setDynamicCode("");
     } finally {
       setIsGeneratingCode(false);
     }
@@ -603,4 +593,3 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
     </div>
   );
 };
-

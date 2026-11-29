@@ -80,19 +80,9 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
     try {
       const res = await fetch("/api/telegram/generate-code");
       const data = await res.json();
-      if (data && data.code) {
-        setDynamicCode(data.code);
-      } else {
-        const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-        let fallback = "";
-        for (let i = 0; i < 6; i++) fallback += chars.charAt(Math.floor(Math.random() * chars.length));
-        setDynamicCode(fallback);
-      }
-    } catch (e) {
-      const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-      let fallback = "";
-      for (let i = 0; i < 6; i++) fallback += chars.charAt(Math.floor(Math.random() * chars.length));
-      setDynamicCode(fallback);
+      setDynamicCode(res.ok && typeof data.code === "string" ? data.code : "");
+    } catch {
+      setDynamicCode("");
     } finally {
       setIsGeneratingCode(false);
     }

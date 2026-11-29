@@ -256,23 +256,11 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
     try {
       const res = await fetch("/api/telegram/generate-code");
       const data = await res.json();
-      if (data && data.code) {
-        setVerifyCode(data.code);
-      } else {
-        // Fallback local aléatoire
-        const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-        let fallback = "";
-        for (let i = 0; i < 6; i++)
-          fallback += chars.charAt(Math.floor(Math.random() * chars.length));
-        setVerifyCode(fallback);
-      }
-    } catch (err) {
-      console.warn("Erreur fetch code:", err);
-      const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-      let fallback = "";
-      for (let i = 0; i < 6; i++)
-        fallback += chars.charAt(Math.floor(Math.random() * chars.length));
-      setVerifyCode(fallback);
+      setVerifyCode(res.ok && typeof data.code === "string" ? data.code : "");
+      if (!res.ok) setIsWaitingForBot(false);
+    } catch {
+      setVerifyCode("");
+      setIsWaitingForBot(false);
     } finally {
       setIsRefetching(false);
     }
@@ -594,48 +582,6 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
         setTimeout(() => setVerificationSuccessToast(null), 3500);
       }
     }
-  };
-
-  // Simulate Posting Code in Live Telegram Channel (Calls live API as well)
-  const handleSendTelegramCodeInChat = async (codeToSend?: string) => {
-    const code = (codeToSend || typedMessage.trim() || verifyCode).toUpperCase();
-    if (!code) return;
-
-    const timeNow = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
-    // Add user's message
-    setChatMessages((prev) => [...prev, { sender: "user", text: code, time: timeNow }]);
-    setTypedMessage("");
-    setIsBotTyping(true);
-
-    // Call backend simulation API
-    try {
-      await fetch("/api/telegram/simulate-verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          code,
-          channelTitle: chatChannelName,
-          memberCount: 1890,
-        }),
-      });
-    } catch (e) {
-      console.warn("Simulation API call failed", e);
-    }
-
-    // Bot automatic reply in French (Exact requirement)
-    setTimeout(() => {
-      const botTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      setChatMessages((prev) => [
-        ...prev,
-        {
-          sender: "bot",
-          text: `✅ Code "${code}" reçu ! Nous configurons votre canal "${chatChannelName}" actuellement. Veuillez patienter quelques secondes pendant la mise à jour de votre tableau de bord.`,
-          time: botTime,
-        },
-      ]);
-      setIsBotTyping(false);
-    }, 900);
   };
 
   return (

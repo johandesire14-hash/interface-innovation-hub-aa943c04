@@ -70,6 +70,7 @@ import { UserProfileLink } from "../common/UserProfileLink";
 import { OfferCheckoutModal, CreatorPlatformOffer } from "./OfferCheckoutModal";
 import { ProductAffiliateSharePage } from "./ProductAffiliateSharePage";
 import { ProductShareButton } from "./ProductShareButton";
+import { supabase } from "../../services/supabase";
 import {
   saveSubscription,
   updateSubscriptionBranding,
@@ -2041,14 +2042,23 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
     // Validation stricte côté serveur et locale
     try {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (!session?.access_token) {
+        setAccessDeniedToast("Reconnectez-vous pour ouvrir ce canal Telegram.");
+        setTimeout(() => setAccessDeniedToast(null), 5000);
+        return;
+      }
       const resp = await fetch("/api/telegram/request-channel-invite", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
         body: JSON.stringify({
           companyId,
           channelId: target.id,
-          unlockedOfferIds: scopedMemberUnlockedOfferIds,
-          userEmail: user?.email,
         }),
       });
       const data = await resp.json();
@@ -2066,21 +2076,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         setTimeout(() => setClaimToast(false), 3500);
       }
     } catch {
-      // Fallback local avec le moteur de droits d'accès
-      const localCheck = verifyMemberResourceAccess({
-        companyId,
-        unlockedOfferIds: scopedMemberUnlockedOfferIds,
-        resourceType: "telegram",
-        resourceId: target.id,
-      });
-      if (localCheck.isAuthorized && target.inviteLink) {
-        window.open(target.inviteLink, "_blank", "noopener,noreferrer");
-        setClaimToast(true);
-        setTimeout(() => setClaimToast(false), 3500);
-      } else {
-        setAccessDeniedToast("Accès refusé pour ce canal Telegram.");
-        setTimeout(() => setAccessDeniedToast(null), 5000);
-      }
+      setAccessDeniedToast("Le serveur n’a pas pu vérifier cet accès. Réessayez.");
+      setTimeout(() => setAccessDeniedToast(null), 5000);
     }
   };
 
@@ -2117,14 +2114,23 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     if (!target) return;
 
     try {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (!session?.access_token) {
+        setAccessDeniedToast("Reconnectez-vous pour ouvrir ce serveur Discord.");
+        setTimeout(() => setAccessDeniedToast(null), 5000);
+        return;
+      }
       const resp = await fetch("/api/discord/request-server-invite", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
         body: JSON.stringify({
           companyId,
           channelId: target.id,
-          unlockedOfferIds: scopedMemberUnlockedOfferIds,
-          userEmail: user?.email,
         }),
       });
       const data = await resp.json();
@@ -2142,20 +2148,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         setTimeout(() => setDiscordClaimToast(false), 3500);
       }
     } catch {
-      const localCheck = verifyMemberResourceAccess({
-        companyId,
-        unlockedOfferIds: scopedMemberUnlockedOfferIds,
-        resourceType: "discord",
-        resourceId: target.id,
-      });
-      if (localCheck.isAuthorized && target.inviteLink) {
-        window.open(target.inviteLink, "_blank", "noopener,noreferrer");
-        setDiscordClaimToast(true);
-        setTimeout(() => setDiscordClaimToast(false), 3500);
-      } else {
-        setAccessDeniedToast("Accès refusé pour ce serveur Discord.");
-        setTimeout(() => setAccessDeniedToast(null), 5000);
-      }
+      setAccessDeniedToast("Le serveur n’a pas pu vérifier cet accès. Réessayez.");
+      setTimeout(() => setAccessDeniedToast(null), 5000);
     }
   };
 

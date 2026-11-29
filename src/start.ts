@@ -1,6 +1,8 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
+import { handleTelegramRequest } from "./mansa/server/telegramBot";
+import { handleDiscordRequest } from "./mansa/server/discordBot";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -24,6 +26,13 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
+const telegramApiMiddleware = createMiddleware().server(async ({ request, next }) => {
+  const telegramResponse = await handleTelegramRequest(request);
+  if (telegramResponse) return telegramResponse;
+  const discordResponse = await handleDiscordRequest(request);
+  return discordResponse || next();
+});
+
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, csrfMiddleware, telegramApiMiddleware],
 }));
