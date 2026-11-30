@@ -1062,3 +1062,24 @@ html:not(.dark) .mansa-palette.mansa-light h3 + p {
     }
   }
 }
+
+/* Video design principles: cool neutrals, layered depth, and restrained dark-mode accents. */
+@layer utilities {
+  .mansa-dashboard [class*="text-zinc-400"] {
+    color: oklch(0.69 0.022 245) !important;
+  }
+  .mansa-dashboard [class*="text-zinc-500"] {
+    color: oklch(0.55 0.024 245) !important;
+  }
+  .mansa-dashboard .dashboard-panel {
+    box-shadow: 0 2px 6px rgba(3, 10, 20, 0.28), 0 12px 28px rgba(3, 10, 20, 0.2) !important;
+  }
+  .mansa-dashboard button[class~="bg-[#00D26A]"],
+  .mansa-dashboard button[class*="bg-emerald-"],
+  .mansa-dashboard .ui-btn-primary {
+    background-color: #2ab66e !important;
+    border-color: #2ab66e !important;
+    color: #06351f !important;
+    box-shadow: 0 2px 5px rgba(4, 20, 12, 0.24), 0 7px 16px rgba(4, 20, 12, 0.2) !important;
+  }
+}

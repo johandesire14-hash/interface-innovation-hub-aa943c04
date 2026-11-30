@@ -614,7 +614,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
               <span className="text-zinc-400">
                 {chartType === "cumulative" ? "Revenu Cumulé :" : "Revenu du jour :"}
               </span>
-              <span className="font-bold text-[#00D26A]">
+              <span className="font-bold text-[#36bd78]">
                 {chartType === "cumulative"
                   ? formatCurrency(currentItem.cumulativeRevenue ? (currentItem.cumulativeRevenue / currConfig.rateToUSD) : 0, activeCurrency)
                   : formatCurrency(currentItem.revenue, activeCurrency)}
@@ -659,7 +659,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
             )}
 
             <div className="pt-1.5 border-t border-white/5 flex items-center gap-1.5 text-[10px] text-zinc-400">
-              <Award className="size-3 text-[#00D26A]" />
+              <Award className="size-3 text-[#36bd78]" />
               <span className="truncate">Top produit : {currentItem.topProduct}</span>
             </div>
           </div>
@@ -675,7 +675,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.06] pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-[#00D26A]/10 border border-[#00D26A]/20 text-[#00D26A]">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-[#36bd78]/10 border border-[#36bd78]/20 text-[#36bd78]">
               <TrendingUp className="size-4" />
             </div>
             <div>
@@ -703,7 +703,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                 onClick={() => setDataRange(range)}
                 className={`rounded-lg px-3 py-1 font-semibold transition-all cursor-pointer ${
                   dataRange === range
-                    ? "bg-[#00D26A] text-black font-bold shadow-sm"
+                    ? "bg-[#36bd78] text-black font-bold shadow-sm"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -719,14 +719,14 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
             title={lang === "fr" ? `Télécharger l'historique en CSV (${activeCurrency})` : `Download stats as CSV (${activeCurrency})`}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
               exportSuccess
-                ? "border-[#00D26A] bg-[#00D26A]/20 text-[#00D26A]"
+                ? "border-[#36bd78] bg-[#36bd78]/20 text-[#36bd78]"
                 : "border-white/10 bg-[#171920] hover:bg-white/5 hover:border-white/20 text-zinc-200"
             }`}
           >
             {exportSuccess ? (
               <>
-                <Check className="size-3.5 text-[#00D26A]" />
-                <span className="text-[#00D26A] font-semibold">{lang === "fr" ? "CSV Téléchargé !" : "CSV Exported!"}</span>
+                <Check className="size-3.5 text-[#36bd78]" />
+                <span className="text-[#36bd78] font-semibold">{lang === "fr" ? "CSV Téléchargé !" : "CSV Exported!"}</span>
               </>
             ) : (
               <>
@@ -744,7 +744,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
         <div className="rounded-xl border border-white/[0.06] bg-[#171920] p-3 sm:p-4 space-y-1">
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span className="truncate">{lang === "fr" ? "Revenu total (30j)" : "Total 30d Revenue"}</span>
-            <span className="flex items-center text-[11px] font-semibold text-[#00D26A] shrink-0">
+            <span className="flex items-center text-[11px] font-semibold text-[#36bd78] shrink-0">
               <ArrowUpRight className="size-3" />
               {metrics.growthRate}
             </span>
@@ -792,7 +792,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
             <span className="truncate">{lang === "fr" ? "Record journalier" : "Peak Day"}</span>
             <Calendar className="size-3.5 text-zinc-500 shrink-0" />
           </div>
-          <div className="text-base sm:text-xl lg:text-2xl font-extrabold text-white font-mono text-[#00D26A] truncate" title={formatCurrency(metrics.bestDay.revenue, activeCurrency)}>
+          <div className="text-base sm:text-xl lg:text-2xl font-extrabold text-white font-mono text-[#36bd78] truncate" title={formatCurrency(metrics.bestDay.revenue, activeCurrency)}>
             <AnimatedNumber value={metrics.bestDay.revenue} currency={activeCurrency} />
           </div>
           <div className="text-[10px] text-zinc-400 font-mono truncate">
@@ -812,7 +812,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                 : "text-zinc-400 hover:text-zinc-200"
             }`}
           >
-            <TrendingUp className="size-3.5 text-[#00D26A]" />
+            <TrendingUp className="size-3.5 text-[#36bd78]" />
             <span>{lang === "fr" ? `Courbe de Revenu (${activeCurrency})` : `Revenue Curve (${activeCurrency})`}</span>
           </button>
 
@@ -856,7 +856,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
         {/* Legend / Category indicator badge */}
         <div className="flex items-center gap-3 text-[11px] text-zinc-400 font-mono">
           <div className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[#00D26A]" />
+            <span className="size-2 rounded-full bg-[#36bd78]" />
             <span>Devise : {activeCurrency} ({currConfig.symbol})</span>
           </div>
           <div className="hidden sm:flex items-center gap-1.5">
@@ -877,8 +877,8 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
             <AreaChart data={filteredData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
               <defs>
                 <linearGradient id="rechartsMansaGreen" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#00D26A" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#00D26A" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#36bd78" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="#36bd78" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
@@ -905,11 +905,11 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                 type="monotone"
                 dataKey="convertedRevenue"
                 name={`Revenu Net (${activeCurrency})`}
-                stroke="#00D26A"
+                stroke="#36bd78"
                 strokeWidth={2.5}
                 fillOpacity={1}
                 fill="url(#rechartsMansaGreen)"
-                activeDot={{ r: 6, stroke: "#ffffff", strokeWidth: 2, fill: "#00D26A" }}
+                activeDot={{ r: 6, stroke: "#ffffff", strokeWidth: 2, fill: "#36bd78" }}
               />
             </AreaChart>
           ) : chartType === "breakdown" ? (
@@ -938,8 +938,8 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                 dataKey="convertedDiscordVip"
                 stackId="1"
                 name="Accès Discord VIP"
-                stroke="#00D26A"
-                fill="#00D26A"
+                stroke="#36bd78"
+                fill="#36bd78"
                 fillOpacity={0.75}
               />
               <Area
@@ -947,8 +947,8 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                 dataKey="convertedNotion"
                 stackId="1"
                 name="Templates Notion"
-                stroke="#14b8a6"
-                fill="#14b8a6"
+                stroke="#36bd78"
+                fill="#36bd78"
                 fillOpacity={0.75}
               />
               <Area
@@ -956,8 +956,8 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                 dataKey="convertedCourses"
                 stackId="1"
                 name="Formations Vidéo"
-                stroke="#06b6d4"
-                fill="#06b6d4"
+                stroke="#58c88b"
+                fill="#58c88b"
                 fillOpacity={0.75}
               />
               <Area
@@ -965,8 +965,8 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                 dataKey="convertedSaas"
                 stackId="1"
                 name="SaaS & Licences"
-                stroke="#f59e0b"
-                fill="#f59e0b"
+                stroke="#238f59"
+                fill="#238f59"
                 fillOpacity={0.75}
               />
               <Area
@@ -974,8 +974,8 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                 dataKey="convertedEbooks"
                 stackId="1"
                 name="E-books PDF"
-                stroke="#a855f7"
-                fill="#a855f7"
+                stroke="#83d8a8"
+                fill="#83d8a8"
                 fillOpacity={0.75}
               />
             </AreaChart>
@@ -999,7 +999,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
               <Bar
                 dataKey="salesCount"
                 name="Nombre de Ventes"
-                fill="#00D26A"
+                fill="#36bd78"
                 radius={[4, 4, 0, 0]}
               />
             </BarChart>
@@ -1007,8 +1007,8 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
             <AreaChart data={filteredData} margin={{ top: 10, right: 10, left: -5, bottom: 0 }}>
               <defs>
                 <linearGradient id="rechartsCumul" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#f59e0b" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#36bd78" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="#36bd78" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
@@ -1035,11 +1035,11 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                 type="monotone"
                 dataKey="cumulativeRevenue"
                 name={`Revenu Cumulé (${activeCurrency})`}
-                stroke="#f59e0b"
+                stroke="#36bd78"
                 strokeWidth={2.5}
                 fillOpacity={1}
                 fill="url(#rechartsCumul)"
-                activeDot={{ r: 6, stroke: "#ffffff", strokeWidth: 2, fill: "#f59e0b" }}
+                activeDot={{ r: 6, stroke: "#ffffff", strokeWidth: 2, fill: "#36bd78" }}
               />
             </AreaChart>
           )}
@@ -1067,7 +1067,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                   <div>
                     <div className="flex justify-between mb-1 text-zinc-300">
                       <span className="flex items-center gap-1.5">
-                        <span className="size-2 rounded-full bg-[#00D26A]" />
+                        <span className="size-2 rounded-full bg-[#36bd78]" />
                         Abonnements & Discord VIP
                       </span>
                       <span className="font-mono font-bold text-white">
@@ -1076,7 +1076,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                     </div>
                     <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#00D26A] rounded-full"
+                        className="h-full bg-[#36bd78] rounded-full"
                         style={{ width: `${discordPct}%` }}
                       />
                     </div>
@@ -1146,7 +1146,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
           <div>
             <h4 className="font-bold text-white flex items-center justify-between">
               <span className="flex items-center gap-2">
-                <Globe className="size-4 text-[#00D26A]" />
+                <Globe className="size-4 text-[#36bd78]" />
                 {lang === "fr" ? "Origine des Acheteurs & Revenus" : "Revenue by Country & Buyers"}
               </span>
               <span className="text-[10px] font-mono text-emerald-400 font-semibold">
@@ -1213,7 +1213,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                     </div>
                     <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-[#00D26A] to-emerald-400 rounded-full transition-all duration-500"
+                        className="h-full bg-gradient-to-r from-[#36bd78] to-emerald-400 rounded-full transition-all duration-500"
                         style={{ width: `${safeWidth}%` }}
                       />
                     </div>

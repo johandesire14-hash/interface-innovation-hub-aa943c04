@@ -1,7 +1,7 @@
 import type { AffiliateInvitation } from "../../services/affiliateHistoryService";
 import type { AffiliateLink } from "../../services/affiliateService";
 import { formatCurrency, type CurrencyCode } from "../../utils/currency";
-import { AffiliateTable, affiliateCell } from "./AffiliateTable";
+import { AffiliateTable, affiliateCell, affiliateNumberCell } from "./AffiliateTable";
 import { UserProfileLink } from "../common/UserProfileLink";
 import { matchesAffiliateSale, referralAmounts, referralDateLabel } from "./affiliatePresentation";
 
@@ -18,8 +18,8 @@ export function AffiliateHistory({ sales, links, currency }: { sales: AffiliateI
             {sale.inviteeUsername || sale.inviteeName}
           </UserProfileLink>
         </td>
-        <td className={affiliateCell}>{sale.productName}<span className="mt-1 block text-muted-foreground">{sale.amount === undefined ? "Prix non renseigné" : money(sale.amount)}</span></td>
-        <td className={affiliateCell}>{amounts ? money(amounts.commission) : "—"}</td>
+        <td className={affiliateCell}>{sale.productName}<span className="mt-1 block text-right text-muted-foreground">{sale.amount === undefined ? "Prix non renseigné" : money(sale.amount)}</span></td>
+        <td className={affiliateNumberCell}>{amounts ? money(amounts.commission) : "—"}</td>
         <td className={affiliateCell}>{referralDateLabel(sale.createdAt)}<span className="mt-1 block text-xs text-muted-foreground">{status}</span></td>
       </tr>;
     })}

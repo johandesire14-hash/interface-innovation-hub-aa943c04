@@ -14,7 +14,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenStudio }) => (
   <section className="afhub-home-hero relative flex min-h-[82svh] flex-col items-center justify-center overflow-hidden px-5 pb-14 pt-24 text-center text-white sm:px-10 sm:pt-28">
     <div className="afhub-grid-overlay absolute inset-0 opacity-25" aria-hidden="true" />
     <div className="relative z-10 mx-auto flex w-full max-w-[960px] flex-col items-center">
-      <h1 className="max-w-4xl text-5xl font-black leading-[0.94] tracking-[-0.065em] sm:text-7xl md:text-[6.2rem]">
+      <h1 className="max-w-4xl text-5xl font-black leading-[0.92] tracking-[-0.065em] sm:text-7xl md:text-[6.2rem]">
         Transformez votre audience en revenus récurrents.
       </h1>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -22,13 +22,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenStudio }) => (
           variant="default"
           size="lg"
           onClick={() => onOpenStudio()}
-          className="h-12 rounded-full px-7"
+          className="h-14 rounded-full px-9 text-2xl text-[#06351f] shadow-[0_3px_8px_rgba(0,0,0,0.18),0_14px_32px_rgba(0,0,0,0.22)]"
         >
           Créer ma boutique
         </Button>
         <a
           href="#solutions"
-          className="inline-flex h-12 items-center gap-2 rounded-full border border-white/30 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+          className="inline-flex h-14 items-center gap-2 rounded-full border border-white/30 px-7 text-base font-semibold text-white transition-colors hover:bg-white/10"
         >
           Découvrir afhub
           <ArrowDown className="size-4" />

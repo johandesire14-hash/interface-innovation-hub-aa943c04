@@ -152,21 +152,25 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
               <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#00B85E]/20 bg-[#00B85E]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#8DF5BC]">
                 <Sparkles className="size-3" />
               </div>
-              <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
+              <h2 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl">
                 Continuez à progresser
               </h2>
               <p className="mt-1 max-w-xl text-sm text-zinc-400">
                 Retrouvez vos formations, reprenez une leçon et avancez à votre rythme.
               </p>
             </div>
-            <div className="relative w-full sm:w-64">
+            <div className="w-full sm:w-64">
+              <label htmlFor="client-course-search" className="mb-1.5 block text-xs font-medium text-zinc-300">Rechercher un cours</label>
+              <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
               <input
+                id="client-course-search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Rechercher un cours"
+                placeholder="Saisir un titre ou un sujet"
                 className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-9 pr-3 text-xs text-white outline-none placeholder:text-zinc-600 focus:border-[#00B85E]/50"
               />
+              </div>
             </div>
           </div>
 
@@ -182,6 +186,7 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
               <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
                 Les formations auxquelles vous avez accès apparaîtront ici.
               </p>
+              <button type="button" onClick={onBack} className="mt-6 rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-zinc-200 hover:bg-white/5">Retour à l’entreprise</button>
             </div>
           ) : (
             <>
@@ -212,7 +217,7 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                       <button
                         type="button"
                         onClick={() => openCourse(courseInProgress)}
-                        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#00D26A] px-4 py-2.5 text-xs font-black text-black shadow-lg shadow-emerald-950/40 hover:bg-[#00B85E]"
+                        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#2ab66e] px-4 py-2.5 text-xs font-black text-[#06351f] shadow-lg shadow-emerald-950/40 hover:bg-[#238f59]"
                       >
                         <Play className="size-3.5 fill-current" /> Reprendre le cours
                       </button>
@@ -251,7 +256,7 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                     key={value}
                     type="button"
                     onClick={() => setFilter(value)}
-                    className={`rounded-lg px-3 py-2 text-xs font-bold transition ${filter === value ? "bg-[#00D26A] text-black" : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"}`}
+                    className={`rounded-lg px-3 py-2 text-xs font-bold transition ${filter === value ? "bg-[#2ab66e] text-[#06351f]" : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"}`}
                   >
                     {label}
                   </button>

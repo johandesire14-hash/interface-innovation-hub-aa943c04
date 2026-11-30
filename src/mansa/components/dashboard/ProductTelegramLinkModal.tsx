@@ -275,7 +275,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <div className={`size-7 rounded-lg flex items-center justify-center ${isSelected ? "bg-[#00D26A] text-black" : "bg-white/5 text-zinc-400"}`}>
+                      <div className={`size-7 rounded-lg flex items-center justify-center ${isSelected ? "bg-[#2ab66e] text-[#06351f]" : "bg-white/5 text-zinc-400"}`}>
                         <Send className="size-3.5" />
                       </div>
                       <div>
@@ -316,7 +316,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
             <div className="rounded-2xl border border-[#00D26A]/40 bg-[#111318] p-5 space-y-4 animate-in fade-in duration-200">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="size-2 rounded-full bg-[#00D26A] animate-pulse" />
+                  <span className="size-2 rounded-full bg-[#2ab66e] animate-pulse" />
                   <h4 className="text-xs font-bold text-white">
                     Schéma simple : Connecter un nouveau canal en 3 étapes
                   </h4>
@@ -326,7 +326,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
 
               {/* ÉTAPE 1 */}
               <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
-                <div className="size-6 rounded-full bg-[#00D26A] text-black font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
+                <div className="size-6 rounded-full bg-[#2ab66e] text-[#06351f] font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
                   1
                 </div>
                 <div className="flex-1 space-y-1.5">
@@ -352,7 +352,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
 
               {/* ÉTAPE 2 */}
               <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
-                <div className="size-6 rounded-full bg-[#00D26A] text-black font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
+                <div className="size-6 rounded-full bg-[#2ab66e] text-[#06351f] font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
                   2
                 </div>
                 <div className="flex-1 space-y-1.5">
@@ -382,7 +382,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
                       <button
                         type="button"
                         onClick={handleCopyCode}
-                        className="text-[11px] text-white bg-[#00D26A] hover:bg-[#00B85E] text-black px-2.5 py-0.5 rounded font-semibold cursor-pointer flex items-center gap-1"
+                        className="text-[11px] text-white bg-[#2ab66e] hover:bg-[#238f59] text-[#06351f] px-2.5 py-0.5 rounded font-semibold cursor-pointer flex items-center gap-1"
                       >
                         {isCopiedCode ? <Check className="size-3" /> : <Copy className="size-3" />}
                         <span>{isCopiedCode ? "Copié !" : "Copier le code"}</span>
@@ -394,7 +394,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
 
               {/* ÉTAPE 3 */}
               <div className="flex items-start gap-3 p-3 rounded-xl bg-[#00D26A]/10 border border-[#00D26A]/20">
-                <div className="size-6 rounded-full bg-[#00D26A] text-black font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
+                <div className="size-6 rounded-full bg-[#2ab66e] text-[#06351f] font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
                   3
                 </div>
                 <div className="flex-1 space-y-1">
@@ -433,7 +433,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
             <button
               type="button"
               onClick={handleSave}
-              className="px-5 py-2 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-xs font-bold text-black transition-all shadow-md cursor-pointer flex items-center gap-1.5"
+              className="px-5 py-2 rounded-xl bg-[#2ab66e] hover:bg-[#238f59] text-xs font-bold text-[#06351f] transition-all shadow-md cursor-pointer flex items-center gap-1.5"
             >
               <Check className="size-4" />
               <span>Enregistrer le canal lié</span>

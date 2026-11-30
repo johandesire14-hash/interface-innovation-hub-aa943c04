@@ -12,4 +12,5 @@ export function AffiliateTable({ columns, children, empty }: { columns: string[]
 }
 
 export const affiliateCell = "px-4 py-4 align-top break-words tabular-nums";
+export const affiliateNumberCell = `${affiliateCell} text-right`;
 export const affiliateTab = "min-h-11 rounded-none border-b-2 border-transparent px-4 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none";

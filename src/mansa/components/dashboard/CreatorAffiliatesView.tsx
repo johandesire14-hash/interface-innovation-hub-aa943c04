@@ -10,7 +10,7 @@ import { getCreatorAffiliateSales, type AffiliateInvitation } from "../../servic
 import { computeLinkPerformance, summarizeByAffiliate } from "../../services/affiliateEarnings";
 import { CurrencyCode, formatCurrency } from "../../utils/currency";
 import { getUserFacingErrorMessage } from "../../utils/userFacingError";
-import { AffiliateTable, affiliateCell, affiliateTab } from "./AffiliateTable";
+import { AffiliateTable, affiliateCell, affiliateNumberCell, affiliateTab } from "./AffiliateTable";
 import { AffiliateHistory } from "./AffiliateHistory";
 import { CreatorAffiliateManagement, type AffiliateManagedOffer } from "./CreatorAffiliateManagement";
 import { matchesAffiliateSale, referralAmounts, referralDate, scopedAffiliateData } from "./affiliatePresentation";
@@ -132,7 +132,7 @@ export const CreatorAffiliatesView: React.FC<Props> = ({ currency = "XOF", compa
                     </Button>
                   </div>
                 </td>
-                <td className={affiliateCell}>{affiliate.sales}</td><td className={`${affiliateCell} font-medium`}>{money(affiliate.revenue)}</td>
+                <td className={affiliateNumberCell}>{affiliate.sales}</td><td className={`${affiliateNumberCell} font-medium`}>{money(affiliate.revenue)}</td>
               </tr>)}
             </AffiliateTable>
           </section>
@@ -140,7 +140,7 @@ export const CreatorAffiliatesView: React.FC<Props> = ({ currency = "XOF", compa
         <TabsContent value="revenue" className="mt-0 py-6">
           <div className="mb-6 flex flex-wrap gap-x-10 gap-y-4"><div><p className="text-xs text-muted-foreground">Gagné par l’entreprise</p><p className="mt-1 text-xl font-bold">{money(totals.revenue - totals.commission)}</p></div><div><p className="text-xs text-muted-foreground">Commissions des parrains</p><p className="mt-1 text-xl font-bold">{money(totals.commission)}</p></div></div>
           <AffiliateTable columns={["Parrain", "Produit", "Gagné par l’entreprise", "Commission du parrain"]} empty={performance.some((row) => row.sales > 0) ? undefined : "Aucun revenu de parrainage enregistré."}>
-            {performance.filter((row) => row.sales > 0).map((row) => <tr key={row.link.id}><td className={affiliateCell}><UserProfileLink userId={row.link.affiliateUid}>{names[row.link.affiliateUid]}</UserProfileLink></td><td className={affiliateCell}>{row.link.productName}</td><td className={affiliateCell}>{money(row.revenue - row.commission)}</td><td className={affiliateCell}>{money(row.commission)}<span className="mt-1 block text-xs text-muted-foreground">{row.link.commissionRate} %</span></td></tr>)}
+            {performance.filter((row) => row.sales > 0).map((row) => <tr key={row.link.id}><td className={affiliateCell}><UserProfileLink userId={row.link.affiliateUid}>{names[row.link.affiliateUid]}</UserProfileLink></td><td className={affiliateCell}>{row.link.productName}</td><td className={affiliateNumberCell}>{money(row.revenue - row.commission)}</td><td className={affiliateNumberCell}>{money(row.commission)}<span className="mt-1 block text-xs text-muted-foreground">{row.link.commissionRate} %</span></td></tr>)}
           </AffiliateTable>
           <p className="mt-3 text-xs text-muted-foreground">Gagné par l’entreprise : prix des achats moins la commission du parrain, avant autres frais éventuels.</p>
         </TabsContent>

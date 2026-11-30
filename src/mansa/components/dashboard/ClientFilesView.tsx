@@ -105,19 +105,23 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
               <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#43E890]">
                 Ressources disponibles
               </div>
-              <h2 className="text-2xl font-black tracking-tight sm:text-3xl">Votre bibliothèque</h2>
+              <h2 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl">Votre bibliothèque</h2>
               <p className="mt-1 text-sm text-zinc-400">
                 Retrouvez vos documents et téléchargez-les quand vous en avez besoin.
               </p>
             </div>
-            <div className="relative w-full sm:w-64">
+            <div className="w-full sm:w-64">
+              <label htmlFor="client-file-search" className="mb-1.5 block text-xs font-medium text-zinc-300">Rechercher un fichier</label>
+              <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
               <input
+                id="client-file-search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Rechercher un fichier"
+                placeholder="Saisir un nom ou un type"
                 className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-9 pr-3 text-xs text-white outline-none placeholder:text-zinc-600 focus:border-[#00B85E]/50"
               />
+              </div>
             </div>
           </div>
 
@@ -137,7 +141,7 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                       key={value}
                       type="button"
                       onClick={() => setFilter(value)}
-                      className={`rounded-lg px-3 py-2 text-xs font-bold transition ${filter === value ? "bg-[#00D26A] text-black" : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"}`}
+                      className={`rounded-lg px-3 py-2 text-xs font-bold transition ${filter === value ? "bg-[#2ab66e] text-[#06351f]" : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"}`}
                     >
                       {label}
                     </button>
@@ -181,7 +185,7 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onDownload(file)}
-                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#00D26A] py-2.5 text-xs font-black text-black hover:bg-[#00B85E]"
+                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2ab66e] py-2.5 text-xs font-black text-[#06351f] hover:bg-[#238f59]"
                       >
                         <Download className="size-3.5" /> Télécharger
                       </button>
@@ -196,6 +200,7 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                     Les fichiers disponibles apparaîtront ici dès qu’ils seront associés à votre
                     accès.
                   </p>
+                  <button type="button" onClick={onBack} className="mt-6 rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-zinc-200 hover:bg-white/5">Retour à l’entreprise</button>
                 </div>
               )}
 

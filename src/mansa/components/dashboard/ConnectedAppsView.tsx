@@ -669,7 +669,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
               <div className="flex items-center gap-2 pt-2">
                 <button
                   onClick={() => handleOpenInstallModal("telegram")}
-                  className="flex-1 py-2.5 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black text-xs font-bold transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 rounded-xl bg-[#2ab66e] hover:bg-[#238f59] text-[#06351f] text-xs font-bold transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <Plus className="size-3.5" />
                   <span>Installer sur un business</span>
@@ -723,7 +723,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
               <div className="flex items-center gap-2 pt-2">
                 <button
                   onClick={() => handleOpenInstallModal("discord")}
-                  className="flex-1 py-2.5 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black text-xs font-bold transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 rounded-xl bg-[#2ab66e] hover:bg-[#238f59] text-[#06351f] text-xs font-bold transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <Plus className="size-3.5" />
                   <span>Installer sur un business</span>
@@ -755,7 +755,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
               </div>
               <button
                 onClick={() => handleOpenInstallModal("courses")}
-                className="w-full py-1.5 rounded-lg bg-[#00D26A] hover:bg-[#00B85E] text-xs font-semibold text-black transition-colors cursor-pointer"
+                className="w-full py-1.5 rounded-lg bg-[#2ab66e] hover:bg-[#238f59] text-xs font-semibold text-[#06351f] transition-colors cursor-pointer"
               >
                 + Installer sur un business
               </button>
@@ -776,7 +776,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
               </div>
               <button
                 onClick={() => handleOpenInstallModal("files")}
-                className="w-full py-1.5 rounded-lg bg-[#00D26A] hover:bg-[#00B85E] text-xs font-semibold text-black transition-colors cursor-pointer"
+                className="w-full py-1.5 rounded-lg bg-[#2ab66e] hover:bg-[#238f59] text-xs font-semibold text-[#06351f] transition-colors cursor-pointer"
               >
                 + Installer sur un business
               </button>
@@ -1095,7 +1095,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
 
                 <button
                   onClick={handleCopyCode}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black px-4 py-2.5 text-xs font-bold transition-all shadow-md cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#2ab66e] hover:bg-[#238f59] text-[#06351f] px-4 py-2.5 text-xs font-bold transition-all shadow-md cursor-pointer"
                 >
                   {isCopiedCode ? (
                     <>
@@ -1156,7 +1156,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                     </button>
                     <button
                       onClick={() => setSubView("telegram")}
-                      className="px-4 py-2 rounded-lg bg-[#00D26A] hover:bg-[#00B85E] text-black font-extrabold text-xs cursor-pointer shadow-lg transition-all"
+                      className="px-4 py-2 rounded-lg bg-[#2ab66e] hover:bg-[#238f59] text-[#06351f] font-extrabold text-xs cursor-pointer shadow-lg transition-all"
                     >
                       Poursuivre la configuration du produit ›
                     </button>
@@ -1187,7 +1187,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             {isVerifiedLive && (
               <button
                 onClick={() => setSubView("telegram")}
-                className="px-5 py-2.5 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black font-extrabold text-xs cursor-pointer shadow-lg transition-all"
+                className="px-5 py-2.5 rounded-xl bg-[#2ab66e] hover:bg-[#238f59] text-[#06351f] font-extrabold text-xs cursor-pointer shadow-lg transition-all"
               >
                 Poursuivre la configuration du produit
               </button>
@@ -1256,7 +1256,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsAddDiscordModalOpen(true)}
-                className="flex items-center gap-2 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black px-4 py-2 text-xs font-bold transition-all shadow-md cursor-pointer"
+                className="flex items-center gap-2 rounded-xl bg-[#2ab66e] hover:bg-[#238f59] text-[#06351f] px-4 py-2 text-xs font-bold transition-all shadow-md cursor-pointer"
               >
                 <Plus className="size-4" />
                 <span>Ajouter un serveur</span>
@@ -1276,7 +1276,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                 </p>
                 <button
                   onClick={() => setIsAddDiscordModalOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black px-4 py-2 text-xs font-bold transition-all shadow-md cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#2ab66e] hover:bg-[#238f59] text-[#06351f] px-4 py-2 text-xs font-bold transition-all shadow-md cursor-pointer"
                 >
                   <Plus className="size-4" />
                   <span>Connecter un serveur</span>
@@ -1443,7 +1443,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                   onClick={() => {
                     window.open("https://discord.com/api/oauth2/authorize", "_blank");
                   }}
-                  className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00D26A] hover:bg-[#00B85E] text-black font-semibold text-xs cursor-pointer transition-colors"
+                  className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2ab66e] hover:bg-[#238f59] text-[#06351f] font-semibold text-xs cursor-pointer transition-colors"
                 >
                   <ExternalLink className="size-3" />
                   <span>Inviter le bot Discord</span>
@@ -1522,7 +1522,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
               <button
                 type="submit"
                 disabled={!newDiscordServerName.trim()}
-                className="px-4 py-2 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] disabled:opacity-50 text-xs font-bold text-black transition-all shadow-md cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#2ab66e] hover:bg-[#238f59] disabled:opacity-50 text-xs font-bold text-[#06351f] transition-all shadow-md cursor-pointer"
               >
                 Connecter le serveur
               </button>
@@ -1623,7 +1623,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                   setIsManageRolesModalOpen(false);
                   setSelectedServerForRoles(null);
                 }}
-                className="px-4 py-2 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-xs font-bold text-black transition-all shadow-md cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#2ab66e] hover:bg-[#238f59] text-xs font-bold text-[#06351f] transition-all shadow-md cursor-pointer"
               >
                 Terminer
               </button>
@@ -1751,7 +1751,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                 type="button"
                 disabled={selectedProductIdsToLink.length === 0}
                 onClick={handleConfirmLinkToProducts}
-                className="px-5 py-2.5 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black text-xs font-bold transition-all shadow-md disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[#2ab66e] hover:bg-[#238f59] text-[#06351f] text-xs font-bold transition-all shadow-md disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 {selectedAppToInstall.id === "telegram"
                   ? "Continuer vers Telegram"
