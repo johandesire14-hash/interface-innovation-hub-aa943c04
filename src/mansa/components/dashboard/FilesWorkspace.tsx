@@ -358,9 +358,6 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
                 Application Fichiers
               </div>
               <h1 className="mt-1 text-2xl font-bold text-white">Fichiers du produit</h1>
-              <p className="mt-1 text-xs text-zinc-400">
-                Gérez les ressources téléchargeables liées aux offres sélectionnées.
-              </p>
             </div>
             <button
               type="button"
@@ -373,13 +370,6 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
               <Plus className="size-4" /> Ajouter un fichier
             </button>
           </div>
-          <p
-            className="rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-xs leading-relaxed text-amber-200"
-            role="note"
-          >
-            Les fichiers sont enregistrés dans votre bibliothèque et restent disponibles sur vos
-            appareils.
-          </p>
           {saveError && (
             <p role="alert" className="text-xs text-red-300">
               {saveError}

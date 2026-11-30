@@ -3,6 +3,7 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 import { renderErrorPage } from "./lib/error-page";
 import { handleTelegramRequest } from "./mansa/server/telegramBot";
 import { handleDiscordRequest } from "./mansa/server/discordBot";
+import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -34,5 +35,6 @@ const telegramApiMiddleware = createMiddleware().server(async ({ request, next }
 });
 
 export const startInstance = createStart(() => ({
+  functionMiddleware: [attachSupabaseAuth],
   requestMiddleware: [errorMiddleware, csrfMiddleware, telegramApiMiddleware],
 }));

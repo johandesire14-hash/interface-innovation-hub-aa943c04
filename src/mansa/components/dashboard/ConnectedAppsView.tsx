@@ -617,10 +617,6 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                 <Layers className="size-7 text-[#0055ff]" />
                 <span>Applications & Intégrations</span>
               </h1>
-              <p className="text-xs text-zinc-400 mt-1">
-                Installez des applications sur vos business pour connecter vos canaux Telegram,
-                serveurs Discord et cours vidéo.
-              </p>
             </div>
           </div>
 
@@ -828,9 +824,6 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
 
           {/* Title Row: description and the single primary channel action */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-            <p className="text-xs text-zinc-400 max-w-xl">
-              Gestion des canaux et groupes connectés via le bot de vérification.
-            </p>
 
             {/* + Ajouter un canal / groupe Button */}
             <div className="flex items-center gap-2">
@@ -1245,10 +1238,6 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                   Discord
                 </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
-                  Gestion des serveurs et synchronisation automatique des rôles VIP via le bot
-                  Discord.
-                </p>
               </div>
             </div>
 

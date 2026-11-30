@@ -490,10 +490,6 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
               Paiement
             </h1>
           </div>
-          <p className="text-xs text-zinc-400 mt-1 max-w-2xl leading-relaxed">
-            Consultez votre solde en temps réel, suivez vos encaissements Mobile Money & Cartes, et
-            demandez vos virements de fonds vers votre compte bancaire ou wallet.
-          </p>
         </div>
 
         {/* Action Buttons */}
@@ -996,10 +992,6 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl border border-white/[0.08] bg-[#0c0d0e]">
             <div>
               <h3 className="text-base font-bold text-white">Demandes de Virement de Fonds</h3>
-              <p className="text-xs text-zinc-400 mt-0.5">
-                Retirez vos fonds disponibles vers votre compte Wave, Orange Money, MTN MoMo ou
-                compte bancaire.
-              </p>
             </div>
             <div className="flex items-center gap-3">
               <div className="text-right">

@@ -318,9 +318,6 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
       <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-6 space-y-4">
         <div>
           <h3 className="text-base font-bold text-white">Marketplace des Talents Mansa</h3>
-          <p className="text-xs text-zinc-400 mt-0.5">
-            Recrutez des opérateurs experts rodés aux meilleures pratiques des communautés rentables.
-          </p>
         </div>
 
         <div className="pt-2">

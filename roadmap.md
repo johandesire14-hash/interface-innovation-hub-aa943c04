@@ -1,5 +1,10 @@
 # Images de profil et bannières
 
+# Textes superflus
+- [ ] Retirer les explications permanentes superflues ; préserver titres, boutons, retours d’action et erreurs utiles.
+- [ ] Annuler l’outil d’analyse demandé puis abandonné ; ne pas supprimer l’infrastructure Cloud créée.
+- [ ] Vérifier les pages accessibles et les tests des écrans modifiés.
+
 # Partage (demande actuelle)
 
 - [ ] Rétablir l'ouverture du partage et vérifier les autres actions de partage et copie de liens.

@@ -106,9 +106,6 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                 Ressources disponibles
               </div>
               <h2 className="text-2xl font-black tracking-tight sm:text-3xl">Votre bibliothèque</h2>
-              <p className="mt-1 text-sm text-zinc-400">
-                Retrouvez vos documents et téléchargez-les quand vous en avez besoin.
-              </p>
             </div>
             <div className="relative w-full sm:w-64">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
