@@ -176,7 +176,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#12141a]">
           <div className="flex items-center gap-3">
-            <div className="size-10 rounded-2xl bg-[#229ED9]/20 text-[#229ED9] flex items-center justify-center font-bold">
+            <div className="size-10 rounded-2xl bg-[#00D26A]/20 text-[#43E890] flex items-center justify-center font-bold">
               <Send className="size-5" />
             </div>
             <div>
@@ -201,7 +201,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
           
           {/* Toast de succès */}
           {successToast && (
-            <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-2 animate-in fade-in">
+            <div className="p-3 rounded-xl bg-[#00D26A]/15 border border-[#00D26A]/30 text-[#00B85E] text-xs font-semibold flex items-center gap-2 animate-in fade-in">
               <CheckCircle2 className="size-4 shrink-0" />
               <span>{successToast}</span>
             </div>
@@ -214,15 +214,15 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
             </span>
 
             {selectedChannelName ? (
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[#0a0b0e] border border-emerald-500/30">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#0a0b0e] border border-[#00D26A]/30">
                 <div className="flex items-center gap-3">
-                  <div className="size-8 rounded-lg bg-[#229ED9]/15 text-[#229ED9] flex items-center justify-center font-bold">
+                  <div className="size-8 rounded-lg bg-[#00D26A]/15 text-[#43E890] flex items-center justify-center font-bold">
                     <Send className="size-4" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-white flex items-center gap-2">
                       <span>{selectedChannelName}</span>
-                      <span className="text-[10px] font-mono font-semibold text-emerald-400 bg-emerald-500/15 px-1.5 py-0.5 rounded">
+                      <span className="text-[10px] font-mono font-semibold text-[#00B85E] bg-[#00D26A]/15 px-1.5 py-0.5 rounded">
                         ✓ Actif
                       </span>
                     </h4>
@@ -248,7 +248,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
               <button
                 type="button"
                 onClick={() => setIsConnectingNew(!isConnectingNew)}
-                className="text-[11px] text-[#229ED9] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                className="text-[11px] text-[#43E890] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
               >
                 <PlusCircle className="size-3.5" />
                 <span>{isConnectingNew ? "Masquer l'assistant" : "+ Connecter un nouveau canal"}</span>
@@ -270,12 +270,12 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
                     }}
                     className={`flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
                       isSelected
-                        ? "border-[#229ED9] bg-[#229ED9]/10 text-white shadow-md"
+                        ? "border-[#00D26A] bg-[#00D26A]/10 text-white shadow-md"
                         : "border-white/10 bg-[#12141a] text-zinc-300 hover:border-white/20 hover:bg-[#161822]"
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <div className={`size-7 rounded-lg flex items-center justify-center ${isSelected ? "bg-[#229ED9] text-white" : "bg-white/5 text-zinc-400"}`}>
+                      <div className={`size-7 rounded-lg flex items-center justify-center ${isSelected ? "bg-[#00D26A] text-black" : "bg-white/5 text-zinc-400"}`}>
                         <Send className="size-3.5" />
                       </div>
                       <div>
@@ -293,7 +293,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
 
                     <div className="flex items-center gap-2">
                       {isSelected ? (
-                        <span className="text-[11px] font-bold text-[#229ED9] flex items-center gap-1">
+                        <span className="text-[11px] font-bold text-[#43E890] flex items-center gap-1">
                           <Check className="size-3.5" />
                           <span>Sélectionné</span>
                         </span>
@@ -313,10 +313,10 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
           {/* SCHÉMA SIMPLE 3 ÉTAPES POUR CONNECTER UN NOUVEAU CANAL            */}
           {/* ================================================================= */}
           {isConnectingNew && (
-            <div className="rounded-2xl border border-[#229ED9]/40 bg-[#0d1720] p-5 space-y-4 animate-in fade-in duration-200">
+            <div className="rounded-2xl border border-[#00D26A]/40 bg-[#111318] p-5 space-y-4 animate-in fade-in duration-200">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="size-2 rounded-full bg-[#229ED9] animate-pulse" />
+                  <span className="size-2 rounded-full bg-[#00D26A] animate-pulse" />
                   <h4 className="text-xs font-bold text-white">
                     Schéma simple : Connecter un nouveau canal en 3 étapes
                   </h4>
@@ -326,7 +326,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
 
               {/* ÉTAPE 1 */}
               <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
-                <div className="size-6 rounded-full bg-[#229ED9] text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
+                <div className="size-6 rounded-full bg-[#00D26A] text-black font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
                   1
                 </div>
                 <div className="flex-1 space-y-1.5">
@@ -337,13 +337,13 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
                     Dans votre canal Telegram, allez dans <em>Administrateurs &gt; Ajouter un admin</em> et recherchez :
                   </p>
                   <div className="flex items-center justify-between p-2 rounded-lg bg-black/40 border border-white/10">
-                    <code className="font-mono font-bold text-[#229ED9] text-xs">{BOT_USERNAME}</code>
+                    <code className="font-mono font-bold text-[#43E890] text-xs">{BOT_USERNAME}</code>
                     <button
                       type="button"
                       onClick={handleCopyBotUsername}
                       className="text-[11px] text-zinc-300 hover:text-white px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 font-semibold cursor-pointer flex items-center gap-1"
                     >
-                      {isCopiedBot ? <Check className="size-3 text-emerald-400" /> : <Copy className="size-3" />}
+                      {isCopiedBot ? <Check className="size-3 text-[#00B85E]" /> : <Copy className="size-3" />}
                       <span>{isCopiedBot ? "Copié !" : "Copier"}</span>
                     </button>
                   </div>
@@ -352,7 +352,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
 
               {/* ÉTAPE 2 */}
               <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
-                <div className="size-6 rounded-full bg-[#0055ff] text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
+                <div className="size-6 rounded-full bg-[#00D26A] text-black font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
                   2
                 </div>
                 <div className="flex-1 space-y-1.5">
@@ -382,7 +382,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
                       <button
                         type="button"
                         onClick={handleCopyCode}
-                        className="text-[11px] text-white bg-[#0055ff] hover:bg-[#0047d6] px-2.5 py-0.5 rounded font-semibold cursor-pointer flex items-center gap-1"
+                        className="text-[11px] text-white bg-[#00D26A] hover:bg-[#00B85E] text-black px-2.5 py-0.5 rounded font-semibold cursor-pointer flex items-center gap-1"
                       >
                         {isCopiedCode ? <Check className="size-3" /> : <Copy className="size-3" />}
                         <span>{isCopiedCode ? "Copié !" : "Copier le code"}</span>
@@ -393,19 +393,19 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
               </div>
 
               {/* ÉTAPE 3 */}
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                <div className="size-6 rounded-full bg-emerald-500 text-black font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-[#00D26A]/10 border border-[#00D26A]/20">
+                <div className="size-6 rounded-full bg-[#00D26A] text-black font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
                   3
                 </div>
                 <div className="flex-1 space-y-1">
-                  <div className="font-bold text-emerald-300 text-xs">
+                  <div className="font-bold text-[#43E890] text-xs">
                     Le Bot vous répond & synchronise le canal
                   </div>
                   <p className="text-[11px] text-zinc-300">
                     Le bot confirme la réception instantanément dans le canal. Votre canal apparaîtra aussitôt sélectionné ci-dessus !
                   </p>
                   <div className="flex items-center gap-2 text-[10px] text-zinc-400 pt-1 font-mono">
-                    <RefreshCw className="size-3 animate-spin text-[#229ED9]" />
+                    <RefreshCw className="size-3 animate-spin text-[#43E890]" />
                     <span>En attente de réception du code par @MansaAccess_Bot...</span>
                   </div>
                 </div>
@@ -418,7 +418,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
         {/* Footer */}
         <div className="p-4 border-t border-white/10 bg-[#12141a] flex items-center justify-between">
           <div className="text-[11px] text-zinc-400 flex items-center gap-1.5">
-            <ShieldCheck className="size-4 text-emerald-400" />
+            <ShieldCheck className="size-4 text-[#00B85E]" />
             <span>Changement instantané sans interruption pour vos clients</span>
           </div>
 
@@ -433,7 +433,7 @@ export const ProductTelegramLinkModal: React.FC<ProductTelegramLinkModalProps> =
             <button
               type="button"
               onClick={handleSave}
-              className="px-5 py-2 rounded-xl bg-[#229ED9] hover:bg-[#1c8ec4] text-xs font-bold text-white transition-all shadow-md cursor-pointer flex items-center gap-1.5"
+              className="px-5 py-2 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-xs font-bold text-black transition-all shadow-md cursor-pointer flex items-center gap-1.5"
             >
               <Check className="size-4" />
               <span>Enregistrer le canal lié</span>

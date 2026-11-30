@@ -125,7 +125,7 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
             <ArrowLeft className="size-4" />
             <span className="hidden sm:inline">Retour</span>
           </button>
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-300">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[#00D26A]/15 text-[#43E890]">
             <GraduationCap className="size-5" />
           </div>
           <div className="min-w-0">
@@ -149,7 +149,7 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
         <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-200">
+              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#00B85E]/20 bg-[#00B85E]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#8DF5BC]">
                 <Sparkles className="size-3" />
               </div>
               <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
@@ -165,19 +165,19 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Rechercher un cours"
-                className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-9 pr-3 text-xs text-white outline-none placeholder:text-zinc-600 focus:border-indigo-400/50"
+                className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-9 pr-3 text-xs text-white outline-none placeholder:text-zinc-600 focus:border-[#00B85E]/50"
               />
             </div>
           </div>
 
           {loading ? (
             <div className="flex min-h-64 items-center justify-center gap-2 text-sm text-zinc-400">
-              <span className="size-4 animate-spin rounded-full border-2 border-indigo-400 border-t-transparent" />{" "}
+              <span className="size-4 animate-spin rounded-full border-2 border-[#00B85E] border-t-transparent" />{" "}
               Chargement de vos cours…
             </div>
           ) : courses.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-white/10 bg-white/[0.025] px-6 py-16 text-center">
-              <BookOpen className="mx-auto size-10 text-indigo-300" />
+              <BookOpen className="mx-auto size-10 text-[#43E890]" />
               <h3 className="mt-4 text-lg font-bold">Aucun cours disponible pour le moment</h3>
               <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
                 Les formations auxquelles vous avez accès apparaîtront ici.
@@ -186,11 +186,11 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
           ) : (
             <>
               {courseInProgress && (
-                <section className="relative mb-8 overflow-hidden rounded-3xl border border-indigo-400/25 bg-gradient-to-br from-indigo-500/20 via-[#111729] to-[#0d1018] p-5 shadow-2xl shadow-indigo-950/20 sm:p-7">
-                  <div className="absolute -right-10 -top-16 size-56 rounded-full bg-indigo-400/10 blur-3xl" />
+                <section className="relative mb-8 overflow-hidden rounded-3xl border border-[#00B85E]/25 bg-gradient-to-br from-[#00D26A]/20 via-[#111729] to-[#0d1018] p-5 shadow-2xl shadow-emerald-950/20 sm:p-7">
+                  <div className="absolute -right-10 -top-16 size-56 rounded-full bg-[#00B85E]/10 blur-3xl" />
                   <div className="relative grid gap-6 lg:grid-cols-[1fr_280px] lg:items-end">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-indigo-200">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8DF5BC]">
                         Reprendre votre cours
                       </span>
                       <h3 className="mt-2 max-w-2xl text-2xl font-black sm:text-3xl">
@@ -201,18 +201,18 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                       </p>
                       <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-zinc-300">
                         <span className="inline-flex items-center gap-1.5">
-                          <BookOpen className="size-3.5 text-indigo-300" />{" "}
+                          <BookOpen className="size-3.5 text-[#43E890]" />{" "}
                           {getCourseLessons(courseInProgress)} leçons
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <Clock3 className="size-3.5 text-indigo-300" />{" "}
+                          <Clock3 className="size-3.5 text-[#43E890]" />{" "}
                           {courseInProgress.duration || "À votre rythme"}
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => openCourse(courseInProgress)}
-                        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-xs font-black text-white shadow-lg shadow-indigo-950/40 hover:bg-indigo-400"
+                        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#00D26A] px-4 py-2.5 text-xs font-black text-black shadow-lg shadow-emerald-950/40 hover:bg-[#00B85E]"
                       >
                         <Play className="size-3.5 fill-current" /> Reprendre le cours
                       </button>
@@ -220,13 +220,13 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                     <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
                       <div className="flex items-center justify-between text-xs font-semibold">
                         <span>Progression</span>
-                        <span className="text-indigo-200">
+                        <span className="text-[#8DF5BC]">
                           {progressMap.get(courseInProgress.id) || 0}%
                         </span>
                       </div>
                       <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
                         <div
-                          className="h-full rounded-full bg-indigo-400 transition-all"
+                          className="h-full rounded-full bg-[#00B85E] transition-all"
                           style={{ width: `${progressMap.get(courseInProgress.id) || 0}%` }}
                         />
                       </div>
@@ -251,7 +251,7 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                     key={value}
                     type="button"
                     onClick={() => setFilter(value)}
-                    className={`rounded-lg px-3 py-2 text-xs font-bold transition ${filter === value ? "bg-indigo-500 text-white" : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"}`}
+                    className={`rounded-lg px-3 py-2 text-xs font-bold transition ${filter === value ? "bg-[#00D26A] text-black" : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"}`}
                   >
                     {label}
                   </button>
@@ -273,9 +273,9 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                     return (
                       <article
                         key={course.id}
-                        className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#10131b] transition hover:-translate-y-0.5 hover:border-indigo-400/40 hover:shadow-xl hover:shadow-indigo-950/20"
+                        className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#10131b] transition hover:-translate-y-0.5 hover:border-[#00B85E]/40 hover:shadow-xl hover:shadow-emerald-950/20"
                       >
-                        <div className="relative flex h-24 items-end overflow-hidden bg-gradient-to-br from-indigo-500/35 via-blue-500/10 to-[#111522] p-4 sm:h-28">
+                        <div className="relative flex h-24 items-end overflow-hidden bg-gradient-to-br from-[#00D26A]/35 via-[#00D26A]/10 to-[#111522] p-4 sm:h-28">
                           {(course.coverImage || course.imageUrl) && (
                             <img
                               src={course.coverImage || course.imageUrl}
@@ -285,7 +285,7 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                           )}
                           <div className="absolute inset-0 bg-gradient-to-t from-[#10131b] to-transparent" />
                           {completed && (
-                            <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-emerald-400/15 px-2 py-1 text-[10px] font-bold text-emerald-300">
+                            <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#00B85E]/15 px-2 py-1 text-[10px] font-bold text-[#43E890]">
                               <Check className="size-3" /> Terminé
                             </span>
                           )}
@@ -301,7 +301,7 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                           <div className="mt-3">
                             <div className="mb-1.5 flex justify-between text-[10px] font-bold">
                               <span className="text-zinc-500">Progression</span>
-                              <span className={completed ? "text-emerald-300" : "text-indigo-300"}>
+                              <span className={completed ? "text-[#43E890]" : "text-[#43E890]"}>
                                 {progress}%
                               </span>
                             </div>
@@ -309,8 +309,8 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                               <div
                                 className={
                                   completed
-                                    ? "h-full rounded-full bg-emerald-400"
-                                    : "h-full rounded-full bg-indigo-400"
+                                    ? "h-full rounded-full bg-[#00B85E]"
+                                    : "h-full rounded-full bg-[#00B85E]"
                                 }
                                 style={{ width: `${progress}%` }}
                               />
@@ -319,7 +319,7 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                           <button
                             type="button"
                             onClick={() => openCourse(course)}
-                            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-2.5 text-xs font-black text-white transition hover:border-indigo-400/40 hover:bg-indigo-500/10"
+                            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-2.5 text-xs font-black text-white transition hover:border-[#00B85E]/40 hover:bg-[#00D26A]/10"
                           >
                             {completed ? "Revoir" : progress > 0 ? "Continuer" : "Commencer"}{" "}
                             <ChevronRight className="size-3.5" />
@@ -378,11 +378,11 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
               )}
 
               {courses.every((course) => (progressMap.get(course.id) || 0) >= 100) && (
-                <div className="mt-10 flex items-center gap-4 rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.06] p-5">
-                  <Trophy className="size-8 text-emerald-300" />
+                <div className="mt-10 flex items-center gap-4 rounded-2xl border border-[#00B85E]/20 bg-[#00B85E]/[0.06] p-5">
+                  <Trophy className="size-8 text-[#43E890]" />
                   <div>
                     <h3 className="font-black text-emerald-100">Félicitations !</h3>
-                    <p className="mt-1 text-xs text-emerald-200/70">
+                    <p className="mt-1 text-xs text-[#8DF5BC]/70">
                       Vous avez terminé toutes vos formations disponibles.
                     </p>
                   </div>

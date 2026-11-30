@@ -588,8 +588,8 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
     <div className="max-w-6xl mx-auto space-y-6 pb-12 select-none text-zinc-200">
       {/* SUCCESS TOAST NOTIFICATION */}
       {verificationSuccessToast && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-[#121316] p-4 text-xs font-semibold text-emerald-400 shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300">
-          <CheckCircle2 className="size-5 text-emerald-400 shrink-0" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-[#00D26A]/30 bg-[#121316] p-4 text-xs font-semibold text-[#00B85E] shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300">
+          <CheckCircle2 className="size-5 text-[#00B85E] shrink-0" />
           <span>{verificationSuccessToast}</span>
           <button
             onClick={() => setVerificationSuccessToast(null)}
@@ -614,7 +614,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
             <div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
-                <Layers className="size-7 text-[#0055ff]" />
+                <Layers className="size-7 text-[#00B85E]" />
                 <span>Applications & Intégrations</span>
               </h1>
               <p className="text-xs text-zinc-400 mt-1">
@@ -627,19 +627,19 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
           {/* Connected Apps Highlights Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Telegram App Card */}
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 flex flex-col justify-between space-y-4 hover:border-[#229ED9]/40 transition-all group">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 flex flex-col justify-between space-y-4 hover:border-[#00D26A]/40 transition-all group">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <TelegramIcon className="size-10" />
                     <div>
-                      <h3 className="text-base font-bold text-white group-hover:text-[#229ED9] transition-colors">
+                      <h3 className="text-base font-bold text-white group-hover:text-[#43E890] transition-colors">
                         Telegram
                       </h3>
                       <div className="flex items-center gap-2 text-[11px] text-zinc-400">
                         <span>↓ 1845 installations</span>
                         <span>•</span>
-                        <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                        <span className="text-[#00B85E] font-semibold flex items-center gap-1">
                           <Check className="size-3" /> Bot Admin Actif
                         </span>
                       </div>
@@ -661,7 +661,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                   </div>
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="text-zinc-400">Bot officiel :</span>
-                    <code className="text-[#229ED9] font-mono">@afhub_bot</code>
+                    <code className="text-[#43E890] font-mono">@afhub_bot</code>
                   </div>
                 </div>
               </div>
@@ -669,7 +669,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
               <div className="flex items-center gap-2 pt-2">
                 <button
                   onClick={() => handleOpenInstallModal("telegram")}
-                  className="flex-1 py-2.5 rounded-xl bg-[#0055ff] hover:bg-[#0047d6] text-white text-xs font-bold transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black text-xs font-bold transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <Plus className="size-3.5" />
                   <span>Installer sur un business</span>
@@ -685,13 +685,13 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             </div>
 
             {/* Discord App Card */}
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 flex flex-col justify-between space-y-4 hover:border-[#5865F2]/40 transition-all group">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 flex flex-col justify-between space-y-4 hover:border-[#00D26A]/40 transition-all group">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <DiscordIcon className="size-10" />
                     <div>
-                      <h3 className="text-base font-bold text-white group-hover:text-[#8c97f8] transition-colors">
+                      <h3 className="text-base font-bold text-white group-hover:text-[#8DF5BC] transition-colors">
                         Discord
                       </h3>
                       <div className="flex items-center gap-2 text-[11px] text-zinc-400">
@@ -723,7 +723,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
               <div className="flex items-center gap-2 pt-2">
                 <button
                   onClick={() => handleOpenInstallModal("discord")}
-                  className="flex-1 py-2.5 rounded-xl bg-[#0055ff] hover:bg-[#0047d6] text-white text-xs font-bold transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black text-xs font-bold transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <Plus className="size-3.5" />
                   <span>Installer sur un business</span>
@@ -743,7 +743,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             {/* Courses App */}
             <div className="rounded-xl border border-white/[0.06] bg-[#0c0d0e] p-4 flex flex-col justify-between space-y-3 hover:border-white/20 transition-colors">
               <div className="flex items-start gap-3">
-                <div className="size-9 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0 font-bold">
+                <div className="size-9 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-zinc-300 shrink-0 font-bold">
                   🎓
                 </div>
                 <div>
@@ -755,7 +755,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
               </div>
               <button
                 onClick={() => handleOpenInstallModal("courses")}
-                className="w-full py-1.5 rounded-lg bg-[#0055ff] hover:bg-[#0047d6] text-xs font-semibold text-white transition-colors cursor-pointer"
+                className="w-full py-1.5 rounded-lg bg-[#00D26A] hover:bg-[#00B85E] text-xs font-semibold text-black transition-colors cursor-pointer"
               >
                 + Installer sur un business
               </button>
@@ -764,7 +764,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             {/* Files / Downloads */}
             <div className="rounded-xl border border-white/[0.06] bg-[#0c0d0e] p-4 flex flex-col justify-between space-y-3 hover:border-white/20 transition-colors">
               <div className="flex items-start gap-3">
-                <div className="size-9 rounded-lg bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400 shrink-0 font-bold">
+                <div className="size-9 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-zinc-300 shrink-0 font-bold">
                   📁
                 </div>
                 <div>
@@ -776,7 +776,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
               </div>
               <button
                 onClick={() => handleOpenInstallModal("files")}
-                className="w-full py-1.5 rounded-lg bg-[#0055ff] hover:bg-[#0047d6] text-xs font-semibold text-white transition-colors cursor-pointer"
+                className="w-full py-1.5 rounded-lg bg-[#00D26A] hover:bg-[#00B85E] text-xs font-semibold text-black transition-colors cursor-pointer"
               >
                 + Installer sur un business
               </button>
@@ -815,12 +815,12 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
 
           {/* Banner if linked from a product */}
           {activeLinkedProduct && (
-            <div className="rounded-xl border border-blue-500/20 bg-blue-500/5 px-4 py-3 text-xs text-zinc-300 flex items-center justify-between">
+            <div className="rounded-xl border border-[#00D26A]/20 bg-[#00D26A]/5 px-4 py-3 text-xs text-zinc-300 flex items-center justify-between">
               <span>
                 Liaison en cours pour le produit :{" "}
                 <strong className="text-white">{activeLinkedProduct.title}</strong>
               </span>
-              <span className="text-[11px] text-blue-400 font-semibold">
+              <span className="text-[11px] text-[#43E890] font-semibold">
                 Choisissez ou ajoutez le canal/groupe à associer
               </span>
             </div>
@@ -869,7 +869,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                 ].map((section) => (
                   <section key={`tg-section-${section.key}`} className="space-y-2">
                     {section.label && (
-                      <span className="inline-flex rounded-lg border border-[#229ED9]/20 bg-[#229ED9]/10 px-3 py-1.5 text-[11px] font-semibold text-[#229ED9]">
+                      <span className="inline-flex rounded-lg border border-[#00D26A]/20 bg-[#00D26A]/10 px-3 py-1.5 text-[11px] font-semibold text-[#43E890]">
                         Lié à {section.label}
                       </span>
                     )}
@@ -880,7 +880,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                     className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0c0d0e] px-4 py-3.5 hover:border-white/15 transition-all group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="size-8 rounded-lg bg-[#229ED9]/10 border border-[#229ED9]/20 flex items-center justify-center text-[#229ED9] shrink-0">
+                      <div className="size-8 rounded-lg bg-[#00D26A]/10 border border-[#00D26A]/20 flex items-center justify-center text-[#43E890] shrink-0">
                         <Radio className="size-4" />
                       </div>
                       <div className="min-w-0">
@@ -890,7 +890,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                         <div className="flex items-center gap-2 text-[11px] text-zinc-400 mt-0.5">
                           <span className="font-mono">{channel.memberCount} membres</span>
                           <span>·</span>
-                          <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                          <span className="text-[#00B85E] font-semibold flex items-center gap-1">
                             <Check className="size-3" /> Bot Admin Actif
                           </span>
                         </div>
@@ -945,7 +945,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                     className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#0c0d0e] px-4 py-3 hover:border-white/10 transition-colors"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="size-8 rounded-lg bg-[#229ED9]/10 flex items-center justify-center text-[#229ED9]">
+                      <div className="size-8 rounded-lg bg-[#00D26A]/10 flex items-center justify-center text-[#43E890]">
                         <Radio className="size-4" />
                       </div>
                       <div>
@@ -989,7 +989,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             </button>
 
             <span className="text-xs text-zinc-400 font-mono flex items-center gap-1.5">
-              <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="size-2 rounded-full bg-[#00B85E] animate-pulse" />
               Bot officiel : <strong className="text-white">@MansaAccess_Bot</strong>
             </span>
           </div>
@@ -1014,7 +1014,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             <div className="space-y-1">
               <div className="text-xs font-bold text-white">Groupe Telegram</div>
               <div className="text-xs text-zinc-400">
-                Pour un groupe, ajoutez <code className="text-[#229ED9]">@MansaAccess_Bot</code>{" "}
+                Pour un groupe, ajoutez <code className="text-[#43E890]">@MansaAccess_Bot</code>{" "}
                 comme membre ou administrateur.
               </div>
             </div>
@@ -1025,7 +1025,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             <div className="space-y-1">
               <div className="text-xs font-bold text-white">Canal Telegram (Recommandé)</div>
               <div className="text-xs text-zinc-400">
-                Pour un canal, ajoutez <code className="text-[#229ED9]">@MansaAccess_Bot</code>{" "}
+                Pour un canal, ajoutez <code className="text-[#43E890]">@MansaAccess_Bot</code>{" "}
                 comme <strong>Administrateur du Canal</strong> avec le droit d'ajouter des membres
                 via liens d'invitation.
               </div>
@@ -1033,7 +1033,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
 
             <div className="flex items-center justify-between rounded-xl bg-[#14161c] border border-white/5 p-3 text-xs">
               <div className="flex items-center gap-2">
-                <Bot className="size-4 text-[#229ED9]" />
+                <Bot className="size-4 text-[#43E890]" />
                 <span className="text-zinc-400">Pseudo du Bot Administrateur :</span>
                 <code className="font-mono font-bold text-white bg-black/40 px-2 py-0.5 rounded border border-white/10">
                   @MansaAccess_Bot
@@ -1044,7 +1044,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                   navigator.clipboard?.writeText?.("@MansaAccess_Bot");
                   alert("Nom du bot copié : @MansaAccess_Bot");
                 }}
-                className="text-xs text-[#229ED9] hover:underline cursor-pointer font-semibold"
+                className="text-xs text-[#43E890] hover:underline cursor-pointer font-semibold"
               >
                 Copier le pseudo
               </button>
@@ -1074,7 +1074,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             {/* Code Box + Refetch + Copy Button */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl border border-[#0055ff]/40 bg-[#0055ff]/10 px-5 py-2.5 font-mono text-xl font-extrabold text-white tracking-[0.25em] min-w-[160px] text-center select-all shadow-inner">
+                <div className="rounded-xl border border-[#00D26A]/40 bg-[#00D26A]/10 px-5 py-2.5 font-mono text-xl font-extrabold text-white tracking-[0.25em] min-w-[160px] text-center select-all shadow-inner">
                   {verifyCode || "..."}
                 </div>
                 <span className="text-[10px] text-zinc-500 font-mono">Usage unique</span>
@@ -1088,14 +1088,14 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                   title="Régénérer un nouveau code"
                 >
                   <RefreshCw
-                    className={`size-3.5 ${isRefetching ? "animate-spin text-[#229ED9]" : "text-zinc-400"}`}
+                    className={`size-3.5 ${isRefetching ? "animate-spin text-[#43E890]" : "text-zinc-400"}`}
                   />
                   <span>Nouveau Code</span>
                 </button>
 
                 <button
                   onClick={handleCopyCode}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#0055ff] hover:bg-[#0047d6] text-white px-4 py-2.5 text-xs font-bold transition-all shadow-md cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black px-4 py-2.5 text-xs font-bold transition-all shadow-md cursor-pointer"
                 >
                   {isCopiedCode ? (
                     <>
@@ -1115,19 +1115,19 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             {/* Live Polling Status or Verified Confirmation */}
             <div className="pt-2 border-t border-white/[0.04]">
               {isVerifiedLive ? (
-                <div className="space-y-3 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                <div className="space-y-3 p-4 rounded-xl bg-[#00D26A]/10 border border-[#00D26A]/30 text-[#00B85E]">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-300">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#43E890]">
                       <CheckCircle2 className="size-4" />
                       <span>Canal détecté et lié en direct par @MansaAccess_Bot !</span>
                     </div>
-                    <span className="text-[10px] font-mono bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono bg-[#00D26A]/20 text-[#43E890] px-2 py-0.5 rounded">
                       Statut : Prêt pour la vente
                     </span>
                   </div>
 
                   {verifiedChannelMeta && (
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-black/40 p-3 rounded-lg border border-emerald-500/20 text-xs font-sans text-zinc-300">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-black/40 p-3 rounded-lg border border-[#00D26A]/20 text-xs font-sans text-zinc-300">
                       <div>
                         <span className="text-[10px] text-zinc-500 block">Nom du Canal :</span>
                         <strong className="text-white">{verifiedChannelMeta.title}</strong>
@@ -1156,7 +1156,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                     </button>
                     <button
                       onClick={() => setSubView("telegram")}
-                      className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs cursor-pointer shadow-lg transition-all"
+                      className="px-4 py-2 rounded-lg bg-[#00D26A] hover:bg-[#00B85E] text-black font-extrabold text-xs cursor-pointer shadow-lg transition-all"
                     >
                       Poursuivre la configuration du produit ›
                     </button>
@@ -1165,7 +1165,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
               ) : (
                 <div className="flex items-center justify-between text-xs text-zinc-400 font-mono">
                   <div className="flex items-center gap-2">
-                    <RefreshCw className="size-3.5 animate-spin text-[#229ED9]" />
+                    <RefreshCw className="size-3.5 animate-spin text-[#43E890]" />
                     <span>
                       En attente de réception du code par le Bot Telegram en temps réel...
                     </span>
@@ -1187,7 +1187,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             {isVerifiedLive && (
               <button
                 onClick={() => setSubView("telegram")}
-                className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs cursor-pointer shadow-lg transition-all"
+                className="px-5 py-2.5 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black font-extrabold text-xs cursor-pointer shadow-lg transition-all"
               >
                 Poursuivre la configuration du produit
               </button>
@@ -1226,12 +1226,12 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
 
           {/* Banner if linked from a product */}
           {activeLinkedProduct && (
-            <div className="rounded-xl border border-[#5865F2]/20 bg-[#5865F2]/5 px-4 py-3 text-xs text-zinc-300 flex items-center justify-between">
+            <div className="rounded-xl border border-[#00D26A]/20 bg-[#00D26A]/5 px-4 py-3 text-xs text-zinc-300 flex items-center justify-between">
               <span>
                 Liaison en cours pour le produit :{" "}
                 <strong className="text-white">{activeLinkedProduct.title}</strong>
               </span>
-              <span className="text-[11px] text-[#8c97f8] font-semibold">
+              <span className="text-[11px] text-[#8DF5BC] font-semibold">
                 Choisissez ou ajoutez le serveur Discord à associer
               </span>
             </div>
@@ -1256,7 +1256,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsAddDiscordModalOpen(true)}
-                className="flex items-center gap-2 rounded-xl bg-[#5865F2] hover:bg-[#4752c4] text-white px-4 py-2 text-xs font-bold transition-all shadow-md cursor-pointer"
+                className="flex items-center gap-2 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black px-4 py-2 text-xs font-bold transition-all shadow-md cursor-pointer"
               >
                 <Plus className="size-4" />
                 <span>Ajouter un serveur</span>
@@ -1276,7 +1276,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                 </p>
                 <button
                   onClick={() => setIsAddDiscordModalOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#5865F2] hover:bg-[#4752c4] text-white px-4 py-2 text-xs font-bold transition-all shadow-md cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black px-4 py-2 text-xs font-bold transition-all shadow-md cursor-pointer"
                 >
                   <Plus className="size-4" />
                   <span>Connecter un serveur</span>
@@ -1296,7 +1296,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                 ].map((section) => (
                   <section key={`discord-section-${section.key}`} className="space-y-2">
                     {section.label && (
-                      <span className="inline-flex rounded-lg border border-[#5865F2]/20 bg-[#5865F2]/10 px-3 py-1.5 text-[11px] font-semibold text-[#8c97f8]">
+                      <span className="inline-flex rounded-lg border border-[#00D26A]/20 bg-[#00D26A]/10 px-3 py-1.5 text-[11px] font-semibold text-[#8DF5BC]">
                         Lié à {section.label}
                       </span>
                     )}
@@ -1307,13 +1307,13 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                     className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-white/15 transition-all"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="size-9 rounded-lg bg-[#5865F2]/10 border border-[#5865F2]/20 flex items-center justify-center text-[#5865F2] shrink-0">
+                      <div className="size-9 rounded-lg bg-[#00D26A]/10 border border-[#00D26A]/20 flex items-center justify-center text-[#43E890] shrink-0">
                         <Server className="size-4" />
                       </div>
                       <div className="min-w-0">
                         <h4 className="text-sm font-bold text-white flex items-center gap-2 truncate">
                           <span className="truncate">{server.name}</span>
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 shrink-0">
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#00D26A]/15 text-[#00B85E] border border-[#00D26A]/20 shrink-0">
                             Connecté
                           </span>
                         </h4>
@@ -1324,7 +1324,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                           {server.rolesManaged.map((r, i) => (
                             <span
                               key={i}
-                              className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#5865F2]/20 text-[#8c97f8] border border-[#5865F2]/30"
+                              className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#00D26A]/20 text-[#8DF5BC] border border-[#00D26A]/30"
                             >
                               @{r}
                             </span>
@@ -1405,7 +1405,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                       className="rounded-xl border border-white/[0.08] bg-[#0c0d0e] p-3 flex items-center justify-between hover:border-white/15 transition-all"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="size-8 rounded-lg bg-[#5865F2]/10 flex items-center justify-center text-[#5865F2]">
+                        <div className="size-8 rounded-lg bg-[#00D26A]/10 flex items-center justify-center text-[#43E890]">
                           <Server className="size-4" />
                         </div>
                         <div>
@@ -1443,7 +1443,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                   onClick={() => {
                     window.open("https://discord.com/api/oauth2/authorize", "_blank");
                   }}
-                  className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#5865F2] hover:bg-[#4752c4] text-white font-semibold text-xs cursor-pointer transition-colors"
+                  className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00D26A] hover:bg-[#00B85E] text-black font-semibold text-xs cursor-pointer transition-colors"
                 >
                   <ExternalLink className="size-3" />
                   <span>Inviter le bot Discord</span>
@@ -1490,7 +1490,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                 value={newDiscordServerName}
                 onChange={(e) => setNewDiscordServerName(e.target.value)}
                 placeholder="ex. MON SERVEUR VIP 🚀"
-                className="w-full rounded-xl border border-white/[0.08] bg-[#0c0d0e] px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#5865F2] transition-colors"
+                className="w-full rounded-xl border border-white/[0.08] bg-[#0c0d0e] px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00D26A] transition-colors"
               />
             </div>
 
@@ -1503,7 +1503,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                 value={newDiscordRoleName}
                 onChange={(e) => setNewDiscordRoleName(e.target.value)}
                 placeholder="ex. Membre VIP"
-                className="w-full rounded-xl border border-white/[0.08] bg-[#0c0d0e] px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#5865F2] transition-colors"
+                className="w-full rounded-xl border border-white/[0.08] bg-[#0c0d0e] px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00D26A] transition-colors"
               />
               <p className="text-[11px] text-zinc-500 mt-1">
                 Le bot officiel attribuera automatiquement ce rôle aux clients dès confirmation de
@@ -1522,7 +1522,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
               <button
                 type="submit"
                 disabled={!newDiscordServerName.trim()}
-                className="px-4 py-2 rounded-xl bg-[#5865F2] hover:bg-[#4752c4] disabled:opacity-50 text-xs font-bold text-white transition-all shadow-md cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] disabled:opacity-50 text-xs font-bold text-black transition-all shadow-md cursor-pointer"
               >
                 Connecter le serveur
               </button>
@@ -1573,7 +1573,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                   {selectedServerForRoles.rolesManaged.map((role, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-lg bg-[#5865F2]/20 text-[#8c97f8] border border-[#5865F2]/30"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-lg bg-[#00D26A]/20 text-[#8DF5BC] border border-[#00D26A]/30"
                     >
                       <span>@{role}</span>
                       <button
@@ -1603,7 +1603,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                     }
                   }}
                   placeholder="ex. VIP Gold, Accès Pro..."
-                  className="flex-1 rounded-xl border border-white/[0.08] bg-[#0c0d0e] px-3.5 py-2 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#5865F2] transition-colors"
+                  className="flex-1 rounded-xl border border-white/[0.08] bg-[#0c0d0e] px-3.5 py-2 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00D26A] transition-colors"
                 />
                 <button
                   type="button"
@@ -1623,7 +1623,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                   setIsManageRolesModalOpen(false);
                   setSelectedServerForRoles(null);
                 }}
-                className="px-4 py-2 rounded-xl bg-[#5865F2] hover:bg-[#4752c4] text-xs font-bold text-white transition-all shadow-md cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-xs font-bold text-black transition-all shadow-md cursor-pointer"
               >
                 Terminer
               </button>
@@ -1702,7 +1702,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                         key={prod.id}
                         className={`flex items-center justify-between rounded-xl border p-3 cursor-pointer transition-all ${
                           isChecked
-                            ? "border-blue-500/60 bg-blue-500/10 text-white"
+                            ? "border-[#00D26A]/60 bg-[#00D26A]/10 text-white"
                             : "border-white/10 bg-[#0c0d0e] text-zinc-300 hover:border-white/20"
                         }`}
                       >
@@ -1717,7 +1717,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                                   : [...prev, prod.id],
                               );
                             }}
-                            className="size-4 accent-[#0055ff] rounded"
+                            className="size-4 accent-[#00D26A] rounded"
                           />
                           <div className="min-w-0">
                             <span className="text-xs font-bold block truncate text-white">
@@ -1751,7 +1751,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
                 type="button"
                 disabled={selectedProductIdsToLink.length === 0}
                 onClick={handleConfirmLinkToProducts}
-                className="px-5 py-2.5 rounded-xl bg-[#0055ff] hover:bg-[#0047d6] text-white text-xs font-bold transition-all shadow-md disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[#00D26A] hover:bg-[#00B85E] text-black text-xs font-bold transition-all shadow-md disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 {selectedAppToInstall.id === "telegram"
                   ? "Continuer vers Telegram"
@@ -1787,7 +1787,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
           </div>
 
           <div className="rounded-xl bg-black/60 border border-white/10 p-6 text-center space-y-3">
-            <div className="size-12 rounded-full bg-[#229ED9]/20 border border-[#229ED9]/40 flex items-center justify-center text-[#229ED9] mx-auto">
+            <div className="size-12 rounded-full bg-[#00D26A]/20 border border-[#00D26A]/40 flex items-center justify-center text-[#43E890] mx-auto">
               <Video className="size-6" />
             </div>
             <div className="space-y-1">

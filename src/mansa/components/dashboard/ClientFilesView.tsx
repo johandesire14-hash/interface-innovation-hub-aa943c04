@@ -80,7 +80,7 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
             <ArrowLeft className="size-4" />
             <span className="hidden sm:inline">Retour</span>
           </button>
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-300">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[#00D26A]/15 text-[#43E890]">
             <FileText className="size-5" />
           </div>
           <div className="min-w-0">
@@ -102,7 +102,7 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
         <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-blue-300">
+              <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#43E890]">
                 Ressources disponibles
               </div>
               <h2 className="text-2xl font-black tracking-tight sm:text-3xl">Votre bibliothèque</h2>
@@ -116,14 +116,14 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Rechercher un fichier"
-                className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-9 pr-3 text-xs text-white outline-none placeholder:text-zinc-600 focus:border-blue-400/50"
+                className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-9 pr-3 text-xs text-white outline-none placeholder:text-zinc-600 focus:border-[#00B85E]/50"
               />
             </div>
           </div>
 
           {loading ? (
             <div className="flex min-h-64 items-center justify-center gap-2 text-sm text-zinc-400">
-              <span className="size-4 animate-spin rounded-full border-2 border-blue-400 border-t-transparent" />{" "}
+              <span className="size-4 animate-spin rounded-full border-2 border-[#00B85E] border-t-transparent" />{" "}
               Chargement de votre bibliothèque…
             </div>
           ) : (
@@ -137,7 +137,7 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                       key={value}
                       type="button"
                       onClick={() => setFilter(value)}
-                      className={`rounded-lg px-3 py-2 text-xs font-bold transition ${filter === value ? "bg-blue-500 text-white" : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"}`}
+                      className={`rounded-lg px-3 py-2 text-xs font-bold transition ${filter === value ? "bg-[#00D26A] text-black" : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"}`}
                     >
                       {label}
                     </button>
@@ -153,13 +153,13 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                   {filteredFiles.map((file) => (
                     <article
                       key={file.id}
-                      className="group rounded-2xl border border-white/[0.08] bg-[#10131b] p-4 transition hover:-translate-y-0.5 hover:border-blue-400/40 hover:shadow-xl hover:shadow-blue-950/20"
+                      className="group rounded-2xl border border-white/[0.08] bg-[#10131b] p-4 transition hover:-translate-y-0.5 hover:border-[#00B85E]/40 hover:shadow-xl hover:shadow-emerald-950/20"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div className="flex size-11 items-center justify-center rounded-xl bg-blue-500/12 text-blue-300">
+                        <div className="flex size-11 items-center justify-center rounded-xl bg-[#00D26A]/12 text-[#43E890]">
                           {iconForFile(file)}
                         </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/10 px-2 py-1 text-[10px] font-bold text-emerald-300">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#00B85E]/10 px-2 py-1 text-[10px] font-bold text-[#43E890]">
                           <CheckCircle2 className="size-3" /> Disponible
                         </span>
                       </div>
@@ -181,7 +181,7 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onDownload(file)}
-                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500 py-2.5 text-xs font-black text-white hover:bg-blue-400"
+                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#00D26A] py-2.5 text-xs font-black text-black hover:bg-[#00B85E]"
                       >
                         <Download className="size-3.5" /> Télécharger
                       </button>
@@ -190,7 +190,7 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                 </div>
               ) : (
                 <div className="rounded-3xl border border-dashed border-white/10 bg-white/[0.025] px-6 py-16 text-center">
-                  <FileText className="mx-auto size-10 text-blue-300" />
+                  <FileText className="mx-auto size-10 text-[#43E890]" />
                   <h3 className="mt-4 text-lg font-bold">Votre bibliothèque est vide</h3>
                   <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
                     Les fichiers disponibles apparaîtront ici dès qu’ils seront associés à votre
