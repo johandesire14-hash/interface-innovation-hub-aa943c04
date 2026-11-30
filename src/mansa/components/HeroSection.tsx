@@ -1,5 +1,4 @@
 import React from "react";
-import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import wallet from "@/assets/hero-wallet.webp";
 import storefront from "@/assets/hero-storefront.webp";
@@ -26,13 +25,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenStudio }) => (
         >
           Créer ma boutique
         </Button>
-        <a
-          href="#solutions"
-          className="inline-flex h-14 items-center gap-2 rounded-full border border-white/30 px-7 text-base font-semibold text-white transition-colors hover:bg-white/10"
-        >
-          Découvrir afhub
-          <ArrowDown className="size-4" />
-        </a>
       </div>
       <div
         className="afhub-hero-carousel mt-8 aspect-[3/2] w-full max-w-[620px] sm:mt-2"
