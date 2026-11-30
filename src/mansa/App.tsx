@@ -122,15 +122,17 @@ export default function App({ openStudioOnMount = false }: { openStudioOnMount?:
   if (!currentUser) return <AppLoadingScreen />;
 
   return (
-    <Suspense fallback={<AppLoadingScreen />}>
-      <>
+    <>
+      <Suspense fallback={<AppLoadingScreen />}>
         <UserDashboard
           user={currentUser}
           onLogout={handleLogout}
           onOpenProductStudio={() => handleOpenStudio()}
           lang={lang}
         />
-        {isStudioOpen && (
+      </Suspense>
+      {isStudioOpen && (
+        <Suspense fallback={null}>
           <ProductCreationStudio
             isOpen={isStudioOpen}
             activeCurrency={userLocationInfo.currency}
@@ -143,8 +145,8 @@ export default function App({ openStudioOnMount = false }: { openStudioOnMount?:
               ? { initialCompanyId: getSavedCompanies(currentUser.uid)[0]!.id }
               : {})}
           />
-        )}
-      </>
-    </Suspense>
+        </Suspense>
+      )}
+    </>
   );
 }
