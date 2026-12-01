@@ -91,9 +91,6 @@ export const SecuritySettingsPanel: React.FC<SecuritySettingsPanelProps> = ({ em
           <LockKeyhole className="size-4 text-emerald-400" />
           <h4 className="font-semibold text-white">Modifier le mot de passe</h4>
         </div>
-        <p className="text-[11px] text-zinc-500">
-          Choisissez un mot de passe sécurisé d'au moins 6 caractères.
-        </p>
         <div className="grid gap-2 sm:grid-cols-2">
           <input
             required
@@ -131,17 +128,11 @@ export const SecuritySettingsPanel: React.FC<SecuritySettingsPanelProps> = ({ em
           </div>
           <span className="text-zinc-500 text-[11px]">Bientôt disponible</span>
         </div>
-        <p className="text-[11px] text-zinc-500">
-          La double authentification (2FA / MFA) sera disponible dans une prochaine mise à jour de la sécurité.
-        </p>
       </div>
 
       {/* Accès sans mot de passe / réinitialisation */}
       <div className="rounded-xl border border-white/[0.08] bg-[#14161b] p-4">
         <h4 className="font-semibold text-white">Réinitialisation par email</h4>
-        <p className="mt-1 text-[11px] text-zinc-500">
-          Envoyez un lien de réinitialisation sécurisé à {email || "votre adresse email"}.
-        </p>
         <button
           type="button"
           onClick={handleSendResetEmail}

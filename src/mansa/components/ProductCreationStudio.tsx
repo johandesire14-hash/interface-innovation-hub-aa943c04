@@ -1223,9 +1223,6 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                   <h3 className="text-sm font-bold text-white">
                     Questions fréquemment posées (FAQ)
                   </h3>
-                  <p className="text-[11px] text-zinc-400">
-                    Rassurez vos clients avec des réponses claires.
-                  </p>
                 </div>
                 <button
                   type="button"

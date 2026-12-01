@@ -490,10 +490,6 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
               Paiement
             </h1>
           </div>
-          <p className="text-xs text-zinc-400 mt-1 max-w-2xl leading-relaxed">
-            Consultez votre solde en temps réel, suivez vos encaissements Mobile Money & Cartes, et
-            demandez vos virements de fonds vers votre compte bancaire ou wallet.
-          </p>
         </div>
 
         {/* Action Buttons */}
@@ -622,11 +618,6 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                   currency={activeCurrency}
                 />
               </div>
-              <p className="text-[11px] text-zinc-500 leading-tight">
-                {isCompanyContext
-                  ? `Revenus nets générés exclusivement par l'entreprise ${contextName}.`
-                  : "Solde consolidé : ensemble de vos entreprises, affiliations et activités Mansa."}
-              </p>
             </div>
 
             {/* 2. Montant Disponible au Retrait */}
@@ -641,9 +632,6 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
               <div className="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400 tracking-tight">
                 <AnimatedNumber value={balance.availableBalance} currency={activeCurrency} />
               </div>
-              <p className="text-[11px] text-emerald-400/80 leading-tight">
-                Fonds débloqués prêts pour un virement immédiat vers vos comptes.
-              </p>
             </div>
 
             {/* 3. Montants en Attente (Période de compensation 48h) */}
@@ -657,9 +645,8 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
               <div className="text-2xl sm:text-3xl font-extrabold font-mono text-amber-400 tracking-tight">
                 <AnimatedNumber value={balance.pendingBalance} currency={activeCurrency} />
               </div>
-              <div className="flex items-center justify-between gap-2 pt-1">
-                <p className="text-[10px] text-zinc-500">Délai de compensation antifraude.</p>
-                {balance.pendingBalance > 0 && (
+              {balance.pendingBalance > 0 && (
+                <div className="flex justify-end pt-1">
                   <button
                     onClick={handleClearAllPending}
                     title="Simuler la fin du délai de 48h pour rendre les fonds disponibles"
@@ -667,8 +654,8 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                   >
                     Libérer maintenant ⚡
                   </button>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -977,9 +964,6 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
               <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-400">
                 <AnimatedNumber value={balance.totalWithdrawn} currency={activeCurrency} />
               </div>
-              <div className="text-[11px] text-zinc-500">
-                Montants reçus sur vos comptes Mobile Money ou bancaires.
-              </div>
             </div>
 
             <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 space-y-1">
@@ -987,19 +971,12 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
               <div className="text-xl sm:text-2xl font-bold font-mono text-white">
                 <AnimatedNumber value={balance.availableBalance} currency={activeCurrency} />
               </div>
-              <div className="text-[11px] text-zinc-500">
-                Fonds immédiatement transférables sans délai.
-              </div>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl border border-white/[0.08] bg-[#0c0d0e]">
             <div>
               <h3 className="text-base font-bold text-white">Demandes de Virement de Fonds</h3>
-              <p className="text-xs text-zinc-400 mt-0.5">
-                Retirez vos fonds disponibles vers votre compte Wave, Orange Money, MTN MoMo ou
-                compte bancaire.
-              </p>
             </div>
             <div className="flex items-center gap-3">
               <div className="text-right">
@@ -1143,11 +1120,6 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
           <div className="p-5 rounded-2xl border border-white/[0.08] bg-[#0c0d0e] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h3 className="text-base font-bold text-white">Comptes de Retrait Enregistrés</h3>
-              <p className="text-xs text-zinc-400 mt-1 max-w-2xl">
-                Ajoutez vos comptes Wave, Orange Money, MTN MoMo ou vos coordonnées bancaires
-                (IBAN/RIB). Ces comptes sont utilisés exclusivement pour vous verser vos fonds
-                gagnés.
-              </p>
             </div>
             <button
               onClick={() => setIsAddMethodModalOpen(true)}
@@ -1355,9 +1327,6 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 <h3 className="text-base font-bold text-white">
                   Configurer {newMethodType === "wave" ? "Wave" : newMethodLabel}
                 </h3>
-                <p className="mt-1 text-xs text-zinc-400">
-                  Ajoutez le compte qui recevra vos versements.
-                </p>
               </div>
             </div>
             <button

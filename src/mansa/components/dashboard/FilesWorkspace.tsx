@@ -358,9 +358,6 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
                 Application Fichiers
               </div>
               <h1 className="mt-1 text-2xl font-bold text-white">Fichiers du produit</h1>
-              <p className="mt-1 text-xs text-zinc-400">
-                Gérez les ressources téléchargeables liées aux offres sélectionnées.
-              </p>
             </div>
             <button
               type="button"
@@ -373,13 +370,6 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
               <Plus className="size-4" /> Ajouter un fichier
             </button>
           </div>
-          <p
-            className="rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-xs leading-relaxed text-amber-200"
-            role="note"
-          >
-            Les fichiers sont enregistrés dans votre bibliothèque et restent disponibles sur vos
-            appareils.
-          </p>
           {saveError && (
             <p role="alert" className="text-xs text-red-300">
               {saveError}
@@ -482,9 +472,6 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
           </button>
           <div>
             <h1 className="text-2xl font-bold text-white">Ajouter un fichier</h1>
-            <p className="mt-1 text-xs text-zinc-400">
-              Sélectionnez la ressource qui sera disponible après l’achat de l’offre.
-            </p>
           </div>
           <label className="flex min-h-52 cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-blue-500/40 bg-blue-500/5 px-6 text-center transition-colors hover:bg-blue-500/10">
             <input
@@ -502,9 +489,6 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
             </div>
             <span className="text-sm font-bold text-white">
               Cliquez pour sélectionner un fichier
-            </span>
-            <span className="mt-1 text-[11px] text-zinc-500">
-              PDF, ePub, ZIP, DOCX, MP3, logiciels et templates
             </span>
           </label>
           <label className="block space-y-1.5">

@@ -1062,9 +1062,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     <BrandLogo name="wave" className="size-10" />
                     <div>
                       <h3 className="text-base font-bold text-white">Configurer Wave</h3>
-                      <p className="mt-0.5 text-xs text-zinc-400">
-                        Ajoutez le compte qui recevra vos versements.
-                      </p>
                     </div>
                   </div>
                   <button

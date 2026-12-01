@@ -427,9 +427,6 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
             </div>
             <div className="rounded-2xl border border-white/[0.08] bg-[#292929] p-4">
               <label className="mb-1 block text-sm font-semibold text-white">Pays</label>
-              <p className="mb-2 text-xs text-zinc-400">
-                Les méthodes disponibles correspondent aux opérateurs de ce pays.
-              </p>
               <select
                 aria-label="Pays du retrait"
                 value={country}
@@ -451,9 +448,6 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
               <div>
                 <p className="text-sm font-semibold text-white">
                   Inclure les méthodes de retrait par défaut
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                  Activer automatiquement les nouvelles méthodes de retrait disponibles.
                 </p>
               </div>
               <button

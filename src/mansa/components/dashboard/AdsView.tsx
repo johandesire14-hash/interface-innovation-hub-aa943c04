@@ -90,11 +90,6 @@ export const AdsView: React.FC<AdsViewProps> = ({ lang = "fr", currency = "XAF" 
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             {lang === "fr" ? "Annonces & Acquisition de Trafic" : "Ads & Traffic Growth"}
           </h1>
-          <p className="text-xs text-zinc-400 mt-1">
-            {lang === "fr"
-              ? "Mettez vos produits en avant sur la marketplace Mansa, sponsorisez vos offres et suivez votre ROAS en direct."
-              : "Boost your products on the Marketplace Mansa discovery feed and track multi-channel ad conversions."}
-          </p>
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -116,7 +111,6 @@ export const AdsView: React.FC<AdsViewProps> = ({ lang = "fr", currency = "XAF" 
           <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono">
             <AnimatedNumber value={totalSpent} currency={activeCurrency} />
           </div>
-          <div className="text-[11px] text-zinc-400">Budget maîtrisé et plafonné</div>
         </div>
 
         <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 space-y-1.5">

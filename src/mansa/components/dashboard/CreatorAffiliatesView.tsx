@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { History, Trophy } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "../../context/AuthContext";
 import { getAffiliateLinksForCreator, type AffiliateLink } from "../../services/affiliateService";
@@ -89,7 +89,7 @@ export const CreatorAffiliatesView: React.FC<Props> = ({ currency = "XOF", compa
 
   return <main className="min-w-0 pb-16 text-foreground">
     <header className="flex flex-wrap items-start justify-between gap-4 pb-6">
-      <div><h1 className="text-xl font-bold">Parrains{companyName ? ` — ${companyName}` : ""}</h1><p className="mt-1 text-sm text-muted-foreground">Personnes qui partagent les liens de vos produits</p></div>
+      <div><h1 className="text-xl font-bold">Parrains{companyName ? ` — ${companyName}` : ""}</h1></div>
     </header>
     <Tabs defaultValue="dashboard">
       <TabsList className="h-auto w-full justify-start overflow-x-auto rounded-none border-b border-border bg-transparent p-0">
@@ -142,14 +142,13 @@ export const CreatorAffiliatesView: React.FC<Props> = ({ currency = "XOF", compa
           <AffiliateTable columns={["Parrain", "Produit", "Gagné par l’entreprise", "Commission du parrain"]} empty={performance.some((row) => row.sales > 0) ? undefined : "Aucun revenu de parrainage enregistré."}>
             {performance.filter((row) => row.sales > 0).map((row) => <tr key={row.link.id}><td className={affiliateCell}><UserProfileLink userId={row.link.affiliateUid}>{names[row.link.affiliateUid]}</UserProfileLink></td><td className={affiliateCell}>{row.link.productName}</td><td className={affiliateNumberCell}>{money(row.revenue - row.commission)}</td><td className={affiliateNumberCell}>{money(row.commission)}<span className="mt-1 block text-xs text-muted-foreground">{row.link.commissionRate} %</span></td></tr>)}
           </AffiliateTable>
-          <p className="mt-3 text-xs text-muted-foreground">Gagné par l’entreprise : prix des achats moins la commission du parrain, avant autres frais éventuels.</p>
         </TabsContent>
       </>}
       <TabsContent value="management"><CreatorAffiliateManagement offers={offers} onUpdateRate={onUpdateRate} /></TabsContent>
     </Tabs>
     <Dialog open={selectedAffiliate !== null} onOpenChange={(open) => { if (!open) setSelectedAffiliate(null); }}>
-      <DialogContent className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-lg">
-        <DialogHeader><DialogTitle>Parrainages de {selectedAffiliate ? names[selectedAffiliate] : "un parrain"}</DialogTitle><DialogDescription>Historique des personnes apportées par ce parrain sur les produits de l’entreprise.</DialogDescription></DialogHeader>
+      <DialogContent aria-describedby={undefined} className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-lg">
+        <DialogHeader><DialogTitle>Parrainages de {selectedAffiliate ? names[selectedAffiliate] : "un parrain"}</DialogTitle></DialogHeader>
         <AffiliateHistory sales={selectedSales} links={selectedLinks} currency={currency} />
       </DialogContent>
     </Dialog>

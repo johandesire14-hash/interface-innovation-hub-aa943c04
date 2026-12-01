@@ -175,11 +175,6 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
             </h1>
             {activeCompanyName && <span className="text-xs text-zinc-400">· {activeCompanyName}</span>}
           </div>
-          <p className="text-xs text-zinc-400 mt-1">
-            {lang === "fr"
-              ? "Déléguez la gestion de votre communauté, recrutez des modérateurs vérifiés et automatisez la paie de vos collaborateurs."
-              : "Delegate community management, hire verified staff and automate contractor payouts."}
-          </p>
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -212,9 +207,6 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
           <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono">
             {isLoadingTeam ? "..." : team.length}
           </div>
-          <div className="text-[11px] text-emerald-400">
-            {team.length > 0 ? "100% de missions honorées" : "0 collaborateur"}
-          </div>
         </div>
 
         <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 space-y-1.5">
@@ -222,7 +214,6 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
           <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono">
             ${totalPayroll.toFixed(2)}
           </div>
-          <div className="text-[11px] text-zinc-400">Prélevé directement sur vos revenus</div>
         </div>
 
         <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 space-y-1.5">
@@ -230,7 +221,6 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
           <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">
             {team.length > 0 ? `${avgRating} / 5` : "- / 5"}
           </div>
-          <div className="text-[11px] text-zinc-400">Évaluations vérifiées par Mansa</div>
         </div>
       </div>
 
@@ -318,9 +308,6 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
       <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-6 space-y-4">
         <div>
           <h3 className="text-base font-bold text-white">Marketplace des Talents Mansa</h3>
-          <p className="text-xs text-zinc-400 mt-0.5">
-            Recrutez des opérateurs experts rodés aux meilleures pratiques des communautés rentables.
-          </p>
         </div>
 
         <div className="pt-2">
@@ -328,11 +315,6 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
             <Star className="size-6 text-zinc-600" />
             <p className="text-xs font-semibold text-zinc-300">
               {lang === "fr" ? "Aucun talent disponible actuellement" : "No talents currently available"}
-            </p>
-            <p className="text-[11px] text-zinc-500 max-w-sm">
-              {lang === "fr"
-                ? "Les profils Mansa (modérateurs, développeurs de bots) apparaîtront dès l'ouverture des candidatures."
-                : "Talent profiles will be listed here once applications open."}
             </p>
           </div>
         </div>
