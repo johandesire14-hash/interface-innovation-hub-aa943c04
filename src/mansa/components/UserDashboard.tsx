@@ -3838,9 +3838,6 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 <div className="mansa-keyboard-scroll mx-auto flex h-[calc(100dvh-140px)] max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121316]">
                   <header className="flex shrink-0 items-center justify-between border-b border-white/10 bg-[#16171b] px-4 py-3 sm:px-5">
                     <div className="flex items-center gap-3">
-                      <div className="flex size-10 items-center justify-center rounded-xl border border-[#00B85E]/20 bg-[#00D26A]/10 text-[#00B85E]">
-                        <MessageSquare className="size-5" />
-                      </div>
                       <div>
                         <h1 className="text-sm font-bold text-white">Message</h1>
                         <p className="text-[11px] text-zinc-500">

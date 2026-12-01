@@ -3,11 +3,9 @@ import { ProfileImage } from "./ProfileImage";
 import React, { useEffect, useState } from "react";
 import {
   ArrowLeft,
-  BriefcaseBusiness,
   DollarSign,
   Loader2,
   MapPin,
-  Users,
 } from "lucide-react";
 import { getUserProfile, subscribeToCreatorTransactions } from "../../services/dbService";
 import { supabase } from "../../services/supabase";
@@ -134,14 +132,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
             {canShowOwned && (
               <section className="rounded-2xl border border-white/10 bg-[#181a1f] p-4">
-                <div className="mb-3 flex items-center gap-2"><BriefcaseBusiness className="size-5 text-emerald-400" /><h2 className="font-bold text-white">Espaces / Boutiques possédés</h2></div>
+                <div className="mb-3"><h2 className="font-bold text-white">Espaces / Boutiques possédés</h2></div>
                 {ownedSpaces.length ? ownedSpaces.map((space) => <div key={space.id} className="border-t border-white/[0.06] py-3 text-sm text-zinc-300">{space.name}</div>) : <p className="text-sm text-zinc-500">Aucun espace public.</p>}
               </section>
             )}
 
             {canShowJoined && (
               <section className="rounded-2xl border border-white/10 bg-[#181a1f] p-4">
-                <div className="mb-3 flex items-center gap-2"><Users className="size-5 text-emerald-400" /><h2 className="font-bold text-white">Communautés rejointes</h2></div>
+                <div className="mb-3"><h2 className="font-bold text-white">Communautés rejointes</h2></div>
                 {joinedCommunities.length ? joinedCommunities.map((community) => <div key={community.id} className="border-t border-white/[0.06] py-3 text-sm text-zinc-300">{community.name}</div>) : <p className="text-sm text-zinc-500">Aucune communauté publique.</p>}
               </section>
             )}

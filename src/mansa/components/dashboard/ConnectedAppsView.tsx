@@ -14,7 +14,6 @@ import {
   Users,
   MessageSquare,
   Sparkles,
-  Layers,
   ArrowRight,
   HelpCircle,
   Bell,
@@ -613,9 +612,8 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
-                <Layers className="size-7 text-[#00B85E]" />
-                <span>Applications & Intégrations</span>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Applications & Intégrations
               </h1>
               <p className="text-xs text-zinc-400 mt-1">
                 Installez des applications sur vos business pour connecter vos canaux Telegram,

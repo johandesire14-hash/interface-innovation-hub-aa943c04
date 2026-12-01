@@ -80,9 +80,6 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
             <ArrowLeft className="size-4" />
             <span className="hidden sm:inline">Retour</span>
           </button>
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[#00D26A]/15 text-[#43E890]">
-            <FileText className="size-5" />
-          </div>
           <div className="min-w-0">
             <h1 className="truncate text-sm font-black sm:text-base">Fichiers</h1>
             <p className="truncate text-[11px] text-zinc-400">{companyName} · Votre bibliothèque</p>

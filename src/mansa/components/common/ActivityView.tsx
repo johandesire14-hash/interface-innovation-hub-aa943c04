@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { Building2, ExternalLink, Package } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { getSavedCompanies, loadDiscoverableCompanies } from "../../utils/companyStorage";
 import { EnterpriseSubscription } from "../../types";
 import { getArchivedSubscriptions } from "../../utils/subscriptionsStorage";
@@ -53,9 +53,7 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ userKey, onOpenCompa
   return (
     <div className="space-y-6">
       <section>
-        <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-white">
-          <Building2 className="size-4 text-emerald-400" /> Entreprises rejointes
-        </h3>
+        <h3 className="mb-3 text-sm font-bold text-white">Entreprises rejointes</h3>
         {companies.length === 0 ? (
           <p className="text-xs text-zinc-500">Aucune entreprise dans votre activité.</p>
         ) : (
@@ -88,9 +86,7 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ userKey, onOpenCompa
         )}
       </section>
       <section>
-        <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-white">
-          <Package className="size-4 text-emerald-400" /> Produits achetés
-        </h3>
+        <h3 className="mb-3 text-sm font-bold text-white">Produits achetés</h3>
         {products.length === 0 ? (
           <p className="text-xs text-zinc-500">Aucun produit acheté dans votre activité.</p>
         ) : (

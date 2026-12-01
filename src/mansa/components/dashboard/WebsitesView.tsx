@@ -93,10 +93,7 @@ export const WebsitesView: React.FC<WebsitesViewProps> = ({ lang = "fr" }) => {
       <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-6 sm:p-8 space-y-6">
         
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/[0.08]">
-          <div className="flex items-start gap-4">
-            <div className="flex size-14 items-center justify-center rounded-2xl bg-[#0055ff]/10 text-[#0055ff] border border-[#0055ff]/20 shrink-0">
-              <Globe className="size-7" />
-            </div>
+          <div className="flex items-start">
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-lg font-bold text-white">Vitrine Officielle Mansa</h3>

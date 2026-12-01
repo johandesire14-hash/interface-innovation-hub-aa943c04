@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock3,
-  GraduationCap,
   Lock,
   Play,
   Search,
@@ -125,9 +124,6 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
             <ArrowLeft className="size-4" />
             <span className="hidden sm:inline">Retour</span>
           </button>
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[#00D26A]/15 text-[#43E890]">
-            <GraduationCap className="size-5" />
-          </div>
           <div className="min-w-0">
             <h1 className="truncate text-sm font-black sm:text-base">Cours & Formations</h1>
             <p className="truncate text-[11px] text-zinc-400">

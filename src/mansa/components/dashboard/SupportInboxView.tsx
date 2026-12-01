@@ -128,9 +128,6 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
               <span>Retour</span>
             </button>
           )}
-          <div className="flex size-10 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-400">
-            <MessageSquare className="size-5" />
-          </div>
           <div>
             <h1 className="text-sm font-bold text-white">{heading}</h1>
             <p className="text-[11px] text-zinc-500">{subtitle}</p>

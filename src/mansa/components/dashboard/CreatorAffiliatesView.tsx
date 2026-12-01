@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { History, Trophy } from "lucide-react";
+import { History } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -118,7 +118,7 @@ export const CreatorAffiliatesView: React.FC<Props> = ({ currency = "XOF", compa
             {totals.sales === 0 && <p className="mt-3 text-xs text-muted-foreground">Aucun parrainage confirmé enregistré. Le suivi automatique des ventes n’est pas encore disponible.</p>}
           </section>
           <section aria-labelledby="affiliate-ranking-title">
-            <h2 id="affiliate-ranking-title" className="mb-4 flex items-center gap-2 text-base font-semibold"><Trophy className="size-4" />Meilleurs parrains</h2>
+            <h2 id="affiliate-ranking-title" className="mb-4 text-base font-semibold">Meilleurs parrains</h2>
             <AffiliateTable columns={["Parrain", "Personnes apportées", "Ventes générées"]} empty={affiliates.length ? undefined : "Aucun parrain pour les produits de cette entreprise."}>
               {affiliates.map((affiliate, index) => <tr key={affiliate.affiliateUid} className="hover:bg-muted/40">
                 <td className={affiliateCell}>

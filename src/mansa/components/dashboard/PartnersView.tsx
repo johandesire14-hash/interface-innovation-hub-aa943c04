@@ -194,7 +194,6 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <Handshake className="size-6 text-[#0055ff]" />
             <h1 className="text-xl font-bold tracking-tight text-white">
               {lang === "fr" ? "Partenariats & Collaborations B2B" : "Partnerships & B2B Collaborations"}
             </h1>
