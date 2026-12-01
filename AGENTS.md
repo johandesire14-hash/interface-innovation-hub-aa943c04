@@ -44,4 +44,5 @@ use the editor.
 
 ## UI copy
 - Never add permanent helper text, explanatory paragraphs, hints, or reassurance copy to the site unless the user explicitly approves the proposed text and its placement. Implement the requested change first; present any suggested helper copy separately afterward and wait for approval before adding it. Preserve errors, validation feedback, action confirmations, legal terms, labels, product-authored descriptions, and actionable empty states unless the user asks to change them.
+- Never add decorative icons to page or section headers unless the user explicitly requests them. Use header icons only when they convey necessary meaning or when explicitly approved; do not add them for visual embellishment.
 - Never render "you can't / not allowed / reserved to / only X can" restriction text. Hide or omit the action for users it doesn't apply to; keep permission checks silent in logic and services. Why: the owner finds such messages confusing and unwanted. Genuine failure messages ("couldn't load, retry") are fine.
