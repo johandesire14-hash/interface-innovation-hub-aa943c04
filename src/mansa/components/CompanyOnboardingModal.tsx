@@ -32,14 +32,13 @@ export const CompanyOnboardingModal: React.FC<CompanyOnboardingModalProps> = ({
   const [description, setDescription] = useState("");
   const acceptedPayments = ALL_PAYMENT_IDS;
   const primaryCurrency = "XOF";
-  const [supportEmail, setSupportEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (!isOpen) return null;
 
   const getInitials = (str: string) => {
-    if (!str.trim()) return "EN";
+    if (!str.trim()) return "";
     return str
       .trim()
       .split(/\s+/)
@@ -66,7 +65,6 @@ export const CompanyOnboardingModal: React.FC<CompanyOnboardingModalProps> = ({
           acceptedPayments,
           primaryCurrency,
           logoInitials: getInitials(name),
-          supportEmail: supportEmail.trim(),
         });
         setIsSubmitting(false);
         onClose();
@@ -97,16 +95,6 @@ export const CompanyOnboardingModal: React.FC<CompanyOnboardingModalProps> = ({
       >
         {/* Modal Top Header Banner */}
         <div className="relative px-6 py-5 border-b border-white/10 bg-gradient-to-r from-[#14171f] via-[#101217] to-[#0e1014] flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-3">
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg font-bold text-white tracking-tight">
-                  {lang === "fr" ? "Créer une nouvelle entreprise" : "Create a new enterprise"}
-                </h2>
-              </div>
-            </div>
-          </div>
-
           <button
             onClick={onClose}
             className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
@@ -125,22 +113,7 @@ export const CompanyOnboardingModal: React.FC<CompanyOnboardingModalProps> = ({
             </div>
           )}
 
-          {/* 1. Identité de l'entreprise */}
           <div className="space-y-4 rounded-xl border border-white/10 bg-[#14161d] p-4.5">
-            <div className="flex items-center justify-between border-b border-white/5 pb-2.5">
-              <div className="flex items-center gap-2">
-                <h3 className="font-bold text-white text-xs uppercase tracking-wider">
-                  {lang === "fr" ? "Identité de l'Entreprise" : "Enterprise Identity"}
-                </h3>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="flex size-7 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-600 via-teal-700 to-black text-[11px] font-black text-white shadow-inner font-mono">
-                  {getInitials(name)}
-                </div>
-                <span className="text-[11px] text-zinc-400 font-mono">Aperçu</span>
-              </div>
-            </div>
-
             <div className="space-y-3.5">
               <div>
                 <label className="block text-zinc-200 font-semibold mb-1.5">
@@ -177,18 +150,6 @@ export const CompanyOnboardingModal: React.FC<CompanyOnboardingModalProps> = ({
                 />
               </div>
 
-              <div>
-                <label className="block text-zinc-300 font-medium mb-1">
-                  {lang === "fr" ? "Email de contact / support (optionnel)" : "Support Email (optional)"}
-                </label>
-                <input
-                  type="email"
-                  value={supportEmail}
-                  onChange={(e) => setSupportEmail(e.target.value)}
-                  placeholder="support@votre-entreprise.com"
-                  className="w-full rounded-xl border border-white/10 bg-[#0c0d10] px-3.5 py-2 text-zinc-300 placeholder-zinc-600 text-xs outline-none focus:border-[#3DDC84] transition-all"
-                />
-              </div>
             </div>
           </div>
 
