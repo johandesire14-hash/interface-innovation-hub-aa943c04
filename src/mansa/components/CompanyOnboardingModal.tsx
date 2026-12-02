@@ -126,7 +126,6 @@ export const CompanyOnboardingModal: React.FC<CompanyOnboardingModalProps> = ({
                     setName(e.target.value);
                     if (error) setError(null);
                   }}
-                  placeholder={lang === "fr" ? "Ex: AfriTech Academy, Studio K, Mansa Digital..." : "e.g. AfriTech Academy"}
                   className="w-full rounded-xl border border-white/10 bg-[#0c0d10] px-3.5 py-2.5 text-white placeholder-zinc-500 text-xs outline-none focus:border-[#3DDC84] transition-all font-medium"
                   required
                   autoFocus
@@ -141,11 +140,6 @@ export const CompanyOnboardingModal: React.FC<CompanyOnboardingModalProps> = ({
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder={
-                    lang === "fr"
-                      ? "Ex: Accès VIP exclusif, formations vidéo business et ressources premium pour créateurs."
-                      : "Brief description of your products and showcase..."
-                  }
                   className="w-full rounded-xl border border-white/10 bg-[#0c0d10] px-3.5 py-2.5 text-white placeholder-zinc-500 text-xs outline-none focus:border-[#3DDC84] transition-all resize-none leading-relaxed"
                 />
               </div>
