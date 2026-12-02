@@ -1,22 +1,8 @@
 // @ts-nocheck
 import React, { useState } from "react";
-import {
-  Building2,
-  X,
-  Check,
-  CreditCard,
-  Globe,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  Store,
-  DollarSign,
-  Layers,
-} from "lucide-react";
+import { Building2, X, ArrowRight } from "lucide-react";
 import { Company } from "../types";
-import { CurrencyCode, SUPPORTED_CURRENCIES } from "../utils/currency";
 import { useModalDismiss } from "../hooks/useModalDismiss";
-import { BrandLogo, getOperatorLogoName } from "./common/BrandLogo";
 
 interface CompanyOnboardingModalProps {
   isOpen: boolean;
@@ -25,78 +11,14 @@ interface CompanyOnboardingModalProps {
   lang?: "fr" | "en";
 }
 
-interface PaymentOption {
-  id: string;
-  name: string;
-  iconText: string;
-  color: string;
-  category: "mobile_money" | "card_bank" | "crypto";
-}
-
-const AVAILABLE_PAYMENTS: PaymentOption[] = [
-  {
-    id: "wave",
-    name: "Wave Mobile Money",
-    iconText: "🌊",
-    color: "border-[#1DC4FA]/40 bg-[#1DC4FA]/10 text-[#1DC4FA]",
-    category: "mobile_money",
-  },
-  {
-    id: "orange_money",
-    name: "Orange Money",
-    iconText: "🟠",
-    color: "border-orange-500/40 bg-orange-500/10 text-orange-400",
-    category: "mobile_money",
-  },
-  {
-    id: "mtn_momo",
-    name: "MTN Mobile Money",
-    iconText: "🟡",
-    color: "border-yellow-500/40 bg-yellow-500/10 text-yellow-400",
-    category: "mobile_money",
-  },
-  {
-    id: "moov_money",
-    name: "Moov Money / Flooz",
-    iconText: "🟢",
-    color: "border-emerald-500/40 bg-emerald-500/10 text-emerald-400",
-    category: "mobile_money",
-  },
-  {
-    id: "card_visa_mastercard",
-    name: "Carte Bancaire (Visa / Mastercard)",
-    iconText: "💳",
-    color: "border-blue-500/40 bg-blue-500/10 text-blue-400",
-    category: "card_bank",
-  },
-  {
-    id: "bank_transfer",
-    name: "Virement Bancaire (RIB / IBAN)",
-    iconText: "🏦",
-    color: "border-purple-500/40 bg-purple-500/10 text-purple-400",
-    category: "card_bank",
-  },
-  {
-    id: "crypto_usdt",
-    name: "Crypto USDT & Stablecoins",
-    iconText: "🪙",
-    color: "border-teal-500/40 bg-teal-500/10 text-teal-400",
-    category: "crypto",
-  },
-];
-
-const POPULAR_CURRENCIES: Array<{ code: CurrencyCode; label: string; flag: string }> = [
-  { code: "XOF", label: "Franc CFA UEMOA (Sénégal, Côte d'Ivoire, Bénin...)", flag: "🇸🇳 🇨🇮 🇧🇯" },
-  { code: "XAF", label: "Franc CFA CEMAC (Cameroun, Congo, Gabon...)", flag: "🇨🇲 🇨🇬 🇬🇦" },
-  { code: "CDF", label: "Franc Congolais (RD Congo / RDC - FC)", flag: "🇨🇩" },
-  { code: "RWF", label: "Franc Rwandais (Rwanda - FRw)", flag: "🇷🇼" },
-  { code: "EUR", label: "Euro (France & Diaspora - €)", flag: "🇪🇺" },
-  { code: "USD", label: "Dollar Américain (International - $)", flag: "🇺🇸" },
-  { code: "GNF", label: "Franc Guinéen (Guinée - GNF)", flag: "🇬🇳" },
-  { code: "NGN", label: "Naira Nigérian (Nigéria - ₦)", flag: "🇳🇬" },
-  { code: "GHS", label: "Cedi Ghanéen (Ghana - GH₵)", flag: "🇬🇭" },
-  { code: "KES", label: "Shilling Kényan (Kenya - KSh)", flag: "🇰🇪" },
-  { code: "MAD", label: "Dirham Marocain (Maroc - DH)", flag: "🇲🇦" },
+const ALL_PAYMENT_IDS = [
+  "wave",
+  "orange_money",
+  "mtn_momo",
+  "moov_money",
+  "card_visa_mastercard",
+  "bank_transfer",
+  "crypto_usdt",
 ];
 
 export const CompanyOnboardingModal: React.FC<CompanyOnboardingModalProps> = ({
@@ -108,24 +30,13 @@ export const CompanyOnboardingModal: React.FC<CompanyOnboardingModalProps> = ({
   // Form State
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [acceptedPayments, setAcceptedPayments] = useState<string[]>([
-    "wave",
-    "orange_money",
-    "mtn_momo",
-    "card_visa_mastercard",
-  ]);
-  const [primaryCurrency, setPrimaryCurrency] = useState<CurrencyCode>("XOF");
+  const acceptedPayments = ALL_PAYMENT_IDS;
+  const primaryCurrency = "XOF";
   const [supportEmail, setSupportEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (!isOpen) return null;
-
-  const togglePayment = (id: string) => {
-    setAcceptedPayments((prev) =>
-      prev.includes(id) ? (prev.length > 1 ? prev.filter((p) => p !== id) : prev) : [...prev, id]
-    );
-  };
 
   const getInitials = (str: string) => {
     if (!str.trim()) return "EN";
@@ -187,20 +98,12 @@ export const CompanyOnboardingModal: React.FC<CompanyOnboardingModalProps> = ({
         {/* Modal Top Header Banner */}
         <div className="relative px-6 py-5 border-b border-white/10 bg-gradient-to-r from-[#14171f] via-[#101217] to-[#0e1014] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-[#3DDC84]/15 border border-[#3DDC84]/30 text-[#3DDC84]">
-              <Building2 className="size-5" />
-            </div>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-bold text-white tracking-tight">
                   {lang === "fr" ? "Créer une nouvelle entreprise" : "Create a new enterprise"}
                 </h2>
               </div>
-              <p className="text-xs text-zinc-400 mt-0.5">
-                {lang === "fr"
-                  ? "Configurez l'identité, les moyens de paiement et la devise principale de votre entreprise."
-                  : "Setup identity, accepted payment methods and primary currency for your enterprise."}
-              </p>
             </div>
           </div>
 
@@ -226,9 +129,8 @@ export const CompanyOnboardingModal: React.FC<CompanyOnboardingModalProps> = ({
           <div className="space-y-4 rounded-xl border border-white/10 bg-[#14161d] p-4.5">
             <div className="flex items-center justify-between border-b border-white/5 pb-2.5">
               <div className="flex items-center gap-2">
-                <Store className="size-4 text-[#3DDC84]" />
                 <h3 className="font-bold text-white text-xs uppercase tracking-wider">
-                  {lang === "fr" ? "1. Identité de l'Entreprise" : "1. Enterprise Identity"}
+                  {lang === "fr" ? "Identité de l'Entreprise" : "Enterprise Identity"}
                 </h3>
               </div>
               <div className="flex items-center gap-2">
@@ -287,106 +189,6 @@ export const CompanyOnboardingModal: React.FC<CompanyOnboardingModalProps> = ({
                   className="w-full rounded-xl border border-white/10 bg-[#0c0d10] px-3.5 py-2 text-zinc-300 placeholder-zinc-600 text-xs outline-none focus:border-[#3DDC84] transition-all"
                 />
               </div>
-            </div>
-          </div>
-
-          {/* 2. Moyens de Paiement Acceptés */}
-          <div className="space-y-3 rounded-xl border border-white/10 bg-[#14161d] p-4.5">
-            <div className="flex items-center justify-between border-b border-white/5 pb-2.5">
-              <div className="flex items-center gap-2">
-                <CreditCard className="size-4 text-emerald-400" />
-                <h3 className="font-bold text-white text-xs uppercase tracking-wider">
-                  {lang === "fr" ? "2. Moyens de Paiement Acceptés" : "2. Accepted Payment Methods"}
-                </h3>
-              </div>
-              <span className="text-[11px] text-zinc-400 font-mono">
-                {acceptedPayments.length} sélectionné{acceptedPayments.length > 1 ? "s" : ""}
-              </span>
-            </div>
-
-            <p className="text-[11px] text-zinc-400">
-              {lang === "fr"
-                ? "Activez les méthodes de paiement que vos clients pourront utiliser pour acheter vos produits et abonnements."
-                : "Select payment methods your customers can use at checkout."}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              {AVAILABLE_PAYMENTS.map((payment) => {
-                const isSelected = acceptedPayments.includes(payment.id);
-                const operatorLogoName = getOperatorLogoName(payment.id);
-                return (
-                  <button
-                    type="button"
-                    key={payment.id}
-                    onClick={() => togglePayment(payment.id)}
-                    className={`flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                      isSelected
-                        ? `${payment.color} border-current shadow-sm`
-                        : "border-white/10 bg-[#0c0d10] text-zinc-400 hover:border-white/20 hover:text-zinc-200"
-                    }`}
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                      {operatorLogoName ? (
-                        <BrandLogo name={operatorLogoName} className="size-8" />
-                      ) : (
-                        <span className="text-base select-none shrink-0">{payment.iconText}</span>
-                      )}
-                      <div className="min-w-0">
-                        <span className="font-bold block text-xs truncate text-white">
-                          {payment.name}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div
-                      className={`size-4.5 rounded-md border flex items-center justify-center shrink-0 ml-2 transition-all ${
-                        isSelected
-                          ? "bg-[#3DDC84] border-[#3DDC84] text-black"
-                          : "border-white/20 bg-black/20"
-                      }`}
-                    >
-                      {isSelected && <Check className="size-3 stroke-[3]" />}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 3. Devise Principale de l'Entreprise */}
-          <div className="space-y-3 rounded-xl border border-white/10 bg-[#14161d] p-4.5">
-            <div className="flex items-center justify-between border-b border-white/5 pb-2.5">
-              <div className="flex items-center gap-2">
-                <Globe className="size-4 text-purple-400" />
-                <h3 className="font-bold text-white text-xs uppercase tracking-wider">
-                  {lang === "fr" ? "3. Devise Principale de l'Entreprise" : "3. Primary Enterprise Currency"}
-                </h3>
-              </div>
-              <span className="text-[11px] font-mono font-bold text-[#3DDC84] px-2 py-0.5 rounded bg-[#3DDC84]/15">
-                {primaryCurrency} ({SUPPORTED_CURRENCIES[primaryCurrency]?.symbol || "$"})
-              </span>
-            </div>
-
-            <div className="space-y-2">
-              <label className="block text-zinc-200 font-semibold">
-                {lang === "fr" ? "Devise de tarification par défaut" : "Default Pricing Currency"}
-              </label>
-              <select
-                value={primaryCurrency}
-                onChange={(e) => setPrimaryCurrency(e.target.value as CurrencyCode)}
-                className="w-full rounded-xl border border-white/10 bg-[#0c0d10] p-3 text-white text-xs font-mono outline-none focus:border-[#3DDC84] cursor-pointer"
-              >
-                {POPULAR_CURRENCIES.map((curr) => (
-                  <option key={curr.code} value={curr.code} className="bg-[#12141a] text-white">
-                    {curr.flag} {curr.label}
-                  </option>
-                ))}
-              </select>
-              <p className="text-[10px] text-zinc-400">
-                {lang === "fr"
-                  ? "Vos acheteurs verront les prix dans cette devise et pourront payer en monnaie locale avec conversion automatique en direct."
-                  : "Buyers will see prices in this currency with real-time automatic conversion."}
-              </p>
             </div>
           </div>
 
