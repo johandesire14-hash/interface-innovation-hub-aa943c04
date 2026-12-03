@@ -22,6 +22,7 @@ export interface CompanyPost {
   };
   media?: { url: string; name: string; type: string };
   poll?: { question: string; options: string[]; votes: number[] };
+  paidPublication?: boolean;
 }
 
 const STORAGE_KEY = "mansa_company_newsfeed_posts";
@@ -100,6 +101,7 @@ export function createCompanyPost(
     commentsCount: 0,
     category: data.category || "Annonce",
     ...(data.media ? { media: data.media } : {}),
+    ...(data.paidPublication !== undefined ? { paidPublication: data.paidPublication } : {}),
     ...(data.poll && pollItems
       ? {
           poll: {

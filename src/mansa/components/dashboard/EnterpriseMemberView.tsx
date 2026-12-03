@@ -653,6 +653,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       category: "Actualité",
       media: draft.media,
       poll: draft.poll,
+      paidPublication: draft.paidPublication,
     });
   };
 

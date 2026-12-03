@@ -40,6 +40,14 @@ const AUTH_REQUEST_TIMEOUT_MS = 15_000;
 const AUTH_TIMEOUT_MESSAGE =
   "La connexion prend trop de temps. Vérifiez votre réseau, puis réessayez.";
 
+const getErrorMessage = (error: unknown): string =>
+  typeof error === "object" &&
+  error !== null &&
+  "message" in error &&
+  typeof error.message === "string"
+    ? error.message
+    : "";
+
 const applySessionUser = (
   session: Session | null,
   setUser: React.Dispatch<React.SetStateAction<AppUser | null>>,
@@ -251,11 +259,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setError(null);
     } catch (err: any) {
       console.error("Erreur de connexion Supabase:", err);
+      const authMessage = getErrorMessage(err);
       let msg = "Connexion impossible. Vérifiez vos informations et réessayez.";
-      if (msg.includes("Invalid login credentials")) {
+      if (authMessage.includes("Invalid login credentials")) {
         msg = "Adresse email ou mot de passe incorrect.";
-      } else if (msg.includes("Email not confirmed")) {
+      } else if (authMessage.includes("Email not confirmed")) {
         msg = "Veuillez confirmer votre adresse email avant de vous connecter.";
+      } else if (
+        authMessage === AUTH_TIMEOUT_MESSAGE ||
+        authMessage === SESSION_EXPIRED_MESSAGE ||
+        authMessage.startsWith("Votre connexion n’est plus active.")
+      ) {
+        msg = authMessage;
       }
       setError(msg);
       throw new Error(msg);
@@ -304,11 +319,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setError(null);
     } catch (err: any) {
       console.error("Erreur d'inscription Supabase:", err);
+      const authMessage = getErrorMessage(err);
       let msg = "Impossible de créer le compte. Vérifiez vos informations et réessayez.";
-      if (msg.includes("User already registered")) {
+      if (authMessage.includes("User already registered")) {
         msg = "Cette adresse email est déjà associée à un compte.";
-      } else if (msg.includes("Password should be at least")) {
+      } else if (authMessage.includes("Password should be at least")) {
         msg = "Le mot de passe doit contenir au moins 6 caractères.";
+      } else if (
+        authMessage === AUTH_TIMEOUT_MESSAGE ||
+        authMessage === SESSION_EXPIRED_MESSAGE ||
+        authMessage.startsWith("Votre connexion n’est plus active.") ||
+        authMessage.startsWith("Compte créé.")
+      ) {
+        msg = authMessage;
       }
       setError(msg);
       throw new Error(msg);

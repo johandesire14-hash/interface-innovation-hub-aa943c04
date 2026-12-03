@@ -59,8 +59,27 @@ import {
   Headphones,
   MessageSquare,
 } from "lucide-react";
-const formatMessageTime = (value?: string) => value ? new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date(value)) : "";
-const messageDayLabel = (value?: string) => { if (!value) return ""; const date = new Date(value); const now = new Date(); const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(); const day = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime(); const diff = Math.round((start-day)/86400000); if (diff===0) return "Aujourd’hui"; if (diff===1) return "Hier"; return new Intl.DateTimeFormat("fr-FR", { day:"numeric", month:"long", year:"numeric" }).format(date); };
+const formatMessageTime = (value?: string) =>
+  value
+    ? new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(
+        new Date(value),
+      )
+    : "";
+const messageDayLabel = (value?: string) => {
+  if (!value) return "";
+  const date = new Date(value);
+  const now = new Date();
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const day = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+  const diff = Math.round((start - day) / 86400000);
+  if (diff === 0) return "Aujourd’hui";
+  if (diff === 1) return "Hier";
+  return new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+};
 
 import { useAuth } from "../context/AuthContext";
 import { safeStorage } from "../utils/storage";
@@ -147,6 +166,7 @@ import {
   fetchPrivateConversations,
   markPrivateConversationAsRead,
   sendPrivateMessage,
+  type PrivateConversation,
 } from "../services/supabasePrivateMessagingService";
 const EnterpriseMemberView = React.lazy(() =>
   import("./dashboard/EnterpriseMemberView").then((m) => ({ default: m.EnterpriseMemberView })),
@@ -183,6 +203,84 @@ interface UserDashboardProps {
   onOpenAiBuilder?: (prompt?: string, category?: string) => void;
   lang: "fr" | "en";
 }
+
+type OfferCourseModuleRow = {
+  id: string;
+  sort_order?: number | null;
+  title?: string | null;
+  content?: string | null;
+  video_url?: string | null;
+};
+
+type OfferCourseRow = {
+  id: string;
+  offer_id: string;
+  title?: string | null;
+  description?: string | null;
+  course_modules?: OfferCourseModuleRow[] | null;
+};
+
+type VerifiedMemberCourseModule = {
+  id?: string;
+  title?: string;
+  description?: string;
+  lessons?: unknown[];
+  modulesCount?: number;
+  accessUrl?: string;
+  associatedOfferId?: string;
+};
+
+type VerifiedMemberDigitalFile = {
+  id: string;
+  name: string;
+  downloadUrl?: string;
+  productId?: string;
+};
+
+type DashboardPrivateMessage = {
+  id: string;
+  sender: string;
+  text: string;
+  time: string;
+  createdAt: string;
+  readAt: string | null;
+};
+
+type DashboardPrivateConversation = Omit<PrivateConversation, "messages"> & {
+  companyId: string;
+  memberName: string;
+  memberEmail: string;
+  messages: DashboardPrivateMessage[];
+};
+
+const normalizePrivateConversation = (
+  conversation: PrivateConversation,
+  currentUserId: string | undefined,
+  isCreatorInbox: boolean,
+): DashboardPrivateConversation => ({
+  ...conversation,
+  companyId: conversation.community_id,
+  memberName:
+    conversation.participantName || conversation.participantUsername || conversation.member_id,
+  memberEmail:
+    conversation.participantUsername ||
+    (isCreatorInbox ? conversation.member_id : conversation.creator_id),
+  messages: conversation.messages.map((message) => ({
+    id: message.id,
+    sender:
+      message.sender_id === currentUserId
+        ? isCreatorInbox
+          ? "creator"
+          : "member"
+        : isCreatorInbox
+          ? "member"
+          : "creator",
+    text: message.body,
+    time: message.created_at,
+    createdAt: message.created_at,
+    readAt: message.read_at,
+  })),
+});
 
 interface CreatorAppsErrorBoundaryProps {
   children: React.ReactNode;
@@ -327,7 +425,8 @@ export const CreatorCoursesWorkspace: React.FC<{
           .in("offer_id", productIds);
         if (error) throw error;
         const byId = new Map<string, CreatorCourse>();
-        (data || []).forEach((row: any) => {
+        const courseRows = (data || []) as OfferCourseRow[];
+        courseRows.forEach((row) => {
           const course = byId.get(row.id) || {
             id: row.id,
             offerId: row.offer_id,
@@ -336,8 +435,8 @@ export const CreatorCoursesWorkspace: React.FC<{
             chapters: [],
           };
           course.chapters = (row.course_modules || [])
-            .sort((a: any, b: any) => (a.sort_order || 0) - (b.sort_order || 0))
-            .map((module: any) => ({
+            .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))
+            .map((module) => ({
               id: module.id,
               title: module.title || "Chapitre",
               content: module.content || "",
@@ -486,20 +585,6 @@ export const CreatorCoursesWorkspace: React.FC<{
   if (editing) {
     return (
       <div className="min-h-full space-y-5 rounded-2xl border border-white/10 bg-[#0c0d0e] p-5">
-        <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-          <button
-            type="button"
-            onClick={onBack}
-            className="flex items-center gap-2 text-zinc-300 hover:text-white transition-colors cursor-pointer group"
-          >
-            <div className="p-1 rounded-lg hover:bg-white/5 text-zinc-400 group-hover:text-white">
-              <ChevronLeft className="size-5" />
-            </div>
-            <span className="text-sm font-semibold text-zinc-300 group-hover:text-white">
-              Retour à l'accueil
-            </span>
-          </button>
-        </div>
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-wider text-purple-400">
@@ -930,6 +1015,10 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
     return getSavedSubscriptions(userKey);
   });
   const [memberAccessError, setMemberAccessError] = useState<string | null>(null);
+  const memberSubscriptionsRef = useRef(memberSubscriptions);
+  useEffect(() => {
+    memberSubscriptionsRef.current = memberSubscriptions;
+  }, [memberSubscriptions]);
 
   // Le cache mémoire accélère le premier rendu, mais Supabase reste la source de vérité.
   const refreshMemberAccess = useCallback(async () => {
@@ -967,20 +1056,25 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
   useEffect(() => {
     const memberUid = user?.uid;
-    if (!memberUid || memberSubscriptions.length === 0) return;
+    const subscriptionsToHydrate = memberSubscriptionsRef.current;
+    if (!memberUid || subscriptionsToHydrate.length === 0) return;
     let cancelled = false;
     (async () => {
       const hydrated = await Promise.all(
-        memberSubscriptions.map(async (subscription) => {
+        subscriptionsToHydrate.map(async (subscription) => {
           const productIds =
             subscription.unlockedProductIds || subscription.purchasedOfferIds || [];
           const contents = await Promise.all(
             productIds.map((productId) => loadVerifiedMemberContent(memberUid, productId)),
           );
-          const digitalFiles = contents.flatMap((content) => content?.digitalFiles || []);
-          const courseModules = contents.flatMap((content) => content?.courseModules || []);
+          const digitalFiles = contents.flatMap(
+            (content) => (content?.digitalFiles || []) as VerifiedMemberDigitalFile[],
+          );
+          const courseModules = contents.flatMap(
+            (content) => (content?.courseModules || []) as VerifiedMemberCourseModule[],
+          );
           if (!digitalFiles.length && !courseModules.length) return subscription;
-          const hydratedCourses = courseModules.map((module: any, index) => ({
+          const hydratedCourses = courseModules.map((module, index) => ({
             id: module.id || `course-module-${subscription.companyId}-${index}`,
             title: module.title || `Formation ${index + 1}`,
             description: module.description || "Module inclus dans votre offre",
@@ -995,7 +1089,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             courseModules,
             ebooks: [
               ...(subscription.ebooks || []),
-              ...digitalFiles.map((file: any) => ({
+              ...digitalFiles.map((file) => ({
                 id: file.id,
                 title: file.name,
                 description: "Fichier inclus dans votre offre",
@@ -1018,7 +1112,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [user?.uid]);
+  }, [user?.uid, user?.email]);
 
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string>("personnel");
   const [isCompanyOnboardingOpen, setIsCompanyOnboardingOpen] = useState(false);
@@ -1352,6 +1446,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
     return filterByCompanyId(productsList, activeWorkspaceId);
   }, [productsList, isCompanyContext, activeWorkspaceId]);
 
+  const [creatorAppWorkflow, setCreatorAppWorkflow] = useState<{
+    app: "courses" | "files";
+    companyId: string;
+    productIds: string[];
+    returnToMemberSpace?: boolean;
+  } | null>(null);
   const previousWorkspaceId = useRef(activeWorkspaceId);
   useEffect(() => {
     if (previousWorkspaceId.current !== activeWorkspaceId) {
@@ -1385,7 +1485,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
     if (activeWorkspaceId === "personnel" && companyOnlyTabs.includes(activeNav)) {
       setActiveNav("accueil");
     }
-  }, [activeWorkspaceId, activeNav]);
+  }, [activeWorkspaceId, activeNav, creatorAppWorkflow?.companyId]);
 
   // Telegram et Discord sont des apps : elles ne doivent être présentes que si au moins un produit existe et leur est associé
   const companyHasTelegram = useMemo(() => {
@@ -1532,6 +1632,25 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
       }),
     [contextProducts, selectedProductFilter, selectedProductAppFilter],
   );
+  const [productPage, setProductPage] = useState(1);
+  const [productPageSize, setProductPageSize] = useState(20);
+  useEffect(() => {
+    setProductPage(1);
+  }, [activeWorkspaceId, selectedProductFilter, selectedProductAppFilter]);
+  const totalProductPages = Math.max(
+    1,
+    Math.ceil(filteredContextProducts.length / productPageSize),
+  );
+  const currentProductPage = Math.min(productPage, totalProductPages);
+  const productResultCount = filteredContextProducts.length;
+  const firstProductResult = productResultCount
+    ? (currentProductPage - 1) * productPageSize + 1
+    : 0;
+  const lastProductResult = Math.min(currentProductPage * productPageSize, productResultCount);
+  const paginatedProducts = filteredContextProducts.slice(
+    (currentProductPage - 1) * productPageSize,
+    currentProductPage * productPageSize,
+  );
   const [activeActionMenuId, setActiveActionMenuId] = useState<string | null>(null);
   const [copyFeedbackId, setCopyFeedbackId] = useState<string | null>(null);
   const [telegramLinkModalProduct, setTelegramLinkModalProduct] =
@@ -1557,7 +1676,9 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
     }>
   >([]);
   const [newChatInput, setNewChatInput] = useState("");
-  const [privateConversations, setPrivateConversations] = useState<any[]>([]);
+  const [privateConversations, setPrivateConversations] = useState<DashboardPrivateConversation[]>(
+    [],
+  );
   const [selectedPrivateConversationId, setSelectedPrivateConversationId] = useState<string | null>(
     null,
   );
@@ -1569,12 +1690,6 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
   const [messageSearchQuery, setMessageSearchQuery] = useState("");
   const [messageSortOrder, setMessageSortOrder] = useState<"recent" | "oldest">("recent");
   const [isTabLoading, setIsTabLoading] = useState(false);
-  const [creatorAppWorkflow, setCreatorAppWorkflow] = useState<{
-    app: "courses" | "files";
-    companyId: string;
-    productIds: string[];
-    returnToMemberSpace?: boolean;
-  } | null>(null);
   const [creatorAppsLoadAttempt, setCreatorAppsLoadAttempt] = useState(0);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [isMemberCheckoutOpen, setIsMemberCheckoutOpen] = useState(false);
@@ -1666,32 +1781,9 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
         const scoped = isCreatorInbox
           ? loaded.filter((conversation) => conversation.community_id === activeWorkspaceId)
           : loaded;
-        const next = scoped.map((conversation) => ({
-          ...conversation,
-          companyId: conversation.community_id,
-          memberName:
-            conversation.participantName ||
-            conversation.participantUsername ||
-            conversation.member_id,
-          memberEmail:
-            conversation.participantUsername ||
-            (isCreatorInbox ? conversation.member_id : conversation.creator_id),
-          messages: conversation.messages.map((message) => ({
-            id: message.id,
-            sender:
-              message.sender_id === user.uid
-                ? isCreatorInbox
-                  ? "creator"
-                  : "member"
-                : isCreatorInbox
-                  ? "member"
-                  : "creator",
-            text: message.body,
-            time: message.created_at,
-            createdAt: message.created_at,
-            readAt: message.read_at,
-          })),
-        }));
+        const next = scoped.map((conversation) =>
+          normalizePrivateConversation(conversation, user.uid, isCreatorInbox),
+        );
         if (!cancelled) {
           setPrivateConversations(next);
           setUnreadMessagesCount(next.reduce((total, item) => total + item.unreadCount, 0));
@@ -1737,7 +1829,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
         ? bLast.localeCompare(aLast)
         : aLast.localeCompare(bLast);
     });
-  const getPrivateConversationParticipantId = (conversation: any) =>
+  const getPrivateConversationParticipantId = (conversation: DashboardPrivateConversation) =>
     conversation.creator_id === user?.uid ? conversation.member_id : conversation.creator_id;
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1753,32 +1845,9 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
           .filter(
             (conversation) => !isCreatorInbox || conversation.community_id === activeWorkspaceId,
           )
-          .map((conversation) => ({
-            ...conversation,
-            companyId: conversation.community_id,
-            memberName:
-              conversation.participantName ||
-              conversation.participantUsername ||
-              conversation.member_id,
-            memberEmail:
-              conversation.participantUsername ||
-              (isCreatorInbox ? conversation.member_id : conversation.creator_id),
-            messages: conversation.messages.map((message) => ({
-              id: message.id,
-              sender:
-                message.sender_id === user?.uid
-                  ? isCreatorInbox
-                    ? "creator"
-                    : "member"
-                  : isCreatorInbox
-                    ? "member"
-                    : "creator",
-              text: message.body,
-              time: message.created_at,
-              createdAt: message.created_at,
-              readAt: message.read_at,
-            })),
-          })),
+          .map((conversation) =>
+            normalizePrivateConversation(conversation, user?.uid, isCreatorInbox),
+          ),
       );
     } catch (error) {
       console.error("Envoi du message impossible:", error);
@@ -1904,8 +1973,14 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
           </button>
 
           <button
+            type="button"
+            onClick={() => {
+              setAccountSettingsInitialTab("notifications");
+              setIsAccountSettingsModalOpen(true);
+            }}
             className="hidden sm:flex p-1.5 text-zinc-400 hover:text-white transition-colors cursor-pointer rounded-lg hover:bg-white/5 min-h-[36px] min-w-[36px] items-center justify-center"
             title="Notifications"
+            aria-label={lang === "fr" ? "Ouvrir les notifications" : "Open notifications"}
           >
             <Bell className="size-4" />
           </button>
@@ -1920,7 +1995,15 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             aria-label={lang === "fr" ? "Ouvrir les paramètres du compte" : "Open account settings"}
             className="flex size-8 items-center justify-center rounded-full text-xs font-bold hover:brightness-110 transition-[filter] cursor-pointer border border-white/10"
           >
-            {profile?.photoURL ? <ProfileImage src={profile.photoURL} alt={user?.name || "Profil"} className="size-full rounded-full object-cover" /> : <Settings className="size-4" />}
+            {profile?.photoURL ? (
+              <ProfileImage
+                src={profile.photoURL}
+                alt={user?.name || "Profil"}
+                className="size-full rounded-full object-cover"
+              />
+            ) : (
+              <Settings className="size-4" />
+            )}
           </button>
         </div>
       </header>
@@ -2706,7 +2789,6 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                               {lang === "fr" ? "Parrainage" : "Referrals"}
                             </span>
                           </div>
-
                         </button>
                       </nav>
                     ) : (
@@ -2883,9 +2965,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           }`}
                         >
                           <Share2 className="size-4 text-zinc-300" />
-                          <span>
-                            {lang === "fr" ? "Parrains" : "Referrers"}
-                          </span>
+                          <span>{lang === "fr" ? "Parrains" : "Referrers"}</span>
                         </button>
                       </nav>
                     )}
@@ -3083,9 +3163,15 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group"
                         >
                           <div className="flex items-center gap-3">
-                            {profile?.photoURL && <div className="flex size-9 items-center justify-center rounded-full overflow-hidden">
-                              <ProfileImage src={profile?.photoURL} alt={user?.name || "Profil"} className="size-full rounded-full object-cover" />
-                            </div>}
+                            {profile?.photoURL && (
+                              <div className="flex size-9 items-center justify-center rounded-full overflow-hidden">
+                                <ProfileImage
+                                  src={profile?.photoURL}
+                                  alt={user?.name || "Profil"}
+                                  className="size-full rounded-full object-cover"
+                                />
+                              </div>
+                            )}
                             <div>
                               <span className="text-xs font-semibold text-white block">
                                 {activeCompany ? activeCompany.name : "Personnel"}
@@ -3288,7 +3374,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
                     <button
                       onClick={() => {
-                        const jsonStr = JSON.stringify(contextProducts, null, 2);
+                        const jsonStr = JSON.stringify(filteredContextProducts, null, 2);
                         const blob = new Blob([jsonStr], { type: "application/json" });
                         const url = URL.createObjectURL(blob);
                         const a = document.createElement("a");
@@ -3493,7 +3579,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                             </td>
                           </tr>
                         ) : (
-                          filteredContextProducts.map((product) => (
+                          paginatedProducts.map((product) => (
                             <tr
                               key={product.id}
                               onClick={(event) => {
@@ -3794,34 +3880,74 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                   <div className="flex shrink-0 flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3 border-t border-white/[0.08] text-xs text-zinc-400">
                     <div>
                       <span>
-                        1-{contextProducts.length} de {contextProducts.length} résultats
+                        {firstProductResult}-{lastProductResult} de {productResultCount} résultats
                       </span>
                     </div>
 
                     {/* Page Controls */}
                     <div className="flex items-center gap-4 text-xs">
-                      <button className="text-zinc-500 hover:text-white transition-colors cursor-pointer">
+                      <button
+                        type="button"
+                        onClick={() => setProductPage(1)}
+                        disabled={currentProductPage <= 1}
+                        aria-label="Première page"
+                        className="text-zinc-500 hover:text-white transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+                      >
                         «
                       </button>
-                      <button className="text-zinc-500 hover:text-white transition-colors cursor-pointer">
+                      <button
+                        type="button"
+                        onClick={() => setProductPage((page) => Math.max(1, page - 1))}
+                        disabled={currentProductPage <= 1}
+                        aria-label="Page précédente"
+                        className="text-zinc-500 hover:text-white transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+                      >
                         ‹
                       </button>
-                      <span className="font-semibold text-white">Page 1 sur 1</span>
-                      <button className="text-zinc-500 hover:text-white transition-colors cursor-pointer">
+                      <span className="font-semibold text-white">
+                        Page {currentProductPage} sur {totalProductPages}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setProductPage((page) => Math.min(totalProductPages, page + 1))
+                        }
+                        disabled={currentProductPage >= totalProductPages}
+                        aria-label="Page suivante"
+                        className="text-zinc-500 hover:text-white transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+                      >
                         ›
                       </button>
-                      <button className="text-zinc-500 hover:text-white transition-colors cursor-pointer">
+                      <button
+                        type="button"
+                        onClick={() => setProductPage(totalProductPages)}
+                        disabled={currentProductPage >= totalProductPages}
+                        aria-label="Dernière page"
+                        className="text-zinc-500 hover:text-white transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+                      >
                         »
                       </button>
                     </div>
 
                     {/* Lignes par page */}
                     <div className="flex items-center gap-2">
-                      <span>Lignes par page</span>
-                      <div className="flex items-center gap-1 rounded bg-[#16181f] border border-white/10 px-2 py-0.5 text-white font-mono">
-                        <span>20</span>
-                        <ChevronDown className="size-3 text-zinc-400" />
-                      </div>
+                      <label htmlFor="product-page-size">Lignes par page</label>
+                      <select
+                        id="product-page-size"
+                        aria-label="Lignes par page"
+                        value={productPageSize}
+                        onChange={(event) => {
+                          setProductPageSize(Number(event.target.value));
+                          setProductPage(1);
+                        }}
+                        className="rounded bg-[#16181f] border border-white/10 px-2 py-1 text-white font-mono"
+                      >
+                        {[10, 20, 50, 100].map((pageSize) => (
+                          <option key={pageSize} value={pageSize}>
+                            {pageSize}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
                 </div>
@@ -3952,7 +4078,8 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                   setViewedPrivateProfile({
                                     userId: getPrivateConversationParticipantId(conversation),
                                     name: conversation.memberName,
-                                    email: conversation.participantUsername || conversation.memberEmail,
+                                    email:
+                                      conversation.participantUsername || conversation.memberEmail,
                                   })
                                 }
                                 className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#252830] text-xs font-bold text-white hover:ring-2 hover:ring-emerald-400/50"
@@ -3966,7 +4093,8 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                   setViewedPrivateProfile({
                                     userId: getPrivateConversationParticipantId(conversation),
                                     name: conversation.memberName,
-                                    email: conversation.participantUsername || conversation.memberEmail,
+                                    email:
+                                      conversation.participantUsername || conversation.memberEmail,
                                   })
                                 }
                                 className="min-w-0 text-left"
@@ -3982,29 +4110,35 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                               </button>
                             </div>
                             <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 sm:p-5">
-                              {conversation.messages.map((item: any, index: number) => {
+                              {conversation.messages.map((item, index) => {
                                 const mine =
                                   item.sender ===
                                   (activeWorkspaceId === "personnel" ? "member" : "creator");
                                 const previous = conversation.messages[index - 1];
                                 return (
                                   <React.Fragment key={item.id}>
-                                    {(!previous || messageDayLabel(previous.time) !== messageDayLabel(item.time)) && <div className="py-2 text-center text-[10px] font-medium text-zinc-500">{messageDayLabel(item.time)}</div>}
-                                  <div
-                                    key={`${item.id}-bubble`}
-                                    className={`flex ${mine ? "justify-end" : "justify-start"}`}
-                                  >
+                                    {(!previous ||
+                                      messageDayLabel(previous.time) !==
+                                        messageDayLabel(item.time)) && (
+                                      <div className="py-2 text-center text-[10px] font-medium text-zinc-500">
+                                        {messageDayLabel(item.time)}
+                                      </div>
+                                    )}
                                     <div
-                                      className={`max-w-[82%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${mine ? "bg-[#00D26A] text-black" : "bg-white/[0.06] text-zinc-200"}`}
+                                      key={`${item.id}-bubble`}
+                                      className={`flex ${mine ? "justify-end" : "justify-start"}`}
                                     >
-                                      <div>{item.text}</div>
                                       <div
-                                        className={`mt-1 text-[10px] ${mine ? "text-emerald-950" : "text-zinc-500"}`}
+                                        className={`max-w-[82%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${mine ? "bg-[#00D26A] text-black" : "bg-white/[0.06] text-zinc-200"}`}
                                       >
-                                        {formatMessageTime(item.time)}
+                                        <div>{item.text}</div>
+                                        <div
+                                          className={`mt-1 text-[10px] ${mine ? "text-emerald-950" : "text-zinc-500"}`}
+                                        >
+                                          {formatMessageTime(item.time)}
+                                        </div>
                                       </div>
                                     </div>
-                                  </div>
                                   </React.Fragment>
                                 );
                               })}
@@ -4109,8 +4243,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                     offers={contextProducts.map((product) => ({
                       id: product.id,
                       name: product.name,
-                      ...(projects.find((project) => project.id === product.id)?.affiliateCommissionRate !== undefined
-                        ? { rate: projects.find((project) => project.id === product.id)?.affiliateCommissionRate }
+                      ...(projects.find((project) => project.id === product.id)
+                        ?.affiliateCommissionRate !== undefined
+                        ? {
+                            rate: projects.find((project) => project.id === product.id)
+                              ?.affiliateCommissionRate,
+                          }
                         : {}),
                     }))}
                     onUpdateRate={updateOfferAffiliateRate}
@@ -4479,23 +4617,13 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
               </div>
               <div
                 onClick={() => {
-                  switchTab("accueil");
+                  switchTab("analytique");
                   setIsSearchOpen(false);
                 }}
                 className="p-2 rounded-lg hover:bg-white/5 hover:text-white cursor-pointer flex items-center justify-between"
               >
                 <span>📈 Analyse des Revenus (Recharts 30j)</span>
                 <span className="font-mono text-[10px] text-[#00D26A]">Analytics</span>
-              </div>
-              <div
-                onClick={() => {
-                  switchTab("accueil");
-                  setIsSearchOpen(false);
-                }}
-                className="p-2 rounded-lg hover:bg-white/5 hover:text-white cursor-pointer flex items-center justify-between"
-              >
-                <span>📥 Exporter les statistiques de revenus en CSV (30j)</span>
-                <span className="font-mono text-[10px] text-[#00D26A]">Export CSV</span>
               </div>
               <div
                 onClick={() => {
