@@ -3139,9 +3139,11 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
                           {/* Contenu textuel */}
                           <div className="space-y-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                            <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                              {post.title}
-                            </h3>
+                            {post.title && (!post.poll || post.title !== "Actualité officielle") && (
+                              <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                                {post.title}
+                              </h3>
+                            )}
                             {post.content && (
                               <p className="whitespace-pre-line text-zinc-300">{post.content}</p>
                             )}
@@ -3212,11 +3214,6 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                                   </button>
                                 );
                               })}
-                              <p className="text-[11px] text-zinc-500">
-                                {Object.prototype.hasOwnProperty.call(votedPollsMap, post.id)
-                                  ? "Merci pour votre vote."
-                                  : "Choisissez une réponse pour voter."}
-                              </p>
                             </section>
                           )}
 
