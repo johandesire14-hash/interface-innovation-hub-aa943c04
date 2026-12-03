@@ -1030,6 +1030,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
   // Handler: Join enterprise
   const handleJoinEnterprise = async () => {
+    if (isCompanyOwner) return;
+
     const userKey = user?.uid || user?.email || "default";
     const compId = currentSub.companyId || currentSub.id;
 
@@ -1085,6 +1087,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
   // Handler: Leave the enterprise completely
   const handleLeaveEnterprise = () => {
+    if (isCompanyOwner) return;
+
     const userKey = user?.uid || user?.email || "default";
     const compId = currentSub.companyId || currentSub.id;
 
@@ -2885,7 +2889,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                     {/* Des icônes d'action et de gestion alignées à l'extrême droite */}
                     <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 self-end pt-1 sm:pt-0">
                       {/* Bouton Rejoindre (vert cohérent avec le site, disparaît une fois rejoint) */}
-                      {!isEnterpriseJoined && (
+                      {!isCompanyOwner && !isEnterpriseJoined && (
                         <button
                           onClick={handleJoinEnterprise}
                           className="px-4 py-2.5 rounded-xl bg-[#00D26A] hover:bg-[#00B85C] active:scale-[0.98] text-black text-xs font-bold tracking-wide transition-all cursor-pointer shadow-md shadow-emerald-500/20"
@@ -4159,6 +4163,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         isOpen={isManageMembershipModalOpen}
         onClose={() => setIsManageMembershipModalOpen(false)}
         subscription={currentSub}
+        isCompanyOwner={isCompanyOwner}
         onCancelSubscription={handleCancelActiveSubscription}
         onLeaveCompany={handleLeaveEnterprise}
         onViewOffers={() => {

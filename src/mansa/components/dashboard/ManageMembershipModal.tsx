@@ -19,6 +19,7 @@ interface ManageMembershipModalProps {
   isOpen: boolean;
   onClose: () => void;
   subscription: EnterpriseSubscription;
+  isCompanyOwner?: boolean;
   onCancelSubscription: () => void;
   onLeaveCompany: () => void;
   onViewOffers?: () => void;
@@ -29,6 +30,7 @@ export const ManageMembershipModal: React.FC<ManageMembershipModalProps> = ({
   isOpen,
   onClose,
   subscription,
+  isCompanyOwner = false,
   onCancelSubscription,
   onLeaveCompany,
   onViewOffers,
@@ -57,6 +59,8 @@ export const ManageMembershipModal: React.FC<ManageMembershipModalProps> = ({
   };
 
   const handleConfirmLeave = () => {
+    if (isCompanyOwner) return;
+
     setIsProcessing(true);
     setTimeout(() => {
       onLeaveCompany();
@@ -204,25 +208,26 @@ export const ManageMembershipModal: React.FC<ManageMembershipModalProps> = ({
             )}
           </div>
 
-          {/* Section 3 : Quitter l'entreprise */}
-          <div className="pt-4 border-t border-white/10 space-y-3">
-            <div className="space-y-1">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-rose-400/80">
-                Quitter l’entreprise
-              </h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Résilier un abonnement et quitter l’entreprise sont deux actions distinctes. Un membre peut résilier un abonnement tout en restant membre, ou quitter l’entreprise même sans abonnement actif.
-              </p>
-            </div>
+          {!isCompanyOwner && (
+            <div className="pt-4 border-t border-white/10 space-y-3">
+              <div className="space-y-1">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-rose-400/80">
+                  Quitter l’entreprise
+                </h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  Résilier un abonnement et quitter l’entreprise sont deux actions distinctes. Un membre peut résilier un abonnement tout en restant membre, ou quitter l’entreprise même sans abonnement actif.
+                </p>
+              </div>
 
-            <button
-              onClick={() => setConfirmLeaveOpen(true)}
-              className="w-full py-2.5 px-4 rounded-xl border border-rose-500/25 bg-rose-500/5 hover:bg-rose-500/15 text-rose-300 hover:text-rose-200 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
-            >
-              <LogOut className="size-4" />
-              <span>Quitter l’entreprise</span>
-            </button>
-          </div>
+              <button
+                onClick={() => setConfirmLeaveOpen(true)}
+                className="w-full py-2.5 px-4 rounded-xl border border-rose-500/25 bg-rose-500/5 hover:bg-rose-500/15 text-rose-300 hover:text-rose-200 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
+              >
+                <LogOut className="size-4" />
+                <span>Quitter l’entreprise</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Footer */}
@@ -272,7 +277,7 @@ export const ManageMembershipModal: React.FC<ManageMembershipModalProps> = ({
       )}
 
       {/* Confirmation Quitter l'entreprise */}
-      {confirmLeaveOpen && (
+      {confirmLeaveOpen && !isCompanyOwner && (
         <div
           onClick={(e) => e.stopPropagation()}
           className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
