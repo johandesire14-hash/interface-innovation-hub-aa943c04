@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { BarChart3, Image as ImageIcon, Smile, X } from "lucide-react";
+import { BarChart3, DollarSign, Image as ImageIcon, Smile, X } from "lucide-react";
 import {
   uploadCompanyPostMedia,
   validateCompanyPostMedia,
@@ -10,6 +10,7 @@ export interface CompanyPostDraft {
   content: string;
   media?: CompanyPostMedia;
   poll?: CompanyPostPoll;
+  paidPublication?: boolean;
 }
 
 interface CompanyPostComposerProps {
@@ -33,6 +34,7 @@ export const CompanyPostComposer: React.FC<CompanyPostComposerProps> = ({
   const [content, setContent] = useState("");
   const [emojiPickerOpen, setEmojiPickerOpen] = useState(false);
   const [pollEnabled, setPollEnabled] = useState(false);
+  const [paidPublication, setPaidPublication] = useState(false);
   const [pollQuestion, setPollQuestion] = useState("");
   const [pollOptions, setPollOptions] = useState(["", ""]);
   const [mediaFile, setMediaFile] = useState<File | null>(null);
@@ -120,7 +122,7 @@ export const CompanyPostComposer: React.FC<CompanyPostComposerProps> = ({
             votes: normalizedOptions.map(() => 0),
           }
         : undefined;
-      await onPublish({ content: content.trim(), media, poll });
+      await onPublish({ content: content.trim(), media, poll, paidPublication });
       onClose();
     } catch (publishError) {
       console.error("Company post publishing failed:", publishError);
@@ -321,6 +323,24 @@ export const CompanyPostComposer: React.FC<CompanyPostComposerProps> = ({
               className={`rounded-lg p-2 text-blue-400 transition-colors hover:bg-blue-400/10 ${pollEnabled ? "bg-blue-400/10" : ""}`}
             >
               <BarChart3 className="size-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setPaidPublication((enabled) => !enabled)}
+              aria-label={
+                paidPublication
+                  ? "Retirer le statut de publication rémunérée"
+                  : "Marquer comme publication rémunérée"
+              }
+              aria-pressed={paidPublication}
+              title="Publication rémunérée"
+              className={`rounded-lg p-2 transition-colors ${
+                paidPublication
+                  ? "bg-emerald-400/15 text-emerald-300"
+                  : "text-blue-400 hover:bg-blue-400/10"
+              }`}
+            >
+              <DollarSign className="size-5" />
             </button>
             <div className="ml-auto flex items-center gap-2">
               <button
