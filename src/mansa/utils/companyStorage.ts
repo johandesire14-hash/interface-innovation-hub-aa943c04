@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { Company } from "../types";
+import type { Company, CompanySocialLinks } from "../types";
 import { getLocalCompanyMemberCount } from "./localCommunityStore";
 import {
   fetchCreatorCommunities,
@@ -265,7 +265,7 @@ export function updateCompanyBranding(
     companyLogo?: string;
     name?: string;
     description?: string;
-    socialLinks?: Record<string, string>;
+    socialLinks?: CompanySocialLinks;
   },
 ): { companies: Company[]; updatedCompany: Company | null; persisted: Promise<void> } {
   cleanupLegacyLocalStorage(userKey);

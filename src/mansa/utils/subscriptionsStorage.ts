@@ -1,5 +1,5 @@
 // @ts-nocheck
-import type { EnterpriseSubscription } from "../types";
+import type { CompanySocialLinks, EnterpriseSubscription } from "../types";
 import {
   getMemberAuthorizedTelegramChannels,
   getMemberAuthorizedDiscordChannels,
@@ -226,7 +226,7 @@ export function updateSubscriptionBranding(
     companyBanner?: string;
     companyLogo?: string;
     companyName?: string;
-    socialLinks?: Record<string, string>;
+    socialLinks?: CompanySocialLinks;
   },
 ): EnterpriseSubscription[] {
   cleanupLegacySubscriptionsStorage(userKey);

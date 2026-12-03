@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { ProfileImage } from "../common/ProfileImage";
 import React, { useState } from "react";
 import {
@@ -63,7 +62,13 @@ import {
   Trash2,
 } from "lucide-react";
 import { CompanySocialIcons } from "./CompanySocialIcons";
-import { EnterpriseSubscription, TelegramChannelItem, DiscordChannelItem } from "../../types";
+import {
+  Company,
+  CompanySocialLinks,
+  EnterpriseSubscription,
+  TelegramChannelItem,
+  DiscordChannelItem,
+} from "../../types";
 import { ConnectedAppsView, TelegramIcon, DiscordIcon } from "./ConnectedAppsView";
 import { SupportInboxView } from "./SupportInboxView";
 import { UserProfileLink } from "../common/UserProfileLink";
@@ -150,6 +155,52 @@ import { fetchPublicCreatorProfileIdentity } from "../../services/supabaseProfil
 import type { PublicCreatorProfileIdentity } from "../../services/supabaseProfileService";
 import logoImg from "../../assets/images/afhub_logo_africa_1787956612844.webp";
 
+type CreatorDigitalFile = {
+  id: string;
+  name?: string;
+  title?: string;
+  size?: string;
+  type?: string;
+  storageKey?: string;
+  updatedAt?: string;
+};
+type CreatorCourseModule = { id: string; title: string; duration?: string; content?: string };
+type CreatorCourse = {
+  id: string;
+  productIds: string[];
+  title: string;
+  description: string;
+  coverFileName?: string;
+  youtubeUrl?: string;
+  videoFileName?: string;
+  videoStorageKey?: string;
+  attachmentFileName?: string;
+  attachmentStorageKey?: string;
+  courseModules?: CreatorCourseModule[];
+  chapters: string[];
+  chapterContents?: string[];
+  supabaseCourseIds?: Record<string, string>;
+  updatedAt: string;
+};
+type CreatorAppEntry = { appId?: string; files?: CreatorDigitalFile[]; productIds?: string[] };
+type RailCompany = {
+  id: string;
+  companyId: string;
+  companyName?: string;
+  name?: string;
+  companyLogo?: string;
+  logo?: string;
+  isCreator: boolean;
+  sourceId: string;
+};
+type BrandingEventDetail = Partial<EnterpriseSubscription> & {
+  id?: string;
+  companyId?: string;
+  name?: string;
+  branding?: Partial<EnterpriseSubscription> & { name?: string };
+};
+type CreatorReplyEventDetail = { companyId?: string; text?: string; message?: string };
+
 const formatCreatorProfileName = (profile: PublicCreatorProfileIdentity): string => {
   const handle = profile.handle?.trim();
   if (handle) return handle.startsWith("@") ? handle : `@${handle}`;
@@ -162,9 +213,15 @@ interface EnterpriseMemberViewProps {
   onBackToPersonal?: () => void;
   allSubscriptions?: EnterpriseSubscription[];
   onSelectSubscription?: (subId: string) => void;
-  creatorCompanies?: any[];
-  onSelectCreatorCompany?: (comp: any) => void;
-  user?: { uid?: string; name: string; email: string; avatarInitials?: string };
+  creatorCompanies?: Company[];
+  onSelectCreatorCompany?: (comp: Company) => void;
+  user?: {
+    uid?: string;
+    name: string;
+    email: string;
+    displayName?: string;
+    avatarInitials?: string;
+  };
   onOpenMarketplace?: () => void;
   onOpenCreatorDashboard?: () => void;
   onOpenCreatorAssistance?: () => void;
@@ -327,7 +384,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
   const [memberCountRefreshTrigger, setMemberCountRefreshTrigger] = useState(0);
   const [supabaseMemberCount, setSupabaseMemberCount] = useState<number | null>(null);
   const companyRecord = (creatorCompanies || []).find(
-    (company) => company && (company.id === companyId || company.companyId === companyId),
+    (company) => company && company.id === companyId,
   );
   const savedMemberCount = Number(
     companyRecord?.membersCount ??
@@ -512,10 +569,12 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
   // Security Check: ONLY the true creator owner of this company can modify its branding, post news, and manage apps
   const isCompanyOwner = React.useMemo(() => {
     // 1. Direct owner check if ownerId or creatorEmail is attached to subscription
-    const subOwnerId = currentSub.creatorId || (currentSub as any).ownerId;
-    const subCreatorEmail = (currentSub as any).creatorEmail;
+    const subOwnerId =
+      currentSub.creatorId || (currentSub as EnterpriseSubscription & { ownerId?: string }).ownerId;
+    const subCreatorEmail = (currentSub as EnterpriseSubscription & { creatorEmail?: string })
+      .creatorEmail;
     if (user) {
-      if (subOwnerId && (subOwnerId === (user as any).uid || subOwnerId === user.email)) {
+      if (subOwnerId && (subOwnerId === user.uid || subOwnerId === user.email)) {
         return true;
       }
       if (subCreatorEmail && subCreatorEmail === user.email) {
@@ -525,7 +584,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     // 2. Check if current companyId exists in the user's creator companies list
     if (creatorCompanies && creatorCompanies.length > 0) {
       return creatorCompanies.some(
-        (c: any) =>
+        (c: Company) =>
           c &&
           (c.id === currentSub.companyId ||
             c.id === currentSub.id ||
@@ -535,21 +594,12 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       );
     }
     return false;
-  }, [
-    creatorCompanies,
-    currentSub.companyId,
-    currentSub.creatorId,
-    currentSub.id,
-    currentSub.companyName,
-    (currentSub as any).ownerId,
-    (currentSub as any).creatorEmail,
-    user,
-  ]);
+  }, [creatorCompanies, currentSub, user]);
 
   const creatorId =
     currentSub.creatorId ||
     creatorCompanies.find(
-      (company: any) => company?.id === currentSub.companyId || company?.id === currentSub.id,
+      (company: Company) => company.id === currentSub.companyId || company.id === currentSub.id,
     )?.ownerUid ||
     "";
   const [creatorProfileName, setCreatorProfileName] = useState("");
@@ -608,10 +658,10 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
   // Publications / Actualités propres à cette entreprise (isolées strictement par entreprise)
   const [postsRefreshTrigger, setPostsRefreshTrigger] = useState(0);
-  const companyPosts = React.useMemo<CompanyPost[]>(() => {
-    const compId = currentSub.companyId || currentSub.id;
-    return getPostsForCompany(compId, currentSub.companyName);
-  }, [currentSub.companyId, currentSub.id, currentSub.companyName, postsRefreshTrigger]);
+  const companyPosts = getPostsForCompany(
+    currentSub.companyId || currentSub.id,
+    currentSub.companyName,
+  );
 
   React.useEffect(() => {
     const handlePostsUpdated = () => {
@@ -684,7 +734,9 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     setLikedPostsMap(nextMap);
     try {
       localStorage.setItem(`mansa_liked_posts_${userKey}`, JSON.stringify(nextMap));
-    } catch {}
+    } catch {
+      /* Storage updates are best-effort. */
+    }
 
     const all = getAllStoredPosts();
     const target = all.find((p) => p.id === post.id);
@@ -744,7 +796,9 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     setCommentInputMap((prev) => ({ ...prev, [postId]: "" }));
     try {
       localStorage.setItem("mansa_post_comments_storage", JSON.stringify(nextMap));
-    } catch {}
+    } catch {
+      /* Storage updates are best-effort. */
+    }
 
     const all = getAllStoredPosts();
     const target = all.find((p) => p.id === postId);
@@ -756,8 +810,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
   // Listen to external branding updates
   React.useEffect(() => {
-    const handleBrandingChange = (e: any) => {
-      const detail = e.detail;
+    const handleBrandingChange = (e: Event) => {
+      const detail = (e as CustomEvent<BrandingEventDetail>).detail;
       const branding = detail?.branding || detail;
       const companyId = detail?.companyId || detail?.id || branding?.companyId;
       if (branding && (companyId === currentSub.companyId || companyId === currentSub.id)) {
@@ -776,23 +830,24 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       window.removeEventListener("mansa_subscription_updated", handleBrandingChange);
       window.removeEventListener("mansa_company_branding_changed", handleBrandingChange);
     };
-  }, [currentSub.companyId]);
+  }, [currentSub.companyId, currentSub.id]);
 
   // Synchronize creator live replies from AssistanceView to member chat
   React.useEffect(() => {
-    const handleCreatorReply = (e: any) => {
-      const detail = e.detail;
+    const handleCreatorReply = (e: Event) => {
+      const detail = (e as CustomEvent<CreatorReplyEventDetail>).detail;
+      const replyText = detail?.text || detail?.message;
       if (
         detail &&
         (detail.companyId === currentSub.companyId || detail.companyId === currentSub.id) &&
-        (detail.text || detail.message)
+        replyText
       ) {
         setSupportChatList((prev) => [
           ...prev,
           {
             id: `msg-creator-reply-${Date.now()}`,
             sender: "creator",
-            text: detail.text || detail.message,
+            text: replyText,
             time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
           },
         ]);
@@ -809,7 +864,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     description: string;
     companyBanner: string;
     companyLogo: string;
-    socialLinks: Record<string, string>;
+    socialLinks: CompanySocialLinks;
   }) => {
     // Strict ownership verification: block non-creators
     if (!isCompanyOwner) {
@@ -1065,7 +1120,9 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       const leftList: string[] = JSON.parse(localStorage.getItem(leftKey) || "[]");
       const filtered = leftList.filter((id) => id !== currentSub.id && id !== compId);
       localStorage.setItem(leftKey, JSON.stringify(filtered));
-    } catch {}
+    } catch {
+      /* Storage updates are best-effort. */
+    }
 
     const joinedSub: EnterpriseSubscription = {
       ...currentSub,
@@ -1113,11 +1170,12 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
     setIsJoinedLocally(null);
     if (user?.uid) {
-      void fetchMemberCommunities(user.uid)
+      const userUid = user.uid;
+      void fetchMemberCommunities(userUid)
         .then((communityIds) => {
           const remainsJoined = communityIds.includes(compId);
           setIsJoinedLocally(remainsJoined);
-          if (!remainsJoined) unregisterLocalCompanyMember(compId, user.uid);
+          if (!remainsJoined) unregisterLocalCompanyMember(compId, userUid);
         })
         .catch((error) => {
           console.error("Impossible de vérifier l’adhésion après le retrait:", error);
@@ -1363,7 +1421,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       videoStorageKey?: string;
       attachmentFileName?: string;
       attachmentStorageKey?: string;
-      courseModules?: any[];
+      courseModules?: CreatorCourseModule[];
       chapters: string[];
       chapterContents?: string[];
       supabaseCourseIds?: Record<string, string>;
@@ -1444,7 +1502,13 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       const linkedFiles = enterpriseOffers
         .filter((offer) => linkedCreatorProductIds.includes(offer.id))
         .flatMap((offer) =>
-          ((offer as any).digitalFiles || []).map((file: any) => ({
+          (
+            (
+              offer as Omit<CreatorPlatformOffer, "digitalFiles"> & {
+                digitalFiles?: CreatorDigitalFile[];
+              }
+            ).digitalFiles || []
+          ).map((file) => ({
             id: file.id,
             name: file.name || file.title || "Fichier sans nom",
             size: file.size || "Taille inconnue",
@@ -1581,13 +1645,13 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         for (const offerId of linkedCreatorProductIds) {
           const existingRemoteCourse = enterpriseOffers
             .find((offer) => offer.id === offerId)
-            ?.courses?.find((item: any) => item.title === previousCourse?.title);
+            ?.courses?.find((item) => item.title === previousCourse?.title);
           supabaseCourseIds[offerId] = await saveCreatorCourseToOffer({
             offerId,
             title: course.title,
             description: course.description,
             courseRowId: supabaseCourseIds[offerId] || existingRemoteCourse?.id,
-            modules: course.courseModules.map((module: any, index: number) => ({
+            modules: course.courseModules.map((module, index: number) => ({
               title: module.title,
               content: module.content,
               videoUrl: index === 0 ? course.youtubeUrl : "",
@@ -1631,13 +1695,15 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         };
         const updatedOffers = enterpriseOffers.map((off) => {
           if (!linkedCreatorProductIds.includes(off.id)) return off;
-          const existingFiles = (off as any).digitalFiles || [];
+          const existingFiles =
+            (off as CreatorPlatformOffer & { digitalFiles?: CreatorDigitalFile[] }).digitalFiles ||
+            [];
           const existingEbooks = off.ebooks || [];
           return {
             ...off,
-            digitalFiles: [...existingFiles.filter((file: any) => file.id !== id), newFile],
+            digitalFiles: [...existingFiles.filter((file) => file.id !== id), newFile],
             ebooks: [
-              ...existingEbooks.filter((ebook: any) => ebook.id !== id),
+              ...existingEbooks.filter((ebook) => ebook.id !== id),
               {
                 id,
                 title: newFile.name,
@@ -1652,15 +1718,19 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         });
         try {
           localStorage.removeItem(`mansa_creator_offers_${companyId}`);
-        } catch {}
+        } catch {
+          /* Storage updates are best-effort. */
+        }
         const storageKey = `mansa_creator_apps_${companyId}`;
         const currentApps = JSON.parse(localStorage.getItem(storageKey) || "[]");
-        const appEntries = Array.isArray(currentApps) ? currentApps : [];
+        const appEntries: CreatorAppEntry[] = Array.isArray(currentApps)
+          ? (currentApps as CreatorAppEntry[])
+          : [];
         const existingFileApps = appEntries.filter(
           (app: { appId?: string }) => app.appId === "files",
         );
         const otherApps = appEntries.filter((app: { appId?: string }) => app.appId !== "files");
-        const savedFiles = existingFileApps.flatMap((app: { files?: any[] }) => app.files || []);
+        const savedFiles = existingFileApps.flatMap((app: CreatorAppEntry) => app.files || []);
         const mergedFiles = [...savedFiles, newFile].filter(
           (file, index, files) =>
             files.findIndex((candidate) => candidate.id === file.id) === index,
@@ -1754,8 +1824,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         pricingType: "paid",
         billingCycle: "monthly",
         description: `Accédez aux services officiels proposés par ${currentSub.companyName}.`,
-        imageUrl:
-          currentSub.companyBanner || "",
+        imageUrl: currentSub.companyBanner || "",
         includedApps: ["dashboard", "support", featureKey],
       }
     );
@@ -1896,7 +1965,12 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     setSelectedCourse(access.resource || course);
   };
 
-  const handleDownloadCourseAttachment = async (course: CourseResourceItem) => {
+  const handleDownloadCourseAttachment = async (course: {
+    id: string;
+    title?: string;
+    attachmentStorageKey?: string;
+    attachmentFileName?: string;
+  }) => {
     const access = verifyMemberResourceAccess({
       companyId,
       unlockedOfferIds: scopedMemberUnlockedOfferIds,
@@ -1909,12 +1983,15 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       return;
     }
     try {
-      const authorizedCourse: any = access.resource || course;
+      const authorizedCourse = (access.resource || course) as CourseResourceItem & {
+        attachmentStorageKey?: string;
+        attachmentFileName?: string;
+      };
       if (!authorizedCourse.attachmentStorageKey)
         throw new Error("La pièce jointe du cours n’est pas disponible.");
       await downloadDigitalAsset(
         authorizedCourse.attachmentStorageKey,
-        authorizedCourse.attachmentFileName || `${authorizedCourse.title}.pdf`,
+        authorizedCourse.attachmentFileName || `${authorizedCourse.title || "cours"}.pdf`,
       );
     } catch (error) {
       console.error("Course attachment download failed:", error);
@@ -1946,7 +2023,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     ) {
       setSelectedChannel(authorizedTelegramChannels[0] || null);
     }
-  }, [authorizedTelegramChannels]);
+  }, [authorizedTelegramChannels, selectedChannel]);
 
   React.useEffect(() => {
     if (!selectedDiscordChannel && authorizedDiscordChannels.length > 0) {
@@ -1957,7 +2034,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     ) {
       setSelectedDiscordChannel(authorizedDiscordChannels[0] || null);
     }
-  }, [authorizedDiscordChannels]);
+  }, [authorizedDiscordChannels, selectedDiscordChannel]);
 
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedShareToast, setCopiedShareToast] = useState(false);
@@ -2081,9 +2158,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       });
       const data = await resp.json();
       if (!resp.ok || !data.authorized) {
-        setAccessDeniedToast(
-          "Le lien n’a pas pu être ouvert. Réessayez.",
-        );
+        setAccessDeniedToast("Le lien n’a pas pu être ouvert. Réessayez.");
         setTimeout(() => setAccessDeniedToast(null), 5000);
         return;
       }
@@ -2153,9 +2228,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       });
       const data = await resp.json();
       if (!resp.ok || !data.authorized) {
-        setAccessDeniedToast(
-          "Le lien n’a pas pu être ouvert. Réessayez.",
-        );
+        setAccessDeniedToast("Le lien n’a pas pu être ouvert. Réessayez.");
         setTimeout(() => setAccessDeniedToast(null), 5000);
         return;
       }
@@ -2251,15 +2324,17 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         {/* Top Mini Card of Enterprise matching screenshot */}
         <div className="flex items-center justify-between p-2.5 rounded-2xl bg-[#14161b] border border-white/5 shadow-sm">
           <div className="flex items-center gap-2.5 min-w-0">
-            {subscription.companyLogo && <div className="relative size-9 rounded-xl border border-white/15 flex items-center justify-center text-xs font-black shrink-0 overflow-hidden shadow-inner">
-              {subscription.companyLogo ? (
-                <img
-                  src={subscription.companyLogo}
-                  alt={subscription.companyName}
-                  className="size-full object-cover mansa-avatar-image"
-                />
-              ) : null}
-            </div>}
+            {subscription.companyLogo && (
+              <div className="relative size-9 rounded-xl border border-white/15 flex items-center justify-center text-xs font-black shrink-0 overflow-hidden shadow-inner">
+                {subscription.companyLogo ? (
+                  <img
+                    src={subscription.companyLogo}
+                    alt={subscription.companyName}
+                    className="size-full object-cover mansa-avatar-image"
+                  />
+                ) : null}
+              </div>
+            )}
             <div className="min-w-0">
               <h2 className="text-xs font-bold text-white truncate tracking-tight">
                 {subscription.companyName}
@@ -2631,18 +2706,20 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     try {
       const leftRaw = localStorage.getItem(`mansa_left_enterprises_${userKey}`);
       if (leftRaw) leftIds = JSON.parse(leftRaw);
-    } catch {}
+    } catch {
+      /* Storage updates are best-effort. */
+    }
 
     const seen = new Set<string>();
-    const unique: any[] = [];
-    const addCompany = (item: any, isCreator: boolean) => {
-      if (!item) return;
-      const companyId = item.companyId || item.id;
+    const unique: RailCompany[] = [];
+    const addCompany = (item: Company | EnterpriseSubscription, isCreator: boolean) => {
+      const sourceId = item.id;
+      const companyId = ("companyId" in item ? item.companyId : undefined) || sourceId;
       if (
         !companyId ||
         seen.has(companyId) ||
         leftIds.includes(companyId) ||
-        leftIds.includes(item.id)
+        leftIds.includes(sourceId)
       )
         return;
 
@@ -2651,9 +2728,12 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         ...item,
         id: companyId,
         companyId,
-        companyName: item.companyName || item.name,
+        companyName:
+          ("companyName" in item ? item.companyName : undefined) ||
+          ("name" in item ? item.name : undefined),
+        companyLogo: item.companyLogo,
         isCreator,
-        sourceId: item.id,
+        sourceId,
       });
     };
 
@@ -2667,9 +2747,10 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     return unique;
   }, [allSubscriptions, creatorCompanies, user]);
 
-  const handleRailCompanySelect = (company: any) => {
+  const handleRailCompanySelect = (company: RailCompany) => {
     if (company.isCreator) {
-      onSelectCreatorCompany?.(company);
+      const creatorCompany = creatorCompanies.find((item) => item.id === company.sourceId);
+      if (creatorCompany) onSelectCreatorCompany?.(creatorCompany);
     } else {
       onSelectSubscription?.(company.sourceId || company.id);
     }
@@ -2707,7 +2788,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
         {/* Unified company list: created and joined companies, one entry per company ID. */}
         <div className="w-full flex flex-col items-center gap-1.5 pt-1 flex-1">
-          {railItems.map((item: any) => {
+          {railItems.map((item: RailCompany) => {
             const isActive =
               item.companyId === subscription.companyId || item.id === subscription.id;
             return (
@@ -2805,21 +2886,25 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
             {
               <>
                 <div className="flex lg:hidden items-center gap-3 border-b border-white/[0.08] bg-[#0a0b0d] px-4 py-3">
-                  <button
-                    type="button"
-                    onClick={handleReturnToCommunity}
-                    className="flex size-9 items-center justify-center rounded-xl text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
-                    aria-label={
-                      currentSub.isCommunityPreview
-                        ? "Retour à Découvrir"
-                        : "Retour à la communauté"
-                    }
-                  >
-                    <ChevronLeft className="size-5" />
-                  </button>
+                  {(isEnterpriseJoined || canManageCompany) && (
+                    <button
+                      type="button"
+                      onClick={handleReturnToCommunity}
+                      className="flex size-9 items-center justify-center rounded-xl text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                      aria-label={
+                        currentSub.isCommunityPreview
+                          ? "Retour à Découvrir"
+                          : "Retour à la communauté"
+                      }
+                    >
+                      <ChevronLeft className="size-5" />
+                    </button>
+                  )}
                   <h1 className="text-base font-semibold text-white">Accueil</h1>
                 </div>
-                <div className={`relative w-full ${currentSub.companyBanner ? "h-44 sm:h-64 md:h-72 lg:h-80" : "h-16"} overflow-hidden select-none group`}>
+                <div
+                  className={`relative w-full ${currentSub.companyBanner ? "h-44 sm:h-64 md:h-72 lg:h-80" : "h-16"} overflow-hidden select-none group`}
+                >
                   <ProfileImage
                     src={currentSub.companyBanner}
                     alt={`Bannière ${currentSub.companyName}`}
@@ -2863,41 +2948,45 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                 {/* 2. BLOC D'INFORMATIONS */}
                 <div className="px-4 sm:px-8 lg:px-10 relative">
                   {/* Photo de profil carrée aux coins arrondis superposée sur le coin inférieur gauche de la bannière */}
-                  <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 ${currentSub.companyBanner && currentSub.companyLogo ? "-mt-12 sm:-mt-18 md:-mt-22" : "mt-4"} mb-4`}>
+                  <div
+                    className={`flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 ${currentSub.companyBanner && currentSub.companyLogo ? "-mt-12 sm:-mt-18 md:-mt-22" : "mt-4"} mb-4`}
+                  >
                     <div className="flex items-end gap-3 sm:gap-5">
-                      {currentSub.companyLogo && <div
-                        onClick={() => canManageCompany && setIsBrandingModalOpen(true)}
-                        className={`relative size-24 sm:size-36 md:size-40 rounded-2xl sm:rounded-3xl border-4 border-[#0a0b0d] bg-[#14161f] shadow-2xl overflow-hidden shrink-0 ${
-                          canManageCompany ? "group cursor-pointer" : "cursor-default select-none"
-                        }`}
-                        title={
-                          canManageCompany
-                            ? "Cliquer pour configurer la photo de profil / logo et la bannière"
-                            : currentSub.companyName
-                        }
-                      >
-                        {currentSub.companyLogo ? (
-                          <img
-                            src={currentSub.companyLogo}
-                            alt={currentSub.companyName}
-                            className={`size-full object-cover mansa-avatar-image ${canManageCompany ? "group-hover:scale-105" : ""} transition-transform duration-300`}
+                      {currentSub.companyLogo && (
+                        <div
+                          onClick={() => canManageCompany && setIsBrandingModalOpen(true)}
+                          className={`relative size-24 sm:size-36 md:size-40 rounded-2xl sm:rounded-3xl border-4 border-[#0a0b0d] bg-[#14161f] shadow-2xl overflow-hidden shrink-0 ${
+                            canManageCompany ? "group cursor-pointer" : "cursor-default select-none"
+                          }`}
+                          title={
+                            canManageCompany
+                              ? "Cliquer pour configurer la photo de profil / logo et la bannière"
+                              : currentSub.companyName
+                          }
+                        >
+                          {currentSub.companyLogo ? (
+                            <img
+                              src={currentSub.companyLogo}
+                              alt={currentSub.companyName}
+                              className={`size-full object-cover mansa-avatar-image ${canManageCompany ? "group-hover:scale-105" : ""} transition-transform duration-300`}
+                            />
+                          ) : null}
+                          {/* Hover overlay with Camera to edit - Uniquement pour le créateur propriétaire */}
+                          {canManageCompany && (
+                            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1 select-none">
+                              <Camera className="size-6 text-emerald-400" />
+                              <span className="text-[11px] font-bold text-center px-1">
+                                Modifier logo
+                              </span>
+                            </div>
+                          )}
+                          {/* Online status indicator */}
+                          <span
+                            className="absolute bottom-2 sm:bottom-2.5 right-2 sm:right-2.5 size-3 sm:size-4 rounded-full bg-emerald-400 ring-4 ring-[#0a0b0d]"
+                            title="Espace d'entreprise actif"
                           />
-                        ) : null}
-                        {/* Hover overlay with Camera to edit - Uniquement pour le créateur propriétaire */}
-                        {canManageCompany && (
-                          <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1 select-none">
-                            <Camera className="size-6 text-emerald-400" />
-                            <span className="text-[11px] font-bold text-center px-1">
-                              Modifier logo
-                            </span>
-                          </div>
-                        )}
-                        {/* Online status indicator */}
-                        <span
-                          className="absolute bottom-2 sm:bottom-2.5 right-2 sm:right-2.5 size-3 sm:size-4 rounded-full bg-emerald-400 ring-4 ring-[#0a0b0d]"
-                          title="Espace d'entreprise actif"
-                        />
-                      </div>}
+                        </div>
+                      )}
                     </div>
 
                     {/* Des icônes d'action et de gestion alignées à l'extrême droite */}
@@ -2949,17 +3038,21 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                               <span>SIGNALER</span>
                             </button>
 
-                            {/* Action 3 : GÉRER L'ADHÉSION */}
-                            <button
-                              onClick={() => {
-                                setIsManageMembershipModalOpen(true);
-                                setOptionsDropdownOpen(false);
-                              }}
-                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-zinc-200 hover:bg-white/10 hover:text-white transition-colors text-left cursor-pointer"
-                            >
-                              <ShieldCheck className="size-3.5 text-indigo-400" />
-                              <span>GÉRER L’ADHÉSION</span>
-                            </button>
+                            {!isCompanyOwner && (
+                              <>
+                                {/* Action 3 : GÉRER L'ADHÉSION */}
+                                <button
+                                  onClick={() => {
+                                    setIsManageMembershipModalOpen(true);
+                                    setOptionsDropdownOpen(false);
+                                  }}
+                                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-zinc-200 hover:bg-white/10 hover:text-white transition-colors text-left cursor-pointer"
+                                >
+                                  <ShieldCheck className="size-3.5 text-indigo-400" />
+                                  <span>GÉRER L’ADHÉSION</span>
+                                </button>
+                              </>
+                            )}
                           </div>
                         )}
                       </div>
@@ -3157,11 +3250,12 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
                           {/* Contenu textuel */}
                           <div className="space-y-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                            {post.title && (!post.poll || post.title !== "Actualité officielle") && (
-                              <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                                {post.title}
-                              </h3>
-                            )}
+                            {post.title &&
+                              (!post.poll || post.title !== "Actualité officielle") && (
+                                <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                                  {post.title}
+                                </h3>
+                              )}
                             {post.content && (
                               <p className="whitespace-pre-line text-zinc-300">{post.content}</p>
                             )}
@@ -3649,13 +3743,21 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                 onOpenCoursesWorkflow={(productIds) => {
                   openCreatorApp(
                     "courses",
-                    productIds.length > 0 ? productIds : selectedPreviewOfferId ? [selectedPreviewOfferId] : [],
+                    productIds.length > 0
+                      ? productIds
+                      : selectedPreviewOfferId
+                        ? [selectedPreviewOfferId]
+                        : [],
                   );
                 }}
                 onOpenFilesWorkflow={(productIds) => {
                   openCreatorApp(
                     "files",
-                    productIds.length > 0 ? productIds : selectedPreviewOfferId ? [selectedPreviewOfferId] : [],
+                    productIds.length > 0
+                      ? productIds
+                      : selectedPreviewOfferId
+                        ? [selectedPreviewOfferId]
+                        : [],
                   );
                 }}
                 onSubViewChange={setConnectedAppsSubView}
@@ -3672,9 +3774,9 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
           <div className="flex-1 flex flex-col h-full bg-[#0a0b0e] overflow-y-auto">
             {/* Top header on mobile for opening sidebar if on small screen */}
             <div className="lg:hidden w-full h-12 px-3 border-b border-white/[0.08] bg-[#0c0d11] flex items-center justify-between shrink-0 select-none">
-              {(connectedAppsSubView === "catalog" ||
-                connectedAppsSubView === "fan_purchases" ||
-                !canManageCompany) ? (
+              {connectedAppsSubView === "catalog" ||
+              connectedAppsSubView === "fan_purchases" ||
+              !canManageCompany ? (
                 <button
                   onClick={() => {
                     setActiveTab("accueil");
@@ -3873,9 +3975,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                       aria-live={affiliateLinkError ? "assertive" : "polite"}
                     >
                       {affiliateLinkError ||
-                        (isCreatingAffiliateLink
-                          ? "Création du lien d’affiliation en cours."
-                          : "")}
+                        (isCreatingAffiliateLink ? "Création du lien d’affiliation en cours." : "")}
                     </span>
                   </div>
                 </div>
@@ -3980,11 +4080,18 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                             Deviens affilié et gagne l’argent sur ta commission.
                           </p>
                           {affiliateLinkUrl && (
-                            <a href={affiliateLinkUrl} className="block break-all text-xs text-emerald-300 underline">
+                            <a
+                              href={affiliateLinkUrl}
+                              className="block break-all text-xs text-emerald-300 underline"
+                            >
                               {affiliateLinkUrl}
                             </a>
                           )}
-                          {affiliateLinkError && <p className="text-xs text-rose-300" role="alert">{affiliateLinkError}</p>}
+                          {affiliateLinkError && (
+                            <p className="text-xs text-rose-300" role="alert">
+                              {affiliateLinkError}
+                            </p>
+                          )}
                         </section>
                       )}
                       {offer.pricingType === "paid" &&
@@ -4081,11 +4188,11 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
             const isOfferEb =
               off.type === "ebook" ||
               (off.ebooks && off.ebooks.length > 0) ||
-              Boolean((off as any).digitalFiles?.length);
+              Boolean(off.digitalFiles?.length);
             const isOfferCo =
               off.type === "course" ||
               (off.courses && off.courses.length > 0) ||
-              Boolean((off as any).courseModules?.length);
+              Boolean(off.courseModules?.length);
 
             if (isOfferTg) {
               setActiveTab("telegram");
@@ -4173,19 +4280,21 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       )}
 
       {/* Mini-page / Modal Dédiée : Gérer l'Adhésion */}
-      <ManageMembershipModal
-        isOpen={isManageMembershipModalOpen}
-        onClose={() => setIsManageMembershipModalOpen(false)}
-        subscription={currentSub}
-        isCompanyOwner={isCompanyOwner}
-        onCancelSubscription={handleCancelActiveSubscription}
-        onLeaveCompany={handleLeaveEnterprise}
-        onViewOffers={() => {
-          setIsManageMembershipModalOpen(false);
-          setCompanyTab("produits");
-        }}
-        lang={lang}
-      />
+      {!isCompanyOwner && (
+        <ManageMembershipModal
+          isOpen={isManageMembershipModalOpen}
+          onClose={() => setIsManageMembershipModalOpen(false)}
+          subscription={currentSub}
+          isCompanyOwner={isCompanyOwner}
+          onCancelSubscription={handleCancelActiveSubscription}
+          onLeaveCompany={handleLeaveEnterprise}
+          onViewOffers={() => {
+            setIsManageMembershipModalOpen(false);
+            setCompanyTab("produits");
+          }}
+          lang={lang}
+        />
+      )}
 
       {/* Interface de signalement d'une entreprise */}
       <ReportEnterpriseModal
@@ -4208,8 +4317,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         <ClientFilesView
           companyName={currentSub.companyName}
           loading={memberPurchasedOffersLoading}
-          files={authorizedEbooks as any}
-          lockedFiles={otherCompanyEbooks as any}
+          files={authorizedEbooks}
+          lockedFiles={otherCompanyEbooks}
           onBack={handleResourceBack}
           onDownload={handleDownloadEbook}
           onUnlockFile={(requiredOffer) => {
@@ -4224,8 +4333,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
           companyName={currentSub.companyName}
           progressScopeId={user?.uid || user?.email}
           loading={memberPurchasedOffersLoading}
-          courses={authorizedCourses as any}
-          lockedCourses={otherCompanyCourses as any}
+          courses={authorizedCourses}
+          lockedCourses={otherCompanyCourses}
           onBack={handleResourceBack}
           onOpenCourse={handleAccessCourse}
           onUnlockCourse={(requiredOffer) => {
