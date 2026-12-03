@@ -368,9 +368,6 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
         <div>
           <h1 className="text-xl font-bold tracking-tight">Parrainage</h1>
-          <p className="mt-1 text-sm text-zinc-400">
-            Découvrez les produits actifs proposés au parrainage par leur créateur.
-          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
@@ -522,10 +519,6 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
         <h2 id="affiliate-links-heading" className="mb-1 text-base font-bold">
           Mes liens parrainés
         </h2>
-        <p className="mb-3 text-xs leading-relaxed text-zinc-400">
-          Tous vos liens de parrainage sont associés à votre compte; les achats attribués et vos
-          gains confirmés apparaissent dans l’onglet Revenus.
-        </p>
         {copyError && (
           <p
             role="alert"

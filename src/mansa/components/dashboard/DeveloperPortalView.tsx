@@ -163,9 +163,6 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
                 Endpoint Actif : /webhook/subscription-status
               </span>
             </div>
-            <p className="text-[11px] text-zinc-400 mt-0.5">
-              Gérez l'attribution automatique des rôles Discord et liens d'invitation Telegram à usage unique selon les paiements Mobile Money.
-            </p>
           </div>
         </div>
       </div>

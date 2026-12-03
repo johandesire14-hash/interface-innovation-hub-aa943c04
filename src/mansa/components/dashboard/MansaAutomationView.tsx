@@ -287,9 +287,6 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Gestionnaire d'Accès Communautés (KPAY, Discord & Telegram)
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl font-light leading-relaxed">
-              Automatisez l'attribution et la révocation des rôles Discord et liens Telegram à usage unique en temps réel dès la réception des webhooks Mobile Money (Orange Money, MTN, Wave, Moov).
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
@@ -699,9 +696,6 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl border border-white/10 bg-[#121316]">
             <div>
               <h3 className="text-sm font-bold text-white">Registre des Abonnements Mansa</h3>
-              <p className="text-xs text-zinc-400 font-light">
-                Chaque abonnement est synchronisé avec les rôles Discord et invitations Telegram
-              </p>
             </div>
 
             <div className="flex items-center gap-2">
@@ -975,9 +969,6 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
           <div className="flex items-center justify-between p-4 rounded-2xl border border-white/10 bg-[#121316]">
             <div>
               <h3 className="text-sm font-bold text-white">Journal d'Audit des Webhooks & Bots</h3>
-              <p className="text-xs text-zinc-400 font-light">
-                Historique chronologique des signatures HMAC, statuts HTTP et actions bots
-              </p>
             </div>
 
             <button

@@ -151,9 +151,6 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
               <h2 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl">
                 Continuez à progresser
               </h2>
-              <p className="mt-1 max-w-xl text-sm text-zinc-400">
-                Retrouvez vos formations, reprenez une leçon et avancez à votre rythme.
-              </p>
             </div>
             <div className="w-full sm:w-64">
               <label htmlFor="client-course-search" className="mb-1.5 block text-xs font-medium text-zinc-300">Rechercher un cours</label>

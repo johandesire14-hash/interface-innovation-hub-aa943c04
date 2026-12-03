@@ -34,6 +34,7 @@ use the editor.
 - Affiliate commission editing opens the existing offer editor; instructions remain a visibly unpublished draft until storage exists, to avoid claiming unsupported persistence.
 - Render optional profile media through ProfileImage and initialize branding fields empty; this prevents absent or broken images from creating synthetic profile visuals.
 - ProductShareButton opens the shared in-app sharing panel in ordinary mode or delegates eligible affiliate sharing; this avoids depending on native sharing permissions in embedded previews without bypassing affiliate eligibility.
+- Keep the provisioned Cloud integration separate from legacy Firebase account flows; connecting Cloud must not migrate or replace existing user data implicitly.
 
 ## User-requested product and UX requirements
 

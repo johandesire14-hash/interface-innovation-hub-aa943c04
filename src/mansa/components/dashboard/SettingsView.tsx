@@ -439,15 +439,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   : "Account Settings"}
             </h1>
           </div>
-          <p className="text-xs text-zinc-400 mt-1">
-            {activeTab === "store"
-              ? companySettingsSection === "menu"
-                ? "Choisissez une rubrique pour configurer votre entreprise."
-                : companySettingsSection === "general"
-                  ? "Configurez l'identité et la présentation de votre entreprise."
-                  : "Configurez vos moyens de versement et vos coordonnées financières."
-              : "Gérez votre profil public Mansa, votre bio, votre identifiant et vos préférences d'affichage."}
-          </p>
         </div>
 
         {/* Dual Tab Switcher */}

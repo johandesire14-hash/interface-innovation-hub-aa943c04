@@ -207,10 +207,6 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                       Mes Commandes & Achats
                     </h3>
                   </div>
-                  <p className="text-[11px] text-zinc-400 mt-0.5">
-                    Consultez l'historique complet de vos commandes, accès Telegram/Discord,
-                    factures et fichiers audio avec extrait de 30s.
-                  </p>
                 </div>
 
                 {/* Search in orders */}
@@ -239,10 +235,6 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                     <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
                       Vos Commandes & Accès aux Produits
                     </h1>
-                    <p className="text-xs text-zinc-400 max-w-2xl">
-                      Vos accès exclusifs (Telegram, Discord, Musique avec extrait de 30s, Contenus
-                      digitaux) sont activés et synchronisés automatiquement avec votre compte.
-                    </p>
                   </div>
                 </div>
               </div>
@@ -315,17 +307,6 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                   })}
                 </div>
 
-                {/* Helper card */}
-                <div className="rounded-2xl border border-white/[0.06] bg-[#0c0d0e] p-4 text-xs space-y-2">
-                  <div className="flex items-center gap-2 text-zinc-300 font-bold">
-                    <ShieldCheck className="size-4 text-emerald-400" />
-                    <span>Garantie de livraison Mansa</span>
-                  </div>
-                  <p className="text-[11px] text-zinc-400 leading-relaxed">
-                    Vos accès sont rattachés à vie ou durant la durée de votre abonnement. Si vous
-                    changez de téléphone ou de compte, reconnectez-vous simplement à Mansa.
-                  </p>
-                </div>
               </div>
 
               {/* RIGHT COLUMN: App Access Experience (lg:col-span-8) */}
@@ -519,10 +500,6 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                             <h5 className="text-sm font-bold text-white">
                               Prêt à rejoindre {selectedPurchase.telegramChannelName} ?
                             </h5>
-                            <p className="text-xs text-zinc-400 max-w-md mx-auto">
-                              Ce lien d'invitation est personnel et protégé par le Bot Mansa. Aucun
-                              compte Telegram préalable n'a besoin d'être relié.
-                            </p>
                           </div>
 
                           <button
@@ -747,10 +724,6 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                           <h5 className="text-sm font-bold text-white">
                             Réclamer l'accès pour {discordUsername}
                           </h5>
-                          <p className="text-xs text-zinc-400 max-w-md mx-auto">
-                            En cliquant sur "Claim Access", notre bot Discord vous ajoute
-                            instantanément au serveur du créateur et vous applique vos rôles VIP.
-                          </p>
 
                           <button
                             onClick={handleClaimDiscord}

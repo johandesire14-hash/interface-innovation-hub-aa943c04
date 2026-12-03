@@ -102,22 +102,24 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
               <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#43E890]">
                 Ressources disponibles
               </div>
-              <h2 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl">Votre bibliothèque</h2>
-              <p className="mt-1 text-sm text-zinc-400">
-                Retrouvez vos documents et téléchargez-les quand vous en avez besoin.
-              </p>
+              <h2 className="text-2xl font-black tracking-tight sm:text-3xl">Votre bibliothèque</h2>
             </div>
             <div className="w-full sm:w-64">
-              <label htmlFor="client-file-search" className="mb-1.5 block text-xs font-medium text-zinc-300">Rechercher un fichier</label>
+              <label
+                htmlFor="client-file-search"
+                className="mb-1.5 block text-xs font-medium text-zinc-300"
+              >
+                Rechercher un fichier
+              </label>
               <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
-              <input
-                id="client-file-search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Saisir un nom ou un type"
-                className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-9 pr-3 text-xs text-white outline-none placeholder:text-zinc-600 focus:border-[#00B85E]/50"
-              />
+                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
+                <input
+                  id="client-file-search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Saisir un nom ou un type"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-9 pr-3 text-xs text-white outline-none placeholder:text-zinc-600 focus:border-[#00B85E]/50"
+                />
               </div>
             </div>
           </div>
@@ -175,7 +177,9 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                         {(file.fileSize || file.file_size) && (
                           <>
                             <span>·</span>
-                            <span>{file.fileSize || `${Math.round((file.file_size || 0) / 1024)} KB`}</span>
+                            <span>
+                              {file.fileSize || `${Math.round((file.file_size || 0) / 1024)} KB`}
+                            </span>
                           </>
                         )}
                       </div>
@@ -197,7 +201,13 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                     Les fichiers disponibles apparaîtront ici dès qu’ils seront associés à votre
                     accès.
                   </p>
-                  <button type="button" onClick={onBack} className="mt-6 rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-zinc-200 hover:bg-white/5">Retour à l’entreprise</button>
+                  <button
+                    type="button"
+                    onClick={onBack}
+                    className="mt-6 rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-zinc-200 hover:bg-white/5"
+                  >
+                    Retour à l’entreprise
+                  </button>
                 </div>
               )}
 
