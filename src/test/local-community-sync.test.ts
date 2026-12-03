@@ -4,13 +4,26 @@ import {
   appendLocalSupportMessage,
   getLocalCompanyMemberCount,
   getLocalSupportConversation,
+  registerLocalCompanyMember,
+  unregisterLocalCompanyMember,
 } from "../mansa/utils/localCommunityStore";
-import { removeSubscription, saveSubscription } from "../mansa/utils/subscriptionsStorage";
-import { loadDiscoverableCompanies } from "../mansa/utils/companyStorage";
+import { saveSubscription } from "../mansa/utils/subscriptionsStorage";
+import { loadDiscoverableCompanies, saveCompany } from "../mansa/utils/companyStorage";
 
-const createFreeSubscription = (memberId: string): EnterpriseSubscription => ({
-  id: `sub-company-demo-${memberId}`,
-  companyId: "company-demo",
+vi.mock("../mansa/services/supabaseCommunityService", () => ({
+  fetchCreatorCommunities: vi.fn().mockResolvedValue([]),
+  fetchDiscoverableCommunities: vi.fn().mockRejectedValue(new Error("offline")),
+  saveCommunityToSupabase: vi.fn().mockResolvedValue(undefined),
+  deleteCommunityFromSupabase: vi.fn().mockResolvedValue(undefined),
+  fetchCommunityMemberCount: vi.fn().mockResolvedValue(0),
+}));
+
+const createFreeSubscription = (
+  memberId: string,
+  companyId = "company-demo",
+): EnterpriseSubscription => ({
+  id: `sub-${companyId}-${memberId}`,
+  companyId,
   companyName: "Entreprise de démonstration",
   productName: "Accès gratuit",
   priceDisplay: "Gratuit",
@@ -27,78 +40,90 @@ describe("local development community sync", () => {
   });
 
   it("counts separate free members once and removes them when they leave", () => {
-    saveSubscription("alice@example.test", createFreeSubscription("alice"));
-    saveSubscription("alice@example.test", createFreeSubscription("alice-again"));
-    saveSubscription("bob@example.test", createFreeSubscription("bob"));
+    registerLocalCompanyMember("company-count", {
+      memberId: "alice",
+      email: "alice@example.test",
+      name: "Alice",
+    });
+    registerLocalCompanyMember("company-count", {
+      memberId: "alice",
+      email: "alice@example.test",
+      name: "Alice",
+    });
+    registerLocalCompanyMember("company-count", {
+      memberId: "bob",
+      email: "bob@example.test",
+      name: "Bob",
+    });
 
-    expect(getLocalCompanyMemberCount("company-demo")).toBe(2);
+    expect(getLocalCompanyMemberCount("company-count")).toBe(2);
 
-    removeSubscription("alice@example.test", "company-demo");
-    expect(getLocalCompanyMemberCount("company-demo")).toBe(1);
+    unregisterLocalCompanyMember("company-count", "alice");
+    expect(getLocalCompanyMemberCount("company-count")).toBe(1);
   });
 
-  it("does not count a visitor preview as a joined member", () => {
+  it("does not count an unjoined visitor preview as a member", () => {
     const preview = {
-      ...createFreeSubscription("preview"),
-      id: "preview-company-demo",
+      ...createFreeSubscription("preview", "company-preview"),
       isCommunityPreview: true,
       hasJoined: false,
     };
     saveSubscription("preview@example.test", preview);
 
-    expect(getLocalCompanyMemberCount("company-demo")).toBe(0);
+    expect(getLocalCompanyMemberCount("company-preview")).toBe(0);
   });
 
-  it("rebuilds the local member count from existing account subscription storage", () => {
+  it("does not restore member counts from legacy subscription storage", () => {
     window.localStorage.setItem(
       "mansa_enterprise_subscriptions_legacy@example.test",
-      JSON.stringify([createFreeSubscription("legacy")]),
+      JSON.stringify([createFreeSubscription("legacy", "company-legacy")]),
     );
 
-    expect(getLocalCompanyMemberCount("company-demo")).toBe(1);
+    expect(getLocalCompanyMemberCount("company-legacy")).toBe(0);
   });
 
-  it("shows the member count on the locally discoverable creator company", async () => {
-    window.localStorage.setItem(
-      "mansa_companies_creator@example.test",
-      JSON.stringify([
-        {
-          id: "company-demo",
-          ownerUid: "creator@example.test",
-          name: "Entreprise de démonstration",
-          description: "Communauté de test",
-          acceptedPayments: [],
-          primaryCurrency: "XOF",
-          createdAt: new Date().toISOString(),
-          discoverable: true,
-        },
-      ]),
-    );
-    saveSubscription("alice@example.test", createFreeSubscription("alice"));
+  it("shows the member count on a locally cached creator company when offline", async () => {
+    const { created, persisted } = saveCompany("creator-id", {
+      id: "company-discoverable-demo",
+      ownerUid: "creator-id",
+      name: "Entreprise de démonstration",
+      description: "Communauté de test",
+      acceptedPayments: [],
+      primaryCurrency: "XOF",
+      discoverable: true,
+    });
+    await persisted;
+    registerLocalCompanyMember(created.id, {
+      memberId: "alice",
+      email: "alice@example.test",
+      name: "Alice",
+    });
 
     const companies = await loadDiscoverableCompanies();
-    expect(companies.find((company) => company.id === "company-demo")?.membersCount).toBe(1);
+    expect(
+      companies.find((company) => company.id === created.id)?.membersCount,
+    ).toBe(1);
   });
 
   it("persists member messages and creator replies in the same conversation", () => {
     const updateListener = vi.fn();
     window.addEventListener("mansa_support_conversations_updated", updateListener);
     appendLocalSupportMessage({
-      companyId: "company-demo",
+      companyId: "company-support",
       memberEmail: "alice@example.test",
       memberName: "Alice",
       sender: "member",
       text: "Bonjour, j’ai besoin d’aide.",
     });
     appendLocalSupportMessage({
-      companyId: "company-demo",
+      companyId: "company-support",
       memberEmail: "alice@example.test",
       memberName: "Alice",
       sender: "creator",
       text: "Bonjour Alice, je regarde cela.",
     });
 
-    const conversation = getLocalSupportConversation("company-demo", "ALICE@example.test");
+    const conversation = getLocalSupportConversation("company-support", "ALICE@example.test");
     expect(conversation?.messages.map((message) => message.sender)).toEqual(["member", "creator"]);
     expect(conversation?.messages).toHaveLength(2);
     expect(updateListener).toHaveBeenCalledTimes(2);

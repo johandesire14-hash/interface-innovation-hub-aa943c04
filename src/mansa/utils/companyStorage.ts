@@ -1,5 +1,6 @@
 // @ts-nocheck
 import type { Company } from "../types";
+import { getLocalCompanyMemberCount } from "./localCommunityStore";
 import {
   fetchCreatorCommunities,
   fetchDiscoverableCommunities,
@@ -108,7 +109,10 @@ export async function loadDiscoverableCompanies(): Promise<Company[]> {
     return enriched;
   } catch (error) {
     console.warn("Could not load discoverable communities from Supabase:", error);
-    return Array.from(discoverableCache.values());
+    return Array.from(discoverableCache.values()).map((company) => ({
+      ...company,
+      membersCount: company.membersCount ?? getLocalCompanyMemberCount(company.id),
+    }));
   }
 }
 

@@ -114,8 +114,9 @@ describe("temporary free checkout", () => {
     );
   });
 
-  it("shows the persistence error returned by Supabase instead of hiding it", async () => {
+  it("shows a safe persistence error without exposing Supabase details", async () => {
     const supabaseError = "Impossible d'obtenir cette offre gratuite : Offre non réclamable";
+    const safeError = "Impossible d’activer cette offre pour le moment. Réessayez.";
     vi.mocked(persistFreeMemberEntitlement).mockRejectedValueOnce(new Error(supabaseError));
 
     render(
@@ -130,7 +131,8 @@ describe("temporary free checkout", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Rejoindre gratuitement" }));
 
-    expect(await screen.findByText(supabaseError)).toBeInTheDocument();
+    expect(await screen.findByText(safeError)).toBeInTheDocument();
+    expect(screen.queryByText(supabaseError)).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Bienvenue !" })).not.toBeInTheDocument();
   });
 

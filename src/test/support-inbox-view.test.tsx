@@ -55,12 +55,12 @@ describe("SupportInboxView", () => {
         selectedConversationId={conversation.id}
         onSelectConversation={onSelectConversation}
         onSendMessage={onSendMessage}
-        mobileConversationOpen={false}
+        mobileConversationOpen
         onBack={onBack}
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /Entreprise Démo/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Ouvrir la conversation" }));
     expect(onSelectConversation).toHaveBeenCalledWith(conversation.id);
     fireEvent.change(screen.getByLabelText("Écrire un message"), {
       target: { value: "Bonjour, j’ai besoin d’aide." },

@@ -72,6 +72,10 @@ import { ProductAffiliateSharePage } from "./ProductAffiliateSharePage";
 import { ProductShareButton } from "./ProductShareButton";
 import { supabase } from "../../services/supabase";
 import {
+  registerLocalCompanyMember,
+  unregisterLocalCompanyMember,
+} from "../../utils/localCommunityStore";
+import {
   saveSubscription,
   updateSubscriptionBranding,
   removeSubscription,
@@ -1044,6 +1048,11 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         setIsJoinedLocally(false);
         return;
       }
+      registerLocalCompanyMember(compId, {
+        memberId: user.uid,
+        email: user.email || undefined,
+        name: user.displayName || undefined,
+      });
     } catch (error) {
       console.error("Impossible de rejoindre la communauté:", error);
       setIsJoinedLocally(false);
@@ -1104,7 +1113,11 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     setIsJoinedLocally(null);
     if (user?.uid) {
       void fetchMemberCommunities(user.uid)
-        .then((communityIds) => setIsJoinedLocally(communityIds.includes(compId)))
+        .then((communityIds) => {
+          const remainsJoined = communityIds.includes(compId);
+          setIsJoinedLocally(remainsJoined);
+          if (!remainsJoined) unregisterLocalCompanyMember(compId, user.uid);
+        })
         .catch((error) => {
           console.error("Impossible de vérifier l’adhésion après le retrait:", error);
           setIsJoinedLocally(false);

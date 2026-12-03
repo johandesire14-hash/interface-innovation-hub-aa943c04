@@ -1,5 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { supabase } from "../mansa/services/supabase";
+import {
+  SESSION_EXPIRED_MESSAGE,
+  SESSION_REQUIRED_MESSAGE,
+  supabase,
+} from "../mansa/services/supabase";
 import { joinCommunityRpc } from "../mansa/services/supabaseCommunityService";
 import { claimFreeOfferRpc } from "../mansa/services/supabaseOfferService";
 
@@ -21,12 +25,8 @@ describe("Supabase RPC session guards", () => {
   it("blocks both membership RPCs when getSession has no session", async () => {
     getSessionSpy.mockResolvedValue({ data: { session: null }, error: null } as any);
 
-    await expect(joinCommunityRpc("community-1")).rejects.toThrow(
-      "Votre session Supabase est absente",
-    );
-    await expect(claimFreeOfferRpc("offer-1")).rejects.toThrow(
-      "Votre session Supabase est absente",
-    );
+    await expect(joinCommunityRpc("community-1")).rejects.toThrow(SESSION_REQUIRED_MESSAGE);
+    await expect(claimFreeOfferRpc("offer-1")).rejects.toThrow(SESSION_REQUIRED_MESSAGE);
 
     expect(rpcSpy).not.toHaveBeenCalled();
     expect(signOutSpy).toHaveBeenCalledWith({ scope: "local" });
@@ -44,12 +44,8 @@ describe("Supabase RPC session guards", () => {
       error: null,
     } as any);
 
-    await expect(joinCommunityRpc("community-1")).rejects.toThrow(
-      "Votre session Supabase a expiré",
-    );
-    await expect(claimFreeOfferRpc("offer-1")).rejects.toThrow(
-      "Votre session Supabase a expiré",
-    );
+    await expect(joinCommunityRpc("community-1")).rejects.toThrow(SESSION_EXPIRED_MESSAGE);
+    await expect(claimFreeOfferRpc("offer-1")).rejects.toThrow(SESSION_EXPIRED_MESSAGE);
 
     expect(rpcSpy).not.toHaveBeenCalled();
     expect(signOutSpy).toHaveBeenCalledTimes(2);
