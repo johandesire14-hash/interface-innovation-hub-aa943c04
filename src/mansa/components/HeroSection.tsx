@@ -5,11 +5,11 @@ import storefront from "@/assets/hero-storefront.webp";
 import megaphone from "@/assets/hero-megaphone.webp";
 
 interface HeroSectionProps {
-  onOpenStudio: (category?: string) => void;
+  onOpenLogin: () => void;
   lang: "fr" | "en";
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenStudio }) => (
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenLogin }) => (
   <section className="afhub-home-hero relative flex min-h-[82svh] flex-col items-center justify-center overflow-hidden px-5 pb-14 pt-24 text-center text-white sm:px-10 sm:pt-28">
     <div className="afhub-grid-overlay absolute inset-0 opacity-25" aria-hidden="true" />
     <div className="afhub-home-hero-content relative z-10 mx-auto flex w-full max-w-[960px] flex-col items-center">
@@ -20,10 +20,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenStudio }) => (
         <Button
           variant="default"
           size="lg"
-          onClick={() => onOpenStudio()}
+          onClick={onOpenLogin}
           className="afhub-home-cta h-14 rounded-full px-9 text-2xl text-[#06351f] shadow-[0_3px_8px_rgba(0,0,0,0.18),0_14px_32px_rgba(0,0,0,0.22)]"
         >
-          Créer la boutique
+          Se connecter
         </Button>
       </div>
       <div

@@ -2,16 +2,19 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { LoginPage } from "@/mansa/components/LoginPage";
 import { useAuth } from "@/mansa/context/AuthContext";
+import { markAppNavigationIntent } from "@/mansa/utils/navigationState";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [
-    { title: "Connexion — afhub" },
-    { name: "description", content: "Connectez-vous à votre compte afhub." },
-    { property: "og:title", content: "Connexion — afhub" },
-    { property: "og:description", content: "Connectez-vous à votre compte afhub." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary" },
-  ] }),
+  head: () => ({
+    meta: [
+      { title: "Connexion — afhub" },
+      { name: "description", content: "Connectez-vous à votre compte afhub." },
+      { property: "og:title", content: "Connexion — afhub" },
+      { property: "og:description", content: "Connectez-vous à votre compte afhub." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   validateSearch: (
     search: Record<string, unknown>,
   ): { mode: "login" | "signup"; reason?: "session" } => ({
@@ -80,6 +83,7 @@ function LoginRoute() {
       if (isActive) setRedirectError(LOGIN_REDIRECT_TIMEOUT_MESSAGE);
     }, LOGIN_REDIRECT_TIMEOUT_MS);
 
+    markAppNavigationIntent();
     void navigate({ to: "/app", replace: true }).catch((error) => {
       console.error("Impossible d'ouvrir l'application après la connexion:", error);
       if (isActive) setRedirectError(LOGIN_REDIRECT_TIMEOUT_MESSAGE);
@@ -93,6 +97,7 @@ function LoginRoute() {
 
   const retryNavigation = () => {
     setRedirectError(null);
+    markAppNavigationIntent();
     void navigate({ to: "/app", replace: true }).catch((error) => {
       console.error("Impossible d'ouvrir l'application après la connexion:", error);
       setRedirectError(LOGIN_REDIRECT_TIMEOUT_MESSAGE);

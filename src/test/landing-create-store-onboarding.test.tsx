@@ -15,46 +15,54 @@ vi.mock("@/mansa/context/AuthContext", () => ({
 }));
 
 import LandingPage from "@/mansa/LandingPage";
+import { consumeAppNavigationIntent } from "@/mansa/utils/navigationState";
 
-const createStoreButtons = () =>
-  screen.getAllByRole("button", { name: /Créer ma boutique/i });
-
-describe("démarrage de l’onboarding depuis « Créer ma boutique »", () => {
+describe("les CTA de l’accueil ouvrent la connexion", () => {
   beforeEach(() => {
     navigateMock.mockReset();
     useAuthMock.mockReset();
     useAuthMock.mockReturnValue({ user: null });
   });
 
-  it("ouvre l’étape 1 de l’onboarding quand aucun compte n’est connecté", () => {
+  it("ouvre la page de connexion depuis le bouton principal", () => {
     render(<LandingPage />);
 
-    const buttons = createStoreButtons();
-    expect(buttons.length).toBeGreaterThanOrEqual(2);
-
-    fireEvent.click(buttons[0]);
-
-    expect(navigateMock).toHaveBeenCalledWith({ to: "/onboarding" });
-  });
-
-  it("lance l’onboarding depuis le bouton de l’en-tête", () => {
-    render(<LandingPage />);
-
-    const header = screen.getByRole("banner");
-    fireEvent.click(within(header).getByRole("button", { name: /Créer ma boutique/i }));
-
-    expect(navigateMock).toHaveBeenCalledWith({ to: "/onboarding" });
-  });
-
-  it("garde la connexion séparée de la création de boutique", () => {
-    render(<LandingPage />);
-
-    fireEvent.click(screen.getByRole("button", { name: "Connexion" }));
+    fireEvent.click(
+      within(screen.getByRole("main", { name: "Accueil afhub" })).getByRole("button", {
+        name: "Se connecter",
+      }),
+    );
 
     expect(navigateMock).toHaveBeenCalledWith({
       to: "/login",
       search: { mode: "login" },
     });
-    expect(navigateMock.mock.calls.some(([arg]) => arg?.to === "/onboarding")).toBe(false);
+  });
+
+  it("ouvre la connexion depuis le bouton de l’en-tête", () => {
+    render(<LandingPage />);
+
+    fireEvent.click(
+      within(screen.getByRole("banner")).getByRole("button", { name: "Se connecter" }),
+    );
+
+    expect(navigateMock).toHaveBeenCalledWith({
+      to: "/login",
+      search: { mode: "login" },
+    });
+  });
+
+  it("ouvre l’espace utilisateur si le compte est déjà connecté", () => {
+    useAuthMock.mockReturnValue({ user: { id: "user-1" } });
+    render(<LandingPage />);
+
+    fireEvent.click(
+      within(screen.getByRole("main", { name: "Accueil afhub" })).getByRole("button", {
+        name: "Se connecter",
+      }),
+    );
+
+    expect(navigateMock).toHaveBeenCalledWith({ to: "/app" });
+    expect(consumeAppNavigationIntent()).toBe(true);
   });
 });

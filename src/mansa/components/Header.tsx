@@ -7,7 +7,6 @@ interface HeaderProps {
   onOpenMarketplace: () => void;
   onOpenDocs: () => void;
   onOpenLogin: () => void;
-  onOpenCreateStore: () => void;
   minimal?: boolean;
 }
 
@@ -15,7 +14,6 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenMarketplace,
   onOpenDocs,
   onOpenLogin,
-  onOpenCreateStore,
   minimal = false,
 }) => (
   <header className="afhub-site-header sticky top-3 z-30 w-full px-3 sm:top-5 sm:px-6">
@@ -42,20 +40,13 @@ export const Header: React.FC<HeaderProps> = ({
             Documentation
           </Button>
         )}
-        <Button
-          variant="ghost"
-          onClick={onOpenLogin}
-          className="px-3 text-xs text-[#686868] hover:text-[#171717]"
-        >
-          Connexion
-        </Button>
       </nav>
       <Button
         variant="default"
-        onClick={onOpenCreateStore}
+        onClick={onOpenLogin}
         className="h-10 gap-1.5 rounded-full px-4 text-xs"
       >
-        Créer ma boutique
+        Se connecter
         <ArrowRight className="size-3.5" />
       </Button>
     </div>

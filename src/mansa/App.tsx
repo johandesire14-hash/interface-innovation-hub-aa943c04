@@ -34,6 +34,10 @@ export default function App({ openStudioOnMount = false }: { openStudioOnMount?:
   const [isStudioOpen, setIsStudioOpen] = useState(openStudioOnMount);
 
   useEffect(() => {
+    if (openStudioOnMount) setIsStudioOpen(true);
+  }, [openStudioOnMount]);
+
+  useEffect(() => {
     purgeLegacyDemoData();
     const loc = detectUserLocationAndCurrency();
     const stored = getStoredCurrency();

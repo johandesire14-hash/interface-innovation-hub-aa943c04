@@ -7,6 +7,7 @@ import { ReviewsSection } from "./components/ReviewsSection";
 import { FaqSection } from "./components/FaqSection";
 import { Footer } from "./components/Footer";
 import { UiArcShowcase } from "./components/UiArcShowcase";
+import { markAppNavigationIntent } from "./utils/navigationState";
 
 export default function LandingPage() {
   const navigate = useNavigate();
@@ -14,21 +15,15 @@ export default function LandingPage() {
 
   const openLogin = () => {
     if (user) {
+      markAppNavigationIntent();
       void navigate({ to: "/app" });
     } else {
       void navigate({ to: "/login", search: { mode: "login" } });
     }
   };
 
-  const openStudio = (category?: string) => {
-    if (user) {
-      void navigate({
-        to: "/app",
-        state: (previous) => ({ ...previous, openStudio: true, category }),
-      });
-    } else {
-      void navigate({ to: "/onboarding" });
-    }
+  const stayOnHome = () => {
+    document.getElementById("home")?.scrollIntoView?.({ behavior: "smooth" });
   };
 
   return (
@@ -42,19 +37,14 @@ export default function LandingPage() {
         }
         onOpenDocs={() => window.open("/documentation", "_blank")}
         onOpenLogin={openLogin}
-        onOpenCreateStore={() => openStudio()}
       />
       <main className="flex-1 flex flex-col w-full" aria-label="Accueil afhub">
-        <HeroSection onOpenStudio={openStudio} lang="fr" />
-        <UiArcShowcase onOpenStudio={() => openStudio()} />
-        <BuildNextCarousel
-          onSelectCategory={(category) => openStudio(category.categoryKey)}
-          onOpenStudio={() => openStudio()}
-          lang="fr"
-        />
+        <HeroSection onOpenLogin={openLogin} lang="fr" />
+        <UiArcShowcase onOpenStudio={stayOnHome} />
+        <BuildNextCarousel onSelectCategory={stayOnHome} onOpenStudio={stayOnHome} lang="fr" />
         <ReviewsSection />
-        <FaqSection onOpenStudio={() => openStudio()} lang="fr" />
-        <Footer onOpenStudio={() => openStudio()} lang="fr" />
+        <FaqSection onOpenStudio={stayOnHome} lang="fr" />
+        <Footer onOpenStudio={stayOnHome} lang="fr" />
       </main>
     </div>
   );
