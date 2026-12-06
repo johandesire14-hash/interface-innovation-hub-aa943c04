@@ -126,6 +126,8 @@ const AssistanceView = React.lazy(() =>
   import("./dashboard/AssistanceView").then((m) => ({ default: m.AssistanceView })),
 );
 import { ProductTelegramLinkModal } from "./dashboard/ProductTelegramLinkModal";
+import { ProductExportPreviewDialog } from "./dashboard/ProductExportPreviewDialog";
+import { buildProductExportTables, downloadProductExportJson } from "../utils/productExport";
 const SettingsView = React.lazy(() =>
   import("./dashboard/SettingsView").then((m) => ({ default: m.SettingsView })),
 );
@@ -1604,6 +1606,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
     "visible",
   );
   const [selectedProductAppFilter, setSelectedProductAppFilter] = useState("all");
+  const [isProductExportPreviewOpen, setIsProductExportPreviewOpen] = useState(false);
   const [isProductFiltersOpen, setIsProductFiltersOpen] = useState(false);
   const productAppFilterOptions = useMemo(
     () =>
@@ -1631,6 +1634,10 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
         return matchesVisibility && matchesIncludedApp;
       }),
     [contextProducts, selectedProductFilter, selectedProductAppFilter],
+  );
+  const productExportTables = useMemo(
+    () => buildProductExportTables(filteredContextProducts, currency),
+    [filteredContextProducts, currency],
   );
   const [productPage, setProductPage] = useState(1);
   const [productPageSize, setProductPageSize] = useState(20);
@@ -3372,21 +3379,22 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                       </button>
                     )}
 
-                    <button
-                      onClick={() => {
-                        const jsonStr = JSON.stringify(filteredContextProducts, null, 2);
-                        const blob = new Blob([jsonStr], { type: "application/json" });
-                        const url = URL.createObjectURL(blob);
-                        const a = document.createElement("a");
-                        a.href = url;
-                        a.download = "mansa-produits.json";
-                        a.click();
-                      }}
-                      className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#16181f] hover:bg-[#1f222b] px-3.5 py-2 text-xs font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                    >
-                      <Upload className="size-3.5 rotate-180" />
-                      <span>Exporter</span>
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setIsProductExportPreviewOpen(true)}
+                        className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-black transition-colors hover:bg-[#00D26A]"
+                      >
+                        Exporter en tableau (Excel)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => downloadProductExportJson(productExportTables)}
+                        className="rounded-xl border border-white/10 bg-[#16181f] px-3 py-2 text-[11px] font-medium text-zinc-400 transition-colors hover:bg-[#1f222b] hover:text-zinc-200"
+                      >
+                        Export JSON
+                      </button>
+                    </div>
 
                     <div className="relative">
                       <button
@@ -4517,6 +4525,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
       )}
 
       {/* Navigation mobile globale : uniquement les espaces réellement disponibles. */}
+      <ProductExportPreviewDialog
+        open={isProductExportPreviewOpen}
+        onOpenChange={setIsProductExportPreviewOpen}
+        tables={productExportTables}
+      />
+
       {!isProductStudioOpen && !isMemberCheckoutOpen && (
         <nav
           className="mansa-safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-[#0b0c0f]/95 px-1.5 pt-2 backdrop-blur-xl lg:hidden"

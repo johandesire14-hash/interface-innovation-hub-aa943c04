@@ -369,6 +369,7 @@ export async function fetchCreatorOffersFromSupabase(
           content: m.content,
           videoUrl: m.video_url,
           courseId: c.id,
+          courseName: c.title || `Formation ${row.name || ""}`.trim(),
         })),
       );
 
