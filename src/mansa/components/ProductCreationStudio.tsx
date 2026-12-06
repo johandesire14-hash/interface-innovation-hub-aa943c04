@@ -41,7 +41,6 @@ import { DiscordIcon, TelegramIcon } from "./common/Icons";
 import { ConfirmActionModal } from "./common/ConfirmActionModal";
 import { ModalOverlay } from "./common/ModalOverlay";
 import { AudioPreview30sPlayer } from "./common/AudioPreview30sPlayer";
-import { CurrencySelector } from "./dashboard/CurrencySelector";
 import { siteUrl } from "@/lib/site";
 import { getUserFacingErrorMessage } from "../utils/userFacingError";
 import { CheckoutPreviewModal } from "./dashboard/CheckoutPreviewModal";
@@ -207,6 +206,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
 
   // Single Synchronized Source of Truth for Offer Name & Title
   const [productName, setProductName] = useState(initialData?.name || initialData?.title || "");
+  const [productNameError, setProductNameError] = useState<string | null>(null);
 
   // Store/Enterprise Name (Locked to effective company name)
   const [storeName, setStoreName] = useState(effectiveCompanyName);
@@ -718,6 +718,13 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
 
   // Final Submit
   const handleFinalSubmit = async () => {
+    const normalizedProductName = productName.trim();
+    if (!normalizedProductName) {
+      setProductNameError("Le nom du produit est obligatoire.");
+      return;
+    }
+    setProductNameError(null);
+
     const numericPrice = pricingType === "free" ? 0 : parseFloat(priceAmount) || 0;
     const currencyConfig = SUPPORTED_CURRENCIES[currentCurrency] || SUPPORTED_CURRENCIES.USD;
     const symbol = currencyConfig.symbol;
@@ -734,8 +741,8 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
     const newProduct: CreatedProductData = {
       id: productId,
       productType,
-      name: productName,
-      title: productName,
+      name: normalizedProductName,
+      title: normalizedProductName,
       description: productDescription,
       storeName: effectiveCompanyName,
       companyId: selectedCompany?.id || initialData?.companyId || initialCompanyId || undefined,
@@ -876,12 +883,9 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                 {SUPPORTED_CURRENCIES[selectedCompanyCurrency].symbol} ({selectedCompanyCurrency})
               </span>
             ) : (
-              <CurrencySelector
-                currentCurrency={currentCurrency}
-                onSelectCurrency={(newCurr) => handleCurrencyChange(newCurr)}
-                variant="pill"
-                lang="fr"
-              />
+              <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-white">
+                {SUPPORTED_CURRENCIES[currentCurrency].symbol} ({currentCurrency})
+              </span>
             )}
           </div>
 
@@ -925,7 +929,10 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                 <input
                   type="text"
                   value={productName}
-                  onChange={(e) => setProductName(e.target.value)}
+                  onChange={(e) => {
+                    setProductName(e.target.value);
+                    if (e.target.value.trim()) setProductNameError(null);
+                  }}
                   maxLength={80}
                   placeholder={
                     lang === "fr"
@@ -934,7 +941,14 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                   }
                   className="w-full rounded-xl border border-white/10 bg-[#16181f] px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00D26A] transition-colors"
                   required
+                  aria-invalid={Boolean(productNameError)}
+                  aria-describedby={productNameError ? "product-name-error" : undefined}
                 />
+                {productNameError && (
+                  <p id="product-name-error" role="alert" className="text-xs text-red-400">
+                    {productNameError}
+                  </p>
+                )}
               </div>
 
               {/* Description Field */}
