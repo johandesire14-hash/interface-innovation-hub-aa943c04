@@ -3,7 +3,6 @@ import React, { useState, useEffect } from "react";
 import {
   Users,
   Search,
-  Plus,
   Mail,
   CheckCircle2,
   AlertCircle,
@@ -29,7 +28,6 @@ import { UserProfileLink } from "../common/UserProfileLink";
 import { useAuth } from "../../context/AuthContext";
 import {
   subscribeToCreatorCustomers,
-  createRealCustomer,
   deleteCustomerFromFirestore,
   FirestoreCustomer,
 } from "../../services/dbService";
@@ -89,10 +87,6 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
   const [statusFilter, setStatusFilter] = useState<"all" | "active" | "trial" | "cancelled">("all");
   const [selectedCustomer, setSelectedCustomer] = useState<CustomerMember | null>(null);
   const [customerToRevoke, setCustomerToRevoke] = useState<CustomerMember | null>(null);
-  const [isAddMemberOpen, setIsAddMemberOpen] = useState(false);
-  const [newMemberEmail, setNewMemberEmail] = useState("");
-  const [newMemberName, setNewMemberName] = useState("");
-  const [newMemberProduct, setNewMemberProduct] = useState("Pass VIP Mansa");
   const [isDetailsMenuOpen, setIsDetailsMenuOpen] = useState(false);
   const [isNoteModalOpen, setIsNoteModalOpen] = useState(false);
   const [isMessageModalOpen, setIsMessageModalOpen] = useState(false);
@@ -272,28 +266,6 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
     return matchesStatus && matchesSearch;
   });
 
-  const handleAddMember = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!activeCompanyId) return;
-    const creatorKey = profile?.uid || user?.email || "creator-default";
-    await createRealCustomer(creatorKey, {
-      name: newMemberName,
-      email: newMemberEmail,
-      productName: newMemberProduct,
-      companyId: activeCompanyId,
-      companyName: activeCompanyName,
-      totalSpent: 0,
-      totalSpentFormatted: "0 FCFA",
-      countryFlag: "🇨🇮",
-      countryName: "Côte d'Ivoire (Abidjan)",
-      status: "active",
-    });
-
-    setIsAddMemberOpen(false);
-    setNewMemberEmail("");
-    setNewMemberName("");
-  };
-
   const openCustomerDetails = (customer: CustomerMember) => {
     setSelectedCustomer(customer);
     setNoteDraft(activeCompanyId ? getCustomerNote(activeCompanyId, customer.email) : "");
@@ -462,15 +434,6 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
                       Dès qu'un client effectue un achat via Wave, MoMo ou Carte bancaire, il
                       apparaîtra ici automatiquement en temps réel.
                     </p>
-                    <div className="mt-4 flex items-center justify-center gap-2.5">
-                      <button
-                        onClick={() => setIsAddMemberOpen(true)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#3DDC84]/10 hover:bg-[#3DDC84]/20 text-[#3DDC84] text-xs font-semibold transition-colors cursor-pointer"
-                      >
-                        <Plus className="size-3.5" />
-                        <span>Ajouter manuellement un membre</span>
-                      </button>
-                    </div>
                   </td>
                 </tr>
               ) : (
@@ -574,83 +537,6 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
         </div>
       </div>
 
-      {/* GRANT ACCESS / ADD MEMBER MODAL */}
-      <ModalOverlay
-        isOpen={isAddMemberOpen}
-        onClose={() => setIsAddMemberOpen(false)}
-        contentClassName="max-w-md mx-auto"
-      >
-        <div className="w-full rounded-2xl border border-white/10 bg-[#151515] p-6 shadow-2xl space-y-4">
-          <div className="flex items-center justify-between border-b border-white/10 pb-3">
-            <div className="flex items-center gap-2">
-              <Plus className="size-5 text-[#3DDC84]" />
-              <h3 className="text-base font-bold text-white font-heading">
-                Accorder un Accès Gratuit / VIP
-              </h3>
-            </div>
-            <button
-              onClick={() => setIsAddMemberOpen(false)}
-              className="text-zinc-400 hover:text-white cursor-pointer"
-            >
-              <X className="size-4" />
-            </button>
-          </div>
-
-          <form onSubmit={handleAddMember} className="space-y-3.5 text-xs">
-            <div>
-              <label className="block text-[#B6B5B0] font-semibold mb-1">Nom complet</label>
-              <input
-                type="text"
-                value={newMemberName}
-                onChange={(e) => setNewMemberName(e.target.value)}
-                placeholder="ex: Jean Dupont"
-                className="w-full rounded-xl border border-white/10 bg-black/50 p-2.5 text-white outline-none focus:border-[#3DDC84]"
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-[#B6B5B0] font-semibold mb-1">Email du membre</label>
-              <input
-                type="email"
-                value={newMemberEmail}
-                onChange={(e) => setNewMemberEmail(e.target.value)}
-                placeholder="jean@exemple.fr"
-                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#0055ff]"
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-zinc-300 font-semibold mb-1">Produit à débloquer</label>
-              <select
-                value={newMemberProduct}
-                onChange={(e) => setNewMemberProduct(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none cursor-pointer"
-              >
-                <option value="victory_odds">victory_odds · Accès Privé VIP</option>
-                <option value="trading_bot">Victory Trading Bot & Signals</option>
-              </select>
-            </div>
-
-            <div className="flex gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setIsAddMemberOpen(false)}
-                className="flex-1 py-2.5 rounded-xl border border-white/10 text-xs font-semibold text-zinc-400 hover:text-white cursor-pointer"
-              >
-                Annuler
-              </button>
-              <button
-                type="submit"
-                className="flex-1 py-2.5 rounded-xl bg-[#0055ff] hover:bg-[#0047d6] text-white text-xs font-bold transition-all cursor-pointer shadow-md"
-              >
-                Valider l'accès
-              </button>
-            </div>
-          </form>
-        </div>
-      </ModalOverlay>
 
       {/* CUSTOMER DETAILS MODAL */}
       <ModalOverlay

@@ -1011,55 +1011,6 @@ export function subscribeToCreatorCustomers(
   }
 }
 
-export async function createRealCustomer(
-  creatorId: string,
-  data: {
-    name: string;
-    email: string;
-    productName: string;
-    companyId: string;
-    companyName?: string;
-    productId?: string;
-    totalSpent?: number;
-    totalSpentFormatted?: string;
-    countryFlag?: string;
-    countryName?: string;
-    status?: "active" | "cancelled" | "trial" | "past_due";
-  },
-): Promise<string> {
-  const custId = "cust-" + Math.random().toString(36).substring(2, 9);
-  const custObj: FirestoreCustomer = {
-    id: custId,
-    creatorId,
-    name: data.name,
-    email: data.email,
-    companyId: data.companyId,
-    companyName: data.companyName,
-    productName: data.productName,
-    productId: data.productId || "",
-    totalSpent: data.totalSpent || 0,
-    totalSpentFormatted: data.totalSpentFormatted || "0 FCFA",
-    countryFlag: data.countryFlag || "🇨🇮",
-    countryName: data.countryName || "Côte d'Ivoire",
-    country: data.countryName || "Côte d'Ivoire",
-    status: data.status || "active",
-    joinedAt: new Date().toISOString().split("T")[0],
-    joinedDate: new Date().toLocaleDateString("fr-FR"),
-  };
-
-  const localList = getLocalItems<FirestoreCustomer>(LOCAL_CUSTOMERS_KEY);
-  localList.unshift(custObj);
-  saveLocalItems(LOCAL_CUSTOMERS_KEY, localList);
-
-  try {
-    await addDoc(collection(db, "customers"), custObj);
-  } catch (err) {
-    console.warn("Firestore customer save warning (persisted locally):", err);
-  }
-
-  return custId;
-}
-
 export async function deleteCustomerFromFirestore(customerId: string): Promise<void> {
   const localList = getLocalItems<FirestoreCustomer>(LOCAL_CUSTOMERS_KEY).filter(
     (c) => c.id !== customerId,

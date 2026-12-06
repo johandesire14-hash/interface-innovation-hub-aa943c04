@@ -40,7 +40,6 @@ import { BrandLogo, getOperatorLogoName } from "../common/BrandLogo";
 import { AnimatedNumber } from "../common/AnimatedNumber";
 import {
   subscribeToCreatorTransactions,
-  createRealTransaction,
   FirestoreTransaction,
 } from "../../services/dbService";
 import { CurrencyCode, formatCurrency } from "../../utils/currency";
@@ -137,7 +136,6 @@ export const PaymentsView: React.FC<PaymentsViewProps> = ({
   const [preferredWithdrawalMethodId, setPreferredWithdrawalMethodId] = useState<
     string | undefined
   >();
-  const [isNewSaleModalOpen, setIsNewSaleModalOpen] = useState(false);
   const [isAddMethodModalOpen, setIsAddMethodModalOpen] = useState(false);
   const [selectedTx, setSelectedTx] = useState<PaymentTransaction | null>(null);
   const [selectedWithdrawal, setSelectedWithdrawal] = useState<WithdrawalRequest | null>(null);
@@ -172,15 +170,6 @@ export const PaymentsView: React.FC<PaymentsViewProps> = ({
     type: "success" | "info" | "error";
     text: string;
   } | null>(null);
-
-  // Manual Sale State
-  const [saleProductName, setSaleProductName] = useState("Offre Pro Mansa Trading VIP");
-  const [saleCustomerName, setSaleCustomerName] = useState("");
-  const [saleCustomerEmail, setSaleCustomerEmail] = useState("");
-  const [saleAmount, setSaleAmount] = useState("35000");
-  const [saleCurrency, setSaleCurrency] = useState("XOF");
-  const [salePaymentMethod, setSalePaymentMethod] = useState("Wave CI");
-  const [saleLocation, setSaleLocation] = useState("Abidjan, Côte d'Ivoire");
 
   // Load Payout Methods & Withdrawals
   const reloadFinancialData = () => {
@@ -379,33 +368,6 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
     });
   }, [contextTransactions, filterStatus, searchQuery]);
 
-  // Handle Manual Sale Creation
-  const handleCreateSale = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!isCompanyContext) {
-      showFeedback("error", "Sélectionnez une entreprise avant d’enregistrer une vente.");
-      return;
-    }
-    const amtNum = parseFloat(saleAmount) || 25000;
-    await createRealTransaction(creatorKey, {
-      productName: saleProductName,
-      productId: "prod-" + Date.now(),
-      amount: `${amtNum.toLocaleString("fr-FR")} ${saleCurrency}`,
-      amountNumber: amtNum,
-      currency: saleCurrency,
-      buyerName: saleCustomerName || "Client Acheteur Mansa",
-      buyerEmail: saleCustomerEmail || "client@afhub.app",
-      buyerLocation: saleLocation,
-      paymentMethod: salePaymentMethod,
-      companyId: activeWorkspaceId,
-      companyName: activeCompanyName,
-    });
-    setIsNewSaleModalOpen(false);
-    setSaleCustomerName("");
-    setSaleCustomerEmail("");
-    showFeedback("success", "Nouvelle vente enregistrée et créditée à votre solde créateur !");
-  };
-
   // Handle Save New Payout Method
   const handleSaveNewMethod = (e: React.FormEvent) => {
     e.preventDefault();
@@ -518,14 +480,6 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
           >
             <Download className="size-3.5" />
             <span>Exporter CSV</span>
-          </button>
-
-          <button
-            onClick={() => setIsNewSaleModalOpen(true)}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition-all cursor-pointer border border-white/10"
-          >
-            <Plus className="size-3.5 text-emerald-400" />
-            <span>+ Vente manuelle</span>
           </button>
 
           <button
@@ -758,7 +712,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
 
                 {transactions.length === 0 && (
                   <div className="py-8 text-center text-xs text-zinc-500">
-                    Aucune vente pour le moment. Créez une vente manuelle pour tester le système.
+                    Aucune vente pour le moment.
                   </div>
                 )}
               </div>
@@ -1661,141 +1615,6 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
         )}
       </ModalOverlay>
 
-      {/* ========================================================================= */}
-      {/* MODAL: NOUVELLE VENTE MANUELLE */}
-      {/* ========================================================================= */}
-      <ModalOverlay
-        isOpen={isNewSaleModalOpen}
-        onClose={() => setIsNewSaleModalOpen(false)}
-        contentClassName="max-w-md mx-auto"
-      >
-        <div className="w-full rounded-2xl border border-white/10 bg-[#151515] p-6 shadow-2xl space-y-4">
-          <div className="flex items-center justify-between border-b border-white/10 pb-3">
-            <div className="flex items-center gap-2">
-              <Plus className="size-5 text-emerald-400" />
-              <h3 className="text-base font-bold text-white font-heading">
-                Enregistrer une Vente Manuelle
-              </h3>
-            </div>
-            <button
-              onClick={() => setIsNewSaleModalOpen(false)}
-              className="text-zinc-400 hover:text-white cursor-pointer"
-            >
-              <X className="size-4" />
-            </button>
-          </div>
-
-          <form onSubmit={handleCreateSale} className="space-y-3 text-xs">
-            <div>
-              <label className="block font-medium text-zinc-400 mb-1">Nom du produit / offre</label>
-              <input
-                type="text"
-                value={saleProductName}
-                onChange={(e) => setSaleProductName(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-white outline-none focus:border-emerald-500"
-                required
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label className="block font-medium text-zinc-400 mb-1">Nom du client</label>
-                <input
-                  type="text"
-                  value={saleCustomerName}
-                  onChange={(e) => setSaleCustomerName(e.target.value)}
-                  placeholder="Ex: Koffi Emmanuel"
-                  className="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-white outline-none focus:border-emerald-500"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block font-medium text-zinc-400 mb-1">Email du client</label>
-                <input
-                  type="email"
-                  value={saleCustomerEmail}
-                  onChange={(e) => setSaleCustomerEmail(e.target.value)}
-                  placeholder="client@gmail.com"
-                  className="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-white outline-none focus:border-emerald-500"
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label className="block font-medium text-zinc-400 mb-1">Montant brut</label>
-                <input
-                  type="number"
-                  value={saleAmount}
-                  onChange={(e) => setSaleAmount(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-white outline-none focus:border-emerald-500"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block font-medium text-zinc-400 mb-1">Devise</label>
-                <select
-                  value={saleCurrency}
-                  onChange={(e) => setSaleCurrency(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-white outline-none focus:border-emerald-500"
-                >
-                  <option value="XOF">XOF (FCFA UEMOA)</option>
-                  <option value="XAF">XAF (FCFA CEMAC)</option>
-                  <option value="EUR">EUR (€)</option>
-                  <option value="USD">USD ($)</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label className="block font-medium text-zinc-400 mb-1">
-                Moyen de paiement client
-              </label>
-              <select
-                value={salePaymentMethod}
-                onChange={(e) => setSalePaymentMethod(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-white outline-none focus:border-emerald-500"
-              >
-                <option value="Wave CI">Wave Côte d'Ivoire</option>
-                <option value="Wave SN">Wave Sénégal</option>
-                <option value="Orange Money CI">Orange Money Côte d'Ivoire</option>
-                <option value="MTN MoMo">MTN MoMo</option>
-                <option value="Moov Money">Moov Money</option>
-                <option value="Carte Bancaire">Carte Bancaire / Stripe</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block font-medium text-zinc-400 mb-1">
-                Localisation de l'acheteur
-              </label>
-              <input
-                type="text"
-                value={saleLocation}
-                onChange={(e) => setSaleLocation(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-white outline-none focus:border-emerald-500"
-              />
-            </div>
-
-            <div className="flex gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setIsNewSaleModalOpen(false)}
-                className="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold cursor-pointer"
-              >
-                Annuler
-              </button>
-              <button
-                type="submit"
-                className="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold cursor-pointer"
-              >
-                Enregistrer et créditer
-              </button>
-            </div>
-          </form>
-        </div>
-      </ModalOverlay>
     </div>
   );
 };
