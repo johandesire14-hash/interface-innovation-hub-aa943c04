@@ -3385,14 +3385,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                         onClick={() => setIsProductExportPreviewOpen(true)}
                         className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-black transition-colors hover:bg-[#00D26A]"
                       >
-                        Exporter en tableau (Excel)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => downloadProductExportJson(productExportTables)}
-                        className="rounded-xl border border-white/10 bg-[#16181f] px-3 py-2 text-[11px] font-medium text-zinc-400 transition-colors hover:bg-[#1f222b] hover:text-zinc-200"
-                      >
-                        Export JSON
+                        Exporter
                       </button>
                     </div>
 
