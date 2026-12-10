@@ -22,6 +22,15 @@ export default function LandingPage() {
     }
   };
 
+  const openSignup = () => {
+    if (user) {
+      markAppNavigationIntent();
+      void navigate({ to: "/app" });
+    } else {
+      void navigate({ to: "/login", search: { mode: "signup" } });
+    }
+  };
+
   const stayOnHome = () => {
     document.getElementById("home")?.scrollIntoView?.({ behavior: "smooth" });
   };
