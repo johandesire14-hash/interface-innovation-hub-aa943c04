@@ -45,7 +45,7 @@ export const MobileMoneyTesterModal: React.FC<MobileMoneyTesterModalProps> = ({
     dialCode: string,
     operatorId: string,
     phoneNumber: string,
-    curr: string
+    curr: string,
   ) => {
     setTestDialCode(dialCode);
     setTestOperatorId(operatorId);

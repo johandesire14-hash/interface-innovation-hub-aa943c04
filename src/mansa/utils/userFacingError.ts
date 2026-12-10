@@ -6,8 +6,6 @@ const APPROVED_AUTH_MESSAGES = new Set([
   "Adresse email ou mot de passe incorrect.",
   "Veuillez confirmer votre adresse email avant de vous connecter.",
   "La connexion prend trop de temps. Vérifiez votre réseau, puis réessayez.",
-  "Votre session Supabase a expiré. Reconnectez-vous pour continuer.",
-  "Votre connexion n’est plus active. Reconnectez-vous pour continuer.",
   "Cette adresse email est déjà associée à un compte.",
   "Le mot de passe doit contenir au moins 6 caractères.",
   "Compte créé. Confirmez votre adresse email, puis connectez-vous.",

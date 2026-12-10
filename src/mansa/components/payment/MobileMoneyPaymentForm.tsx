@@ -1,13 +1,6 @@
 // @ts-nocheck
 import React, { useState, useEffect, useId, useMemo } from "react";
-import {
-  CheckCircle2,
-  AlertCircle,
-  ChevronDown,
-  Info,
-  ArrowRight,
-  Check,
-} from "lucide-react";
+import { CheckCircle2, AlertCircle, ChevronDown, Info, ArrowRight, Check } from "lucide-react";
 import {
   DIAL_CODE_CONFIGS,
   validatePhoneNumber,
@@ -30,7 +23,7 @@ interface MobileMoneyPaymentFormProps {
 }
 
 export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
-  currency = "XAF",
+  currency,
   onValidationChange,
   defaultDialCode = "+242",
   defaultOperatorId,
@@ -64,7 +57,7 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
   const [selectedOperatorId, setSelectedOperatorId] = useState<string>(() => {
     if (defaultOperatorId) {
       const match = currentCountryConfig.operators.find(
-        (op) => op.id.toLowerCase() === defaultOperatorId.toLowerCase()
+        (op) => op.id.toLowerCase() === defaultOperatorId.toLowerCase(),
       );
       if (match) return match.id;
     }
@@ -77,7 +70,7 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
     const targetConfig = DIAL_CODE_CONFIGS[newCode];
     if (targetConfig && targetConfig.operators.length > 0) {
       const stillValid = targetConfig.operators.some(
-        (op) => op.id.toLowerCase() === selectedOperatorId.toLowerCase()
+        (op) => op.id.toLowerCase() === selectedOperatorId.toLowerCase(),
       );
       if (!stillValid) {
         setSelectedOperatorId(targetConfig.operators[0].id);
@@ -94,7 +87,7 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
   const currentOperator = useMemo(() => {
     return (
       currentCountryConfig.operators.find(
-        (op) => op.id.toLowerCase() === selectedOperatorId.toLowerCase()
+        (op) => op.id.toLowerCase() === selectedOperatorId.toLowerCase(),
       ) || currentCountryConfig.operators[0]
     );
   }, [currentCountryConfig, selectedOperatorId]);
@@ -113,13 +106,11 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
         errorMessage: "Opérateur non sélectionné",
       };
     }
-    return validatePhoneNumber(
-      selectedDialCode,
-      currentOperator.id,
-      rawPhoneNumber,
-      currency
-    );
+    return validatePhoneNumber(selectedDialCode, currentOperator.id, rawPhoneNumber, currency);
   }, [selectedDialCode, currentOperator, rawPhoneNumber, currency]);
+
+  const isPhoneNumberValid =
+    validationResult.isValid || validationResult.status === "incompatible_currency";
 
   // Notifier le composant parent à chaque changement de validation
   useEffect(() => {
@@ -148,10 +139,7 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
   }, [rawPhoneNumber, currentOperator]);
 
   return (
-    <div
-      id="mobile-money-payment-form"
-      className={`space-y-3.5 ${className}`}
-    >
+    <div id="mobile-money-payment-form" className={`space-y-3.5 ${className}`}>
       {/* ============================================================ */}
       {/* 1. SÉLECTION DE L'OPÉRATEUR DISPONIBLE POUR CET INDICATIF   */}
       {/* ============================================================ */}
@@ -160,9 +148,7 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
           <label className="text-[11px] font-bold text-zinc-300 uppercase tracking-wider">
             Opérateur
           </label>
-          <span className="text-[10px] text-zinc-500">
-            Disponible pour {selectedDialCode}
-          </span>
+          <span className="text-[10px] text-zinc-500">Disponible pour {selectedDialCode}</span>
         </div>
 
         {/* Boutons d'opérateurs disponibles uniquement */}
@@ -185,9 +171,7 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
                   <BrandLogo name={op.id} className="size-8" />
                   <span>{op.name}</span>
                 </div>
-                {isSelected && (
-                  <Check className="size-3.5 text-amber-400 shrink-0" />
-                )}
+                {isSelected && <Check className="size-3.5 text-amber-400 shrink-0" />}
               </button>
             );
           })}
@@ -218,9 +202,11 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
           className={`flex items-stretch rounded-xl border bg-[#12141c] transition-all overflow-hidden ${
             validationResult.isValid
               ? "border-emerald-500/70 focus-within:border-emerald-400 focus-within:ring-1 focus-within:ring-emerald-400/40 bg-emerald-500/5"
-              : rawPhoneNumber.length > 0
-              ? "border-red-500/70 focus-within:border-red-400 focus-within:ring-1 focus-within:ring-red-400/40 bg-red-500/5"
-              : "border-white/15 focus-within:border-amber-400 focus-within:ring-1 focus-within:ring-amber-400/30"
+              : isPhoneNumberValid
+                ? "border-amber-500/70 focus-within:border-amber-400 focus-within:ring-1 focus-within:ring-amber-400/40 bg-amber-500/5"
+                : rawPhoneNumber.length > 0
+                  ? "border-red-500/70 focus-within:border-red-400 focus-within:ring-1 focus-within:ring-red-400/40 bg-red-500/5"
+                  : "border-white/15 focus-within:border-amber-400 focus-within:ring-1 focus-within:ring-amber-400/30"
           }`}
         >
           {/* Partie gauche : Sélecteur d'indicatif avec UNIQUEMENT les codes internationaux (+221, +242, etc.) */}
@@ -261,6 +247,8 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
             <div className="absolute right-3 pointer-events-none">
               {validationResult.isValid ? (
                 <CheckCircle2 className="size-4 text-emerald-400 animate-in zoom-in-50 duration-150" />
+              ) : isPhoneNumberValid ? (
+                <Info className="size-4 text-amber-400 animate-in zoom-in-50 duration-150" />
               ) : rawPhoneNumber.length > 0 ? (
                 <AlertCircle className="size-4 text-red-400 animate-in zoom-in-50 duration-150" />
               ) : null}
@@ -277,8 +265,8 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
                 rawPhoneNumber.length === currentOperator.nationalLength
                   ? "text-emerald-400"
                   : rawPhoneNumber.length > currentOperator.nationalLength
-                  ? "text-red-400"
-                  : "text-zinc-500"
+                    ? "text-red-400"
+                    : "text-zinc-500"
               }`}
             >
               {rawPhoneNumber.length} / {currentOperator.nationalLength} chiffres
@@ -313,41 +301,38 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
         )}
 
         {/* CAS INVALIDE : Incompatibilité opérateur / préfixe */}
-        {!validationResult.isValid &&
-          validationResult.status === "incompatible_prefix" && (
-            <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-3 space-y-2 text-red-200 animate-in fade-in duration-200">
-              <div className="flex items-start gap-2">
-                <AlertCircle className="size-4 text-red-400 shrink-0 mt-0.5" />
-                <div className="text-xs space-y-0.5">
-                  <div className="font-bold text-white">
-                    ❌ Numéro incompatible avec {currentOperator?.name}
-                  </div>
-                  <p className="text-[11px] text-red-200/90 leading-relaxed">
-                    {validationResult.errorMessage}
-                  </p>
+        {!validationResult.isValid && validationResult.status === "incompatible_prefix" && (
+          <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-3 space-y-2 text-red-200 animate-in fade-in duration-200">
+            <div className="flex items-start gap-2">
+              <AlertCircle className="size-4 text-red-400 shrink-0 mt-0.5" />
+              <div className="text-xs space-y-0.5">
+                <div className="font-bold text-white">
+                  ❌ Numéro incompatible avec {currentOperator?.name}
                 </div>
+                <p className="text-[11px] text-red-200/90 leading-relaxed">
+                  {validationResult.errorMessage}
+                </p>
               </div>
-
-              {/* Bouton d'action pour basculer vers l'opérateur détecté */}
-              {validationResult.suggestedOperator && (
-                <div className="pt-1.5 border-t border-red-500/20 flex items-center justify-between">
-                  <span className="text-[10px] text-zinc-300">
-                    Changer pour l'opérateur correspondant :
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleSwitchToSuggested(validationResult.suggestedOperator!.id)
-                    }
-                    className="py-1 px-2.5 rounded-lg bg-red-500/25 hover:bg-red-500/35 text-white font-bold text-[11px] border border-red-500/40 flex items-center gap-1.5 transition-all cursor-pointer"
-                  >
-                    <span>Sélectionner {validationResult.suggestedOperator.name}</span>
-                    <ArrowRight className="size-3" />
-                  </button>
-                </div>
-              )}
             </div>
-          )}
+
+            {/* Bouton d'action pour basculer vers l'opérateur détecté */}
+            {validationResult.suggestedOperator && (
+              <div className="pt-1.5 border-t border-red-500/20 flex items-center justify-between">
+                <span className="text-[10px] text-zinc-300">
+                  Changer pour l'opérateur correspondant :
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleSwitchToSuggested(validationResult.suggestedOperator!.id)}
+                  className="py-1 px-2.5 rounded-lg bg-red-500/25 hover:bg-red-500/35 text-white font-bold text-[11px] border border-red-500/40 flex items-center gap-1.5 transition-all cursor-pointer"
+                >
+                  <span>Sélectionner {validationResult.suggestedOperator.name}</span>
+                  <ArrowRight className="size-3" />
+                </button>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* CAS INVALIDE : Longueur incorrecte */}
         {!validationResult.isValid &&
@@ -356,26 +341,8 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
             <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 flex items-start gap-2 text-amber-200 animate-in fade-in duration-200">
               <AlertCircle className="size-4 text-amber-400 shrink-0 mt-0.5" />
               <div className="text-xs space-y-0.5">
-                <div className="font-bold text-white">
-                  ❌ Longueur de numéro incorrecte
-                </div>
+                <div className="font-bold text-white">❌ Longueur de numéro incorrecte</div>
                 <p className="text-[11px] text-amber-200/90 leading-relaxed">
-                  {validationResult.errorMessage}
-                </p>
-              </div>
-            </div>
-          )}
-
-        {/* CAS INVALIDE : Devise incompatible */}
-        {!validationResult.isValid &&
-          validationResult.status === "incompatible_currency" && (
-            <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-3 flex items-start gap-2 text-red-200 animate-in fade-in duration-200">
-              <AlertCircle className="size-4 text-red-400 shrink-0 mt-0.5" />
-              <div className="text-xs space-y-0.5">
-                <div className="font-bold text-white">
-                  ❌ {validationResult.errorTitle}
-                </div>
-                <p className="text-[11px] text-red-200/90 leading-relaxed">
                   {validationResult.errorMessage}
                 </p>
               </div>

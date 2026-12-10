@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OfferCheckoutModal } from "@/mansa/components/dashboard/OfferCheckoutModal";
 import { prepareTemporaryFreeCheckoutOffer } from "@/mansa/utils/temporaryFreeAccess";
 import type { CreatorPlatformOffer } from "@/mansa/types";
@@ -31,10 +31,64 @@ const freeOffer: CreatorPlatformOffer = {
   priceAmount: 0,
   priceDisplay: "0 XOF Gratuit",
 };
+const euroOffer: CreatorPlatformOffer = {
+  ...paidOffer,
+  priceAmount: 10,
+  priceDisplay: "10 €",
+  currency: "EUR",
+  pricingOptions: [{ id: "monthly", name: "Mensuel", price: 10, billing: "par mois" }],
+};
 
 describe("temporary free checkout", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("lets a customer pay a euro-priced offer in the local Mobile Money currency", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ success: true, invoice: { paymentId: "test-invoice" } }),
+      })
+      .mockResolvedValueOnce({ ok: false, json: async () => ({ success: false }) });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(
+      <OfferCheckoutModal
+        isOpen
+        onClose={() => {}}
+        offer={euroOffer}
+        user={{ uid: "test-customer", name: "Client test", email: "client@example.test" }}
+        onPaymentSuccess={() => {}}
+      />,
+    );
+
+    const phoneInput = screen.getByLabelText("Numéro de téléphone");
+    const dialCode = screen.getByRole("combobox", { name: "Indicatif international" });
+    expect(phoneInput).toBeEnabled();
+    expect(dialCode).toBeEnabled();
+    fireEvent.change(phoneInput, { target: { value: "06 123 45 67" } });
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Payer/ })).toBeEnabled();
+    });
+    expect(screen.getAllByText("10 €").length).toBeGreaterThan(0);
+    expect(screen.queryByText(/À régler/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Payer 6.?576 FCFA/ })).toBeEnabled();
+    expect(screen.queryByText(/devise.*prise en charge/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/n'est pas compatible avec MTN/i)).not.toBeInTheDocument();
+    expect(phoneInput).toBeEnabled();
+    expect(dialCode).toBeEnabled();
+
+    fireEvent.click(screen.getByRole("button", { name: /Payer/ }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    const invoicePayload = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(invoicePayload).toMatchObject({ grossAmount: 6576, currency: "XAF" });
   });
 
   it("converts an offer to zero cost for a non-manager, without mutating its source", () => {
@@ -71,8 +125,12 @@ describe("temporary free checkout", () => {
     expect(joinButton).toBeEnabled();
     fireEvent.click(joinButton);
 
-    expect(await screen.findByRole("heading", { name: "Bienvenue !" }, { timeout: 3000 })).toBeInTheDocument();
-    expect(screen.getByText("Votre accès à Accès Club VIP Scalping est maintenant disponible.")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Bienvenue !" }, { timeout: 3000 }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Votre accès à Accès Club VIP Scalping est maintenant disponible."),
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Accéder à l'entreprise" }));
     expect(onPaymentSuccess).toHaveBeenCalledWith(
@@ -100,7 +158,9 @@ describe("temporary free checkout", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Rejoindre gratuitement" }));
-    expect(await screen.findByRole("heading", { name: "Bienvenue !" }, { timeout: 3000 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Bienvenue !" }, { timeout: 3000 }),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Accéder à l'entreprise" }));
 
     expect(onPaymentSuccess).toHaveBeenCalledWith(

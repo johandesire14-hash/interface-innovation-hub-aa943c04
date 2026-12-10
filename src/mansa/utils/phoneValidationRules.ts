@@ -412,7 +412,7 @@ export interface PhoneValidationResult {
  * 3. Longueur exacte
  * 4. Préfixe compatible avec l'opérateur
  * 5. Format cohérent
- * 6. Compatibilité de la devise
+ * 6. Compatibilité facultative de devise (pour les outils de configuration)
  */
 export function validatePhoneNumber(
   dialCode: string,
@@ -548,7 +548,9 @@ export function validatePhoneNumber(
     };
   }
 
-  // 6. Vérification de la compatibilité de la devise
+  // 6. Vérification facultative de la devise pour les outils de configuration.
+  // Le checkout public n'envoie pas la devise de l'offre ici : il convertit le prix
+  // dans la devise locale déterminée par le pays du numéro.
   if (currency) {
     const normCur = currency.toUpperCase().trim();
     const isCurrencyAllowed = operatorConfig.allowedCurrencies.includes(normCur);

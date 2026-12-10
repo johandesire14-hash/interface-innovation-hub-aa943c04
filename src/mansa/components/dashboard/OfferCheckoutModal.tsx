@@ -33,9 +33,14 @@ import {
   CreatorPlatformOffer,
 } from "../../types";
 import { MobileMoneyPaymentForm } from "../payment/MobileMoneyPaymentForm";
-import { PhoneValidationResult } from "../../utils/phoneValidationRules";
+import { DIAL_CODE_CONFIGS, PhoneValidationResult } from "../../utils/phoneValidationRules";
 import { useModalDismiss } from "../../hooks/useModalDismiss";
-import { getCurrencySymbol } from "../../utils/currency";
+import {
+  CurrencyCode,
+  convertBetweenCurrencies,
+  getCurrencySymbol,
+  SUPPORTED_CURRENCIES,
+} from "../../utils/currency";
 import {
   createRealTransaction,
   persistFreeMemberEntitlement,
@@ -131,6 +136,26 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
         ];
 
   const currentPlan = pricingPlans.find((p) => p.id === selectedPlanId) || pricingPlans[0];
+  const referenceCurrencyCode = currentPlan.currency || offer.currency || "XAF";
+  const paymentCurrencyCode =
+    paymentMethod === "mobile_money"
+      ? DIAL_CODE_CONFIGS[mobileMoneyValidation?.dialCode || "+242"]?.defaultCurrency ||
+        referenceCurrencyCode
+      : referenceCurrencyCode;
+  const convertedPaymentAmount =
+    paymentMethod === "mobile_money"
+      ? convertBetweenCurrencies(
+          currentPlan.price,
+          referenceCurrencyCode as CurrencyCode,
+          paymentCurrencyCode as CurrencyCode,
+        )
+      : currentPlan.price;
+  const paymentCurrencyDecimals =
+    SUPPORTED_CURRENCIES[paymentCurrencyCode as CurrencyCode]?.decimals ?? 2;
+  const paymentAmount =
+    paymentCurrencyDecimals === 0
+      ? Math.round(convertedPaymentAmount)
+      : Number(convertedPaymentAmount.toFixed(paymentCurrencyDecimals));
 
   // Resolve all apps strictly to the 4 official Mansa Apps: Telegram, Discord, Fichiers, Cours & formations
   const resolvedApps = React.useMemo<string[]>(() => {
@@ -260,8 +285,8 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
             offerType: offer.type || "membership",
             companyId: offer.companyId,
             creatorId: offer.creatorId || offer.companyId,
-            grossAmount: currentPlan.price,
-            currency: offer.currency || "XAF",
+            grossAmount: paymentAmount,
+            currency: paymentCurrencyCode,
             paymentProvider,
             operatorId: mobileMoneyValidation?.operatorId,
             countryCode: mobileMoneyValidation?.countryCode,
@@ -288,7 +313,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              amount: currentPlan.price,
+              amount: paymentAmount,
               providerFee: 0,
               referralCode,
               referralProductId: offer.id,
@@ -297,7 +322,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
               productId: offer.id,
               productName: offer.title,
               companyId: offer.companyId,
-              currency: offer.currency || "XAF",
+              currency: paymentCurrencyCode,
             }),
           },
         );
@@ -430,9 +455,9 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
           buyerLocation: mobileMoneyValidation?.countryName || "Afrique de l'Ouest",
           productName: offer.title,
           productId: offer.id,
-          amount: `${currentPlan.price.toLocaleString("fr-FR")} ${offer.currency || "XAF"}`,
-          amountNumber: currentPlan.price,
-          currency: offer.currency || "XOF",
+          amount: `${paymentAmount.toLocaleString("fr-FR")} ${paymentCurrencyCode}`,
+          amountNumber: paymentAmount,
+          currency: paymentCurrencyCode,
           companyId: offer.companyId,
           companyName: offer.companyName,
           paymentMethod:
@@ -508,6 +533,8 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
       productImage={offer.imageUrl}
       pricingType={offer.pricingType}
       priceAmount={currentPlan.price}
+      paymentAmount={paymentAmount}
+      paymentCurrencySymbol={getCurrencySymbol(paymentCurrencyCode)}
       billingCycle={offer.billingCycle}
       currencyCode={offer.currency || "XAF"}
       currencySymbol={currencySymbol}

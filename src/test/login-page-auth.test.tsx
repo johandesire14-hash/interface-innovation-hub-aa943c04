@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import type { AuthError, Session } from "@supabase/supabase-js";
 import { LoginPage } from "../mansa/components/LoginPage";
 import { AuthProvider } from "../mansa/context/AuthContext";
 import { supabase } from "../mansa/services/supabase";
@@ -10,6 +11,7 @@ vi.mock("../mansa/services/supabase", () => {
     supabase: {
       auth: {
         getSession: vi.fn().mockResolvedValue({ data: { session: null }, error: null }),
+        refreshSession: vi.fn(),
         onAuthStateChange: vi.fn().mockReturnValue({
           data: { subscription: { unsubscribe: vi.fn() } },
         }),
@@ -22,8 +24,8 @@ vi.mock("../mansa/services/supabase", () => {
     isActiveSupabaseSession: (session: any) =>
       Boolean(
         session?.user?.id &&
-          session.access_token &&
-          (!session.expires_at || session.expires_at > Math.floor(Date.now() / 1000)),
+        session.access_token &&
+        (!session.expires_at || session.expires_at > Math.floor(Date.now() / 1000)),
       ),
     SESSION_EXPIRED_MESSAGE: "Votre session Supabase a expiré. Reconnectez-vous pour continuer.",
   };
@@ -112,19 +114,30 @@ describe("LoginPage with Supabase Auth", () => {
     expect(onLoginSuccess).not.toHaveBeenCalled();
   });
 
-  it("shows the protected-route session message on the login screen", () => {
+  it("does not show an expired-session message when the login page is opened directly", async () => {
+    vi.mocked(supabase.auth.getSession).mockResolvedValueOnce({
+      data: {
+        session: {
+          user: { id: "expired-user", email: "user@mansa.app" },
+          access_token: "expired-token",
+          expires_at: Math.floor(Date.now() / 1000) - 60,
+        } as unknown as Session,
+      },
+      error: null,
+    });
+    vi.mocked(supabase.auth.refreshSession).mockResolvedValueOnce({
+      data: { session: null, user: null },
+      error: new Error("Refresh failed") as AuthError,
+    });
+
     render(
       <AuthProvider>
-        <LoginPage
-          initialMode="login"
-          initialError="Votre session Supabase est absente ou a expiré. Reconnectez-vous pour continuer."
-          lang="fr"
-          onLoginSuccess={vi.fn()}
-        />
+        <LoginPage initialMode="login" lang="fr" onLoginSuccess={vi.fn()} />
       </AuthProvider>,
     );
 
-    expect(screen.getByRole("alert")).toHaveTextContent("Votre session Supabase est absente ou a expiré");
+    await waitFor(() => expect(supabase.auth.signOut).toHaveBeenCalled());
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("toggles password visibility from the login form", () => {

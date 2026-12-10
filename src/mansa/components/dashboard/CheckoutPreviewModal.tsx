@@ -21,6 +21,8 @@ interface CheckoutPreviewModalProps {
   productImage?: string | null;
   pricingType: "free" | "paid";
   priceAmount: number;
+  paymentAmount?: number;
+  paymentCurrencySymbol?: string;
   billingCycle: "monthly" | "yearly" | "one_time";
   currencyCode: string;
   currencySymbol: string;
@@ -61,6 +63,8 @@ export const CheckoutPreviewModal: React.FC<CheckoutPreviewModalProps> = ({
   productImage,
   pricingType,
   priceAmount,
+  paymentAmount,
+  paymentCurrencySymbol,
   billingCycle,
   currencyCode,
   currencySymbol,
@@ -90,6 +94,10 @@ export const CheckoutPreviewModal: React.FC<CheckoutPreviewModalProps> = ({
   const formattedAmount = new Intl.NumberFormat("fr-FR", {
     maximumFractionDigits: 2,
   }).format(amount);
+  const formattedPaymentAmount = new Intl.NumberFormat("fr-FR", {
+    maximumFractionDigits: 2,
+  }).format(paymentAmount ?? amount);
+  const effectivePaymentCurrencySymbol = paymentCurrencySymbol || currencySymbol;
   const companyInitials = companyName.trim().slice(0, 2).toUpperCase() || "MP";
 
   return (
@@ -248,7 +256,6 @@ export const CheckoutPreviewModal: React.FC<CheckoutPreviewModalProps> = ({
                 </div>
               ) : (
                 <MobileMoneyPaymentForm
-                  currency={currencyCode}
                   onValidationChange={(result) => onMobileMoneyValidationChange?.(result)}
                   defaultDialCode="+242"
                   className="rounded-xl border border-white/10 bg-[#18181b] p-3.5"
@@ -268,8 +275,8 @@ export const CheckoutPreviewModal: React.FC<CheckoutPreviewModalProps> = ({
               {isProcessing
                 ? "Validation sécurisée..."
                 : pricingType === "free"
-                ? "Rejoindre gratuitement"
-                : `Payer ${formattedAmount} ${currencySymbol}`}
+                  ? "Rejoindre gratuitement"
+                  : `Payer ${formattedPaymentAmount} ${effectivePaymentCurrencySymbol}`}
             </button>
             {paymentError && <p className="text-center text-[10px] text-red-300">{paymentError}</p>}
             {mode === "preview" && (

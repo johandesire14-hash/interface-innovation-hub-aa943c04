@@ -15,11 +15,8 @@ export const Route = createFileRoute("/login")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  validateSearch: (
-    search: Record<string, unknown>,
-  ): { mode: "login" | "signup"; reason?: "session" } => ({
+  validateSearch: (search: Record<string, unknown>): { mode: "login" | "signup" } => ({
     mode: search["mode"] === "signup" ? ("signup" as const) : ("login" as const),
-    reason: search["reason"] === "session" ? ("session" as const) : undefined,
   }),
   component: LoginRoute,
 });
@@ -69,7 +66,7 @@ function AuthLoader({ error, onRetry }: { error?: string; onRetry?: () => void }
 function LoginRoute() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
-  const { mode, reason } = Route.useSearch();
+  const { mode } = Route.useSearch();
   const [redirectError, setRedirectError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -111,11 +108,8 @@ function LoginRoute() {
     );
   return (
     <LoginPage
-      key={`${mode}:${reason || ""}`}
+      key={mode}
       initialMode={mode}
-      {...(reason === "session"
-        ? { initialError: "Votre session a expiré. Reconnectez-vous pour continuer." }
-        : {})}
       lang="fr"
       onLoginSuccess={retryNavigation}
       onBackToLanding={() => void navigate({ to: "/" })}
