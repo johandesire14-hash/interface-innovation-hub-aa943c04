@@ -115,11 +115,11 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) h3 + p {
 }
 
 :root {
-  --store-background: #2a2929;
+  --store-background: #0b0b0c;
   --store-foreground: oklch(0.96 0 0);
   --store-muted: oklch(0.68 0 0);
   --store-border: oklch(1 0 0 / 10%);
-  --store-primary: oklch(0.794 0.181 153.5);
+  --store-primary: oklch(0.74 0.24 142);
   --store-primary-foreground: oklch(0 0 0);
   --radius: 0.625rem;
   --background: oklch(0.96 0 0);
@@ -128,19 +128,19 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) h3 + p {
   --card-foreground: oklch(0 0 0);
   --popover: oklch(0.96 0 0);
   --popover-foreground: oklch(0 0 0);
-  --primary: oklch(0.794 0.181 153.5);
+  --primary: oklch(0.74 0.24 142);
   --primary-foreground: oklch(0 0 0);
-  --secondary: #2a2929;
+  --secondary: #0b0b0c;
   --secondary-foreground: oklch(0.96 0 0);
   --muted: oklch(0.9 0 0);
   --muted-foreground: oklch(0 0 0 / 65%);
-  --accent: oklch(0.794 0.181 153.5);
+  --accent: oklch(0.74 0.24 142);
   --accent-foreground: oklch(0 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0 0 0 / 14%);
   --input: oklch(0 0 0 / 18%);
-  --ring: oklch(0.794 0.181 153.5);
+  --ring: oklch(0.74 0.24 142);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -148,12 +148,12 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) h3 + p {
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.96 0 0);
   --sidebar-foreground: oklch(0 0 0);
-  --sidebar-primary: oklch(0.794 0.181 153.5);
+  --sidebar-primary: oklch(0.74 0.24 142);
   --sidebar-primary-foreground: oklch(0 0 0);
   --sidebar-accent: oklch(0.9 0 0);
   --sidebar-accent-foreground: oklch(0 0 0);
   --sidebar-border: oklch(0 0 0 / 14%);
-  --sidebar-ring: oklch(0.794 0.181 153.5);
+  --sidebar-ring: oklch(0.74 0.24 142);
   --info: var(--color-blue-100);
   --info-foreground: var(--color-blue-900);
   --success: var(--color-emerald-100);
@@ -163,42 +163,42 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) h3 + p {
 }
 
 .dark {
-  --store-background: #2a2929;
+  --store-background: #0b0b0c;
   --store-foreground: oklch(0.96 0 0);
   --store-muted: oklch(0.68 0 0);
   --store-border: oklch(1 0 0 / 10%);
-  --background: #2a2929;
+  --background: #0b0b0c;
   --foreground: oklch(0.96 0 0);
-  --card: #2a2929;
+  --card: #0b0b0c;
   --card-foreground: oklch(0.96 0 0);
-  --popover: #2a2929;
+  --popover: #0b0b0c;
   --popover-foreground: oklch(0.96 0 0);
-  --primary: oklch(0.794 0.181 153.5);
+  --primary: oklch(0.74 0.24 142);
   --primary-foreground: oklch(0 0 0);
-  --secondary: #2a2929;
+  --secondary: #0b0b0c;
   --secondary-foreground: oklch(0 0 0);
   --muted: oklch(0.12 0 0);
   --muted-foreground: oklch(0.96 0 0 / 68%);
-  --accent: oklch(0.794 0.181 153.5);
+  --accent: oklch(0.74 0.24 142);
   --accent-foreground: oklch(0 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(1 0 0 / 14%);
   --input: oklch(1 0 0 / 18%);
-  --ring: oklch(0.794 0.181 153.5);
+  --ring: oklch(0.74 0.24 142);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: #2a2929;
+  --sidebar: #0b0b0c;
   --sidebar-foreground: oklch(0.96 0 0);
-  --sidebar-primary: oklch(0.794 0.181 153.5);
+  --sidebar-primary: oklch(0.74 0.24 142);
   --sidebar-primary-foreground: oklch(0 0 0);
   --sidebar-accent: oklch(0.12 0 0);
   --sidebar-accent-foreground: oklch(0.96 0 0);
   --sidebar-border: oklch(1 0 0 / 14%);
-  --sidebar-ring: oklch(0.794 0.181 153.5);
+  --sidebar-ring: oklch(0.74 0.24 142);
   --info: var(--color-blue-100);
   --info-foreground: var(--color-blue-800);
   --success: var(--color-emerald-100);
@@ -215,7 +215,7 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) h3 + p {
   html {
     min-height: 100%;
     min-height: 100dvh;
-    background-color: #0f1012;
+    background-color: #000000;
     color-scheme: dark;
     overscroll-behavior-y: none;
   }
@@ -223,7 +223,7 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) h3 + p {
   body {
     min-height: 100%;
     min-height: 100dvh;
-    background-color: #0f1012;
+    background-color: #000000;
     color: #eeeeee;
     overscroll-behavior-y: none;
   }
@@ -231,7 +231,7 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) h3 + p {
   #root {
     min-height: 100%;
     min-height: 100dvh;
-    background-color: #0f1012;
+    background-color: #000000;
   }
 }
 
@@ -317,11 +317,11 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) h3 + p {
 }
 .adaptive-density__option.is-active {
   color: oklch(0.1 0 0);
-  background: oklch(0.794 0.181 153.5);
+  background: oklch(0.74 0.24 142);
   box-shadow: 0 2px 10px oklch(0.794 0.181 153.5 / 18%);
 }
 .adaptive-density__option:focus-visible {
-  outline: 2px solid oklch(0.794 0.181 153.5);
+  outline: 2px solid oklch(0.74 0.24 142);
   outline-offset: 2px;
 }
 .adaptive-density__grid {
@@ -418,4 +418,12 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) h3 + p {
   td, th { font-variant-numeric: tabular-nums; }
   td[data-numeric], th[data-numeric], td.num, th.num { text-align: right; }
   label { display: inline-block; }
+}
+
+/* Robinhood-inspired dark look: black canvas, vivid green, pill buttons, bold numbers */
+:root, .dark { --radius: 0.875rem; --card: #0b0b0c; --muted: oklch(0.16 0 0); --border: oklch(1 0 0 / 10%); }
+@layer base {
+  button, [role="button"], a[class*="bg-primary"] { border-radius: 9999px; }
+  h1, h2 { font-weight: 800; letter-spacing: -0.035em; }
+  [data-numeric], .num, .tabular-nums { font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.02em; }
 }

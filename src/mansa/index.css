@@ -2,14 +2,14 @@
 
 @layer base {
   :root {
-    --mansa-green: #3ddc84;
-    --mansa-green-hover: #3ddc84;
+    --mansa-green: #00c805;
+    --mansa-green-hover: #00c805;
     --mansa-green-light: #f2f2f2;
     --mansa-bg: #f2f2f2;
     --mansa-surface: #f2f2f2;
     --mansa-border: rgba(0, 0, 0, 0.14);
-    --ui-action-primary: #3ddc84;
-    --ui-action-primary-hover: #2fb86a;
+    --ui-action-primary: #00c805;
+    --ui-action-primary-hover: #00a804;
     --ui-action-secondary: #1b1e23;
     --ui-action-secondary-hover: #252a30;
     --ui-action-danger: #e05252;
@@ -25,7 +25,7 @@
       "Segoe UI",
       Roboto,
       sans-serif;
-    background-color: #0f1012;
+    background-color: #000000;
     color: #eeeeee;
     min-height: 100%;
     min-height: 100dvh;
@@ -37,7 +37,7 @@
   #root {
     min-height: 100%;
     min-height: 100dvh;
-    background-color: #0f1012;
+    background-color: #000000;
   }
 
   html {
@@ -83,7 +83,7 @@
 .mansa-viewport {
   min-height: 100dvh;
   min-height: var(--mansa-viewport-height, 100dvh);
-  background-color: #0f1012;
+  background-color: #000000;
 }
 
 .mansa-safe-top {
@@ -342,7 +342,7 @@ button:focus,
   --dashboard-border-subtle: rgba(255, 255, 255, 0.07);
   --dashboard-text: #f2f4f5;
   --dashboard-muted: #9ba3aa;
-  --dashboard-accent: #3ddc84;
+  --dashboard-accent: #00c805;
   --dashboard-active: #23282d;
   background: var(--dashboard-bg) !important;
   color: var(--dashboard-text);
@@ -497,7 +497,7 @@ html.dark,
 html.dark body,
 html.dark #root,
 html.dark .mansa-palette {
-  background: #0f1012;
+  background: #000000;
   color: #eeeeee;
 }
 
@@ -970,7 +970,7 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-emerald-
 html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-blue-"],
 html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-purple-"],
 html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#00D26A"],
-html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#3ddc84"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#00c805"],
 html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#0055ff"] {
   background-color: #00d26a !important;
   border-color: #00a653 !important;
@@ -985,7 +985,7 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#0055ff
   html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-blue-"]:hover,
   html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-purple-"]:hover,
   html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#00D26A"]:hover,
-  html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#3ddc84"]:hover,
+  html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#00c805"]:hover,
   html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#0055ff"]:hover {
     background-color: #00b85c !important;
     border-color: #008f46 !important;
