@@ -21,3 +21,5 @@
 - [ ] Vérifier les calculs, les interactions et l’affichage sur téléphone.
 ## Style Robinhood sombre
 - [x] Fond noir, vert vif, boutons arrondis sur tout le site
+- [ ] Adapter les éléments Robinhood : navigation, titres serif, aperçu produit, cartes, accordéons et tableau de bord.
+- [ ] Vérifier les interactions publiques, les tests et l’affichage ordinateur/téléphone.

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, CreditCard, LockKeyhole, MessageCircle, Package } from "lucide-react";
+import { ArrowUpRight, CreditCard, LockKeyhole, MessageCircle, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface UiArcShowcaseProps {
@@ -30,44 +30,66 @@ const BENEFITS = [
 
 export function UiArcShowcase({ onOpenStudio }: UiArcShowcaseProps) {
   return (
-    <section
-      id="impact"
-      className="w-full bg-[#efeDE8] px-5 py-20 text-[#171717] sm:px-10 sm:py-28"
-    >
-      <div className="mx-auto max-w-[1120px]">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-[#007a43]">
-            Un espace, plusieurs revenus
-          </p>
-          <h2 className="text-4xl font-black leading-[0.98] tracking-[-0.055em] sm:text-6xl">
+    <section id="impact" className="w-full border-t border-border bg-background px-5 py-20 sm:px-10 sm:py-28">
+      <div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <p className="mb-4 text-xs font-semibold text-primary">Un espace, plusieurs revenus</p>
+          <h2 className="afhub-display max-w-xl text-5xl leading-[0.96] sm:text-7xl">
             Tout ce qu’il faut pour vendre sans friction.
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#686868] sm:text-base">
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">
             Une expérience claire pour présenter vos offres, encaisser vos clients et gérer vos
             accès depuis un seul endroit.
           </p>
-        </div>
-        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {BENEFITS.map(({ icon: Icon, title, text }) => (
-            <article
-              key={title}
-              className="rounded-[22px] border border-black/10 bg-white p-5 shadow-[0_14px_40px_rgba(23,23,23,0.05)]"
-            >
-              <div className="flex size-11 items-center justify-center rounded-2xl bg-[#00d26a]/10 text-[#007a43]">
-                <Icon className="size-5" />
-              </div>
-              <h3 className="mt-6 text-lg font-extrabold tracking-tight">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#686868]">{text}</p>
-              <span className="mt-6 flex size-7 items-center justify-center rounded-full bg-[#3DDC84] text-black">
-                <Check className="size-3.5 text-black" />
-              </span>
-            </article>
-          ))}
-        </div>
-        <div className="mt-8 flex justify-center">
-          <Button variant="default" onClick={onOpenStudio} className="h-11 rounded-full px-6">
+          <Button variant="default" onClick={onOpenStudio} className="mt-8 h-11 rounded-full px-6">
             Commencer maintenant <ArrowUpRight className="size-4" />
           </Button>
+        </div>
+
+        <div className="afhub-product-window overflow-hidden rounded-[24px] border border-border bg-card">
+          <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
+            <span className="text-sm font-semibold">Votre espace</span>
+            <span className="flex items-center gap-2 text-xs text-muted-foreground">
+              <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
+              Vue d’ensemble
+            </span>
+          </div>
+          <div className="px-5 py-6 sm:px-6">
+            <p className="text-xs text-muted-foreground">Votre activité</p>
+            <svg
+              className="mt-5 h-24 w-full text-primary"
+              viewBox="0 0 600 120"
+              preserveAspectRatio="none"
+              role="img"
+              aria-label="Aperçu graphique de l’activité"
+            >
+              <path
+                d="M0 96 C70 90 80 52 145 67 S235 101 300 58 S410 20 460 45 S535 40 600 12 L600 120 L0 120 Z"
+                fill="currentColor"
+                opacity="0.08"
+              />
+              <path
+                d="M0 96 C70 90 80 52 145 67 S235 101 300 58 S410 20 460 45 S535 40 600 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+          <div className="border-t border-border">
+            {BENEFITS.map(({ icon: Icon, title, text }) => (
+              <article key={title} className="flex items-start gap-4 border-b border-border px-5 py-4 last:border-b-0 sm:px-6">
+                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <Icon className="size-4" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-semibold">{title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

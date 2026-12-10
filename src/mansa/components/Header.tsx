@@ -7,6 +7,7 @@ interface HeaderProps {
   onOpenMarketplace: () => void;
   onOpenDocs: () => void;
   onOpenLogin: () => void;
+  onOpenSignup: () => void;
   minimal?: boolean;
 }
 
@@ -14,41 +15,69 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenMarketplace,
   onOpenDocs,
   onOpenLogin,
+  onOpenSignup,
   minimal = false,
 }) => (
-  <header className="afhub-site-header sticky top-3 z-30 w-full px-3 sm:top-5 sm:px-6">
-    <div className="pill-nav mx-auto flex min-h-14 max-w-[1120px] items-center justify-between gap-3 rounded-full border border-black/10 bg-white/90 px-3 py-2 shadow-[0_12px_36px_rgba(23,23,23,0.08)] backdrop-blur-xl sm:px-5">
-      <a href="#home" aria-label="afhub Accueil" className="shrink-0">
-        <AfhubLogo size="md" textColor="text-[#171717]" />
-      </a>
-      <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
-        {!minimal && (
+  <>
+    <header className="afhub-site-header sticky top-0 z-40 w-full border-b border-border bg-background">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-8">
+        <a href="#home" aria-label="afhub Accueil" className="shrink-0 rounded-full">
+          <AfhubLogo size="md" textColor="text-foreground" />
+        </a>
+
+        <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
+          {!minimal && (
+            <Button variant="ghost" onClick={onOpenMarketplace} className="px-4 text-sm">
+              Solutions
+            </Button>
+          )}
+          {!minimal && (
+            <Button
+              variant="ghost"
+              onClick={() => document.getElementById("avis")?.scrollIntoView({ behavior: "smooth" })}
+              className="px-4 text-sm"
+            >
+              Avis
+            </Button>
+          )}
+          {!minimal && (
+            <Button variant="ghost" onClick={onOpenDocs} className="px-4 text-sm">
+              Documentation
+            </Button>
+          )}
+        </nav>
+
+        <div className="flex items-center gap-2">
           <Button
-            variant="ghost"
-            onClick={onOpenMarketplace}
-            className="px-3 text-xs text-[#686868] hover:text-[#171717]"
+            variant="outline"
+            onClick={onOpenLogin}
+            className="h-10 rounded-full border-primary px-3 text-xs text-primary hover:bg-primary/10 sm:px-5 sm:text-sm"
           >
-            Explorer
+            Se connecter
           </Button>
-        )}
-        {!minimal && (
           <Button
-            variant="ghost"
-            onClick={onOpenDocs}
-            className="px-3 text-xs text-[#686868] hover:text-[#171717]"
+            variant="default"
+            onClick={onOpenSignup}
+            className="h-10 gap-1.5 rounded-full px-3 text-xs sm:px-5 sm:text-sm"
           >
-            Documentation
+            <span className="sm:hidden">S’inscrire</span>
+            <span className="hidden sm:inline">Créer un compte</span>
+            <ArrowRight className="hidden size-3.5 sm:block" />
           </Button>
-        )}
-      </nav>
-      <Button
-        variant="default"
-        onClick={onOpenLogin}
-        className="h-10 gap-1.5 rounded-full px-4 text-xs"
-      >
-        Se connecter
-        <ArrowRight className="size-3.5" />
-      </Button>
-    </div>
-  </header>
+        </div>
+      </div>
+    </header>
+    {!minimal && (
+      <div className="afhub-announcement flex min-h-11 items-center justify-center bg-primary px-4 py-2 text-primary-foreground">
+        <button
+          type="button"
+          onClick={onOpenMarketplace}
+          className="flex items-center justify-center gap-2 text-center text-xs font-semibold sm:text-sm"
+        >
+          <span>Formations, fichiers et communautés, au même endroit.</span>
+          <ArrowRight className="size-4 shrink-0" />
+        </button>
+      </div>
+    )}
+  </>
 );

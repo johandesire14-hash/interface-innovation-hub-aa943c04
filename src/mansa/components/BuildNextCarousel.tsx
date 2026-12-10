@@ -43,50 +43,45 @@ export const BuildNextCarousel: React.FC<BuildNextCarouselProps> = ({
   onSelectCategory,
   onOpenStudio,
 }) => (
-  <section
-    id="solutions"
-    className="w-full bg-[#f5f5f3] px-5 py-20 text-[#171717] sm:px-10 sm:py-28"
-  >
-    <div className="mx-auto max-w-[1120px]">
+  <section id="solutions" className="w-full border-t border-border bg-background px-5 py-20 sm:px-10 sm:py-28">
+    <div className="mx-auto max-w-[1240px]">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-[#007a43]">
-            Nos solutions
-          </p>
-          <h2 className="max-w-xl text-4xl font-black leading-[0.98] tracking-[-0.055em] sm:text-6xl">
+          <p className="mb-4 text-xs font-semibold text-primary">Nos solutions</p>
+          <h2 className="afhub-display max-w-xl text-5xl leading-[0.96] sm:text-7xl">
             Vendez ce que vous savez faire.
           </h2>
         </div>
         <button
           onClick={() => onOpenStudio()}
-          className="inline-flex items-center gap-2 text-sm font-bold text-[#171717] hover:text-[#007a43]"
+          className="inline-flex items-center gap-2 self-start text-sm font-semibold text-primary sm:self-auto"
         >
           Créer sur mesure <ArrowRight className="size-4" />
         </button>
       </div>
-      <div className="mt-12 grid gap-4 lg:grid-cols-3">
-        {CATEGORIES_DATA.map((cat) => {
+      <div className="mt-12 grid gap-px overflow-hidden rounded-[24px] border border-border bg-border lg:grid-cols-3">
+        {CATEGORIES_DATA.map((cat, index) => {
           const Icon = cat.icon;
           return (
             <button
               key={cat.id}
               onClick={() => onSelectCategory(cat)}
-              className="group flex min-h-[280px] flex-col justify-between rounded-[24px] border border-black/10 bg-white p-6 text-left shadow-[0_14px_40px_rgba(23,23,23,0.04)] transition-all hover:-translate-y-1 hover:border-[#00d26a]/40 hover:shadow-[0_18px_48px_rgba(23,23,23,0.09)]"
+              className="group flex min-h-[300px] flex-col justify-between bg-card p-6 text-left transition-colors hover:bg-muted sm:p-8"
             >
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-[#00d26a]/10 text-[#007a43]">
-                <Icon className="size-5" />
-              </span>
-              <span>
-                <span className="mt-10 block text-xl font-extrabold tracking-tight">
-                  {cat.title}
+              <span className="flex items-center justify-between">
+                <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <Icon className="size-5" />
                 </span>
-                <span className="mt-2 block text-sm leading-relaxed text-[#686868]">
+                <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
+              </span>
+              <span className="mt-10 block">
+                <span className="block text-2xl font-semibold tracking-tight">{cat.title}</span>
+                <span className="mt-3 block text-sm leading-relaxed text-muted-foreground">
                   {cat.subtitle}
                 </span>
               </span>
-              <span className="mt-8 flex items-center gap-2 text-xs font-bold">
-                Explorer{" "}
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              <span className="mt-8 flex items-center gap-2 text-sm font-semibold text-primary">
+                Explorer <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </span>
             </button>
           );

@@ -9,38 +9,39 @@ interface HeroSectionProps {
   lang: "fr" | "en";
 }
 
+const slides = [
+  { name: "Portefeuille", image: wallet },
+  { name: "Boutique", image: storefront },
+  { name: "Mégaphone", image: megaphone },
+];
+
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenLogin }) => (
-  <section className="afhub-home-hero relative flex min-h-[82svh] flex-col items-center justify-center overflow-hidden px-5 pb-14 pt-24 text-center text-white sm:px-10 sm:pt-28">
-    <div className="afhub-grid-overlay absolute inset-0 opacity-25" aria-hidden="true" />
-    <div className="afhub-home-hero-content relative z-10 mx-auto flex w-full max-w-[960px] flex-col items-center">
-      <h1 className="afhub-home-title max-w-4xl text-5xl font-black leading-[0.92] tracking-[-0.065em] sm:text-7xl md:text-[6.2rem]">
+  <section className="afhub-home-hero relative flex min-h-[calc(100svh-108px)] flex-col items-center overflow-hidden bg-background px-5 pb-0 pt-16 text-center text-foreground sm:px-10 sm:pt-24">
+    <div className="afhub-home-hero-content relative z-10 mx-auto flex w-full max-w-[980px] flex-col items-center">
+      <h1 className="afhub-home-title afhub-display max-w-4xl text-[3.65rem] leading-[0.9] sm:text-7xl md:text-[6.8rem]">
         Transformez votre audience en revenus récurrents.
       </h1>
+      <p className="mt-6 max-w-[620px] text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Cours, ebooks, communautés VIP Telegram et Discord, paiements Mobile Money.
+      </p>
       <div className="afhub-home-actions mt-8 flex flex-wrap items-center justify-center gap-3">
         <Button
           variant="default"
           size="lg"
           onClick={onOpenLogin}
-          className="afhub-home-cta h-14 rounded-full px-9 text-2xl text-[#06351f] shadow-[0_3px_8px_rgba(0,0,0,0.18),0_14px_32px_rgba(0,0,0,0.22)]"
+          className="afhub-home-cta h-12 rounded-full px-7 text-base"
         >
           Se connecter
         </Button>
       </div>
       <div
-        className="afhub-home-carousel afhub-hero-carousel mt-8 aspect-[3/2] w-full max-w-[620px] sm:mt-2"
+        className="afhub-home-carousel afhub-hero-carousel mt-10 aspect-[3/2] w-full max-w-[560px] sm:mt-12"
         role="region"
         aria-label="Les outils afhub"
         aria-roledescription="carrousel"
       >
         <div className="afhub-hero-carousel-track" aria-live="off">
-          {[
-            { name: "Portefeuille", image: wallet },
-            { name: "Boutique", image: storefront },
-            { name: "Mégaphone", image: megaphone },
-            { name: "Portefeuille", image: wallet },
-            { name: "Boutique", image: storefront },
-            { name: "Mégaphone", image: megaphone },
-          ].map(({ name, image }, index) => (
+          {[...slides, ...slides].map(({ name, image }, index) => (
             <div
               className="afhub-hero-carousel-slide"
               key={`${name}-${index}`}

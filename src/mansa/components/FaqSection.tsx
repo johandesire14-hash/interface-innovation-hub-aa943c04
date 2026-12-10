@@ -35,38 +35,37 @@ export const FaqSection: React.FC<{ lang?: "fr" | "en"; onOpenStudio?: () => voi
 }) => {
   const [openIds, setOpenIds] = useState<string[]>(["faq-1"]);
   return (
-    <section id="faq" className="w-full bg-[#efeDE8] px-5 py-20 text-[#171717] sm:px-10 sm:py-28">
-      <div className="mx-auto max-w-[820px]">
-        <div className="text-center">
-          <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-[#d94322]">
-            Questions fréquentes
-          </p>
-          <h2 className="text-4xl font-black leading-[0.98] tracking-[-0.055em] sm:text-6xl">
-            Questions answered.
+    <section id="faq" className="w-full border-t border-border bg-background px-5 py-20 sm:px-10 sm:py-28">
+      <div className="mx-auto grid max-w-[1120px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div>
+          <p className="mb-4 text-xs font-semibold text-primary">Questions fréquentes</p>
+          <h2 className="afhub-display text-5xl leading-[0.96] sm:text-6xl">
+            Vos questions, nos réponses.
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#686868]">
-            Tout ce qu’il faut savoir pour lancer vos offres et encaisser sans friction.
-          </p>
+          <button
+            onClick={() => onOpenStudio?.()}
+            className="mt-8 flex items-center gap-2 text-sm font-semibold text-primary"
+          >
+            Créer votre première boutique <ArrowRight className="size-4" />
+          </button>
         </div>
-        <div className="mt-10 space-y-3">
+        <div className="border-t border-border">
           {FAQ_ITEMS.map((faq) => {
             const isOpen = openIds.includes(faq.id);
             return (
-              <div
-                key={faq.id}
-                className="overflow-hidden rounded-[18px] border border-black/10 bg-white"
-              >
+              <div key={faq.id} className="border-b border-border">
                 <button
                   onClick={() =>
                     setOpenIds((prev) =>
                       isOpen ? prev.filter((id) => id !== faq.id) : [...prev, faq.id],
                     )
                   }
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                  aria-expanded={isOpen}
                 >
-                  <span className="text-sm font-bold sm:text-base">{faq.question}</span>
+                  <span className="text-sm font-semibold sm:text-base">{faq.question}</span>
                   <ChevronDown
-                    className={`size-4 shrink-0 text-[#d94322] transition-transform ${isOpen ? "rotate-180" : ""}`}
+                    className={`size-4 shrink-0 text-primary transition-transform ${isOpen ? "rotate-180" : ""}`}
                   />
                 </button>
                 <AnimatePresence initial={false}>
@@ -75,8 +74,9 @@ export const FaqSection: React.FC<{ lang?: "fr" | "en"; onOpenStudio?: () => voi
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
+                      className="overflow-hidden"
                     >
-                      <p className="border-t border-black/10 px-5 pb-5 pt-4 text-sm leading-relaxed text-[#686868]">
+                      <p className="pb-5 pr-8 text-sm leading-relaxed text-muted-foreground">
                         {faq.answer}
                       </p>
                     </motion.div>
@@ -86,12 +86,6 @@ export const FaqSection: React.FC<{ lang?: "fr" | "en"; onOpenStudio?: () => voi
             );
           })}
         </div>
-        <button
-          onClick={() => onOpenStudio?.()}
-          className="mx-auto mt-10 flex items-center gap-2 text-sm font-bold hover:text-[#d94322]"
-        >
-          Créer votre première boutique <ArrowRight className="size-4" />
-        </button>
       </div>
     </section>
   );

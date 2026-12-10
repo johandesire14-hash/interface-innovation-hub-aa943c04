@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { MessageSquare, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { UserProfileLink } from "./common/UserProfileLink";
 
 interface Review {
@@ -38,32 +38,32 @@ export const ReviewsSection: React.FC = () => {
   }, []);
 
   return (
-    <section id="avis" className="w-full border-t border-black/10 bg-[#f5f5f3] py-16">
-      <div className="mx-auto max-w-[1140px] px-6 sm:px-10">
-        <div className="mb-8 flex items-end justify-between gap-4">
-          <div>
-            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#007a43]">Avis</p>
-            <h2 className="text-3xl font-black tracking-tight text-[#171717] sm:text-4xl">Ce que pensent les utilisateurs.</h2>
-          </div>
-          <MessageSquare className="hidden size-8 text-[#00D26A] sm:block" aria-hidden="true" />
+    <section id="avis" className="w-full border-t border-border bg-background py-20 sm:py-24">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-10">
+        <div className="mb-10">
+          <p className="mb-3 text-xs font-semibold text-primary">Avis</p>
+          <h2 className="afhub-display text-5xl sm:text-6xl">Ce que pensent les utilisateurs.</h2>
         </div>
 
         {reviews.length === 0 ? (
-          <div className="rounded-2xl border border-black/10 bg-white px-6 py-14 text-center">
-            <p className="text-sm font-semibold text-[#171717]">Aucun avis pour le moment.</p>
+          <div className="border-y border-border px-6 py-14 text-center">
+            <p className="text-sm font-semibold">Aucun avis pour le moment.</p>
           </div>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-px overflow-hidden rounded-[24px] border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((review) => (
-              <article key={review.id} className="rounded-2xl border border-black/10 bg-white p-5">
+              <article key={review.id} className="bg-card p-6">
                 <div className="mb-4 flex items-center gap-1" aria-label={`${review.rating} étoiles`}>
                   {Array.from({ length: 5 }, (_, index) => (
-                    <Star key={index} className={`size-4 ${index < review.rating ? "fill-amber-400 text-amber-400" : "text-black/15"}`} />
+                    <Star
+                      key={index}
+                      className={`size-4 ${index < review.rating ? "fill-primary text-primary" : "text-muted"}`}
+                    />
                   ))}
                 </div>
-                <p className="text-sm leading-relaxed text-[#444]">{review.text}</p>
-                <footer className="mt-5 border-t border-black/10 pt-4 text-xs text-[#686868]">
-                  <strong className="text-[#171717]">
+                <p className="text-sm leading-relaxed text-foreground">{review.text}</p>
+                <footer className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">
+                  <strong className="text-foreground">
                     <UserProfileLink userId={review.authorUid}>{review.authorName}</UserProfileLink>
                   </strong>
                   {review.companyName ? ` · ${review.companyName}` : ""}
