@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React, { useState, useEffect, useId, useMemo } from "react";
-import { CheckCircle2, AlertCircle, ChevronDown, Info, ArrowRight, Check } from "lucide-react";
+import { ChevronDown, Check } from "lucide-react";
 import {
   DIAL_CODE_CONFIGS,
   validatePhoneNumber,
@@ -109,9 +109,6 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
     return validatePhoneNumber(selectedDialCode, currentOperator.id, rawPhoneNumber, currency);
   }, [selectedDialCode, currentOperator, rawPhoneNumber, currency]);
 
-  const isPhoneNumberValid =
-    validationResult.isValid || validationResult.status === "incompatible_currency";
-
   // Notifier le composant parent à chaque changement de validation
   useEffect(() => {
     onValidationChange(validationResult);
@@ -127,11 +124,6 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
     setRawPhoneNumber(cleanDigits);
   };
 
-  // Bascule rapide vers un opérateur suggéré (ex: saisie de 05 sur MTN Congo)
-  const handleSwitchToSuggested = (suggestedOpId: string) => {
-    setSelectedOperatorId(suggestedOpId);
-  };
-
   // Formatage visuel avec espaces pour l'utilisateur
   const displayFormattedValue = useMemo(() => {
     if (!currentOperator || !rawPhoneNumber) return rawPhoneNumber;
@@ -144,12 +136,9 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
       {/* 1. SÉLECTION DE L'OPÉRATEUR DISPONIBLE POUR CET INDICATIF   */}
       {/* ============================================================ */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between">
-          <label className="text-[11px] font-bold text-zinc-300 uppercase tracking-wider">
-            Opérateur
-          </label>
-          <span className="text-[10px] text-zinc-500">Disponible pour {selectedDialCode}</span>
-        </div>
+        <label className="text-[11px] font-bold text-zinc-300 uppercase tracking-wider">
+          Opérateur
+        </label>
 
         {/* Boutons d'opérateurs disponibles uniquement */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -183,31 +172,16 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
       {/*    [ +242 ▾ ] [ 06 XXX XX XX ]                              */}
       {/* ============================================================ */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between">
-          <label
-            htmlFor={phoneNumberInputId}
-            className="text-[11px] font-bold text-zinc-300 uppercase tracking-wider"
-          >
-            Numéro de téléphone
-          </label>
-          {currentOperator && (
-            <span className="text-[10px] font-mono text-zinc-400">
-              Format attendu : {currentOperator.format}
-            </span>
-          )}
-        </div>
+        <label
+          htmlFor={phoneNumberInputId}
+          className="text-[11px] font-bold text-zinc-300 uppercase tracking-wider"
+        >
+          Numéro de téléphone
+        </label>
 
         {/* Conteneur unifié : Sélecteur d'indicatif à gauche + Champ numéro à droite */}
         <div
-          className={`flex items-stretch rounded-xl border bg-[#12141c] transition-all overflow-hidden ${
-            validationResult.isValid
-              ? "border-emerald-500/70 focus-within:border-emerald-400 focus-within:ring-1 focus-within:ring-emerald-400/40 bg-emerald-500/5"
-              : isPhoneNumberValid
-                ? "border-amber-500/70 focus-within:border-amber-400 focus-within:ring-1 focus-within:ring-amber-400/40 bg-amber-500/5"
-                : rawPhoneNumber.length > 0
-                  ? "border-red-500/70 focus-within:border-red-400 focus-within:ring-1 focus-within:ring-red-400/40 bg-red-500/5"
-                  : "border-white/15 focus-within:border-amber-400 focus-within:ring-1 focus-within:ring-amber-400/30"
-          }`}
+          className="flex items-stretch rounded-xl border border-white/15 bg-[#12141c] focus-within:border-amber-400 focus-within:ring-1 focus-within:ring-amber-400/30 transition-all overflow-hidden"
         >
           {/* Partie gauche : Sélecteur d'indicatif avec UNIQUEMENT les codes internationaux (+221, +242, etc.) */}
           <div className="relative flex items-center bg-[#1b1e2a] hover:bg-[#222634] border-r border-white/10 transition-colors shrink-0">
@@ -244,121 +218,11 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
               placeholder={currentOperator?.format || "06 XXX XX XX"}
               className="w-full bg-transparent py-2.5 pl-3 pr-9 text-xs sm:text-sm font-mono text-white placeholder-zinc-600 outline-none"
             />
-            <div className="absolute right-3 pointer-events-none">
-              {validationResult.isValid ? (
-                <CheckCircle2 className="size-4 text-emerald-400 animate-in zoom-in-50 duration-150" />
-              ) : isPhoneNumberValid ? (
-                <Info className="size-4 text-amber-400 animate-in zoom-in-50 duration-150" />
-              ) : rawPhoneNumber.length > 0 ? (
-                <AlertCircle className="size-4 text-red-400 animate-in zoom-in-50 duration-150" />
-              ) : null}
-            </div>
           </div>
         </div>
 
-        {/* Compteur de chiffres saisis */}
-        {currentOperator && (
-          <div className="flex items-center justify-between text-[10px] text-zinc-400 px-1 pt-0.5">
-            <span>Saisie sans indicatif (normalisation automatique)</span>
-            <span
-              className={`font-mono font-bold ${
-                rawPhoneNumber.length === currentOperator.nationalLength
-                  ? "text-emerald-400"
-                  : rawPhoneNumber.length > currentOperator.nationalLength
-                    ? "text-red-400"
-                    : "text-zinc-500"
-              }`}
-            >
-              {rawPhoneNumber.length} / {currentOperator.nationalLength} chiffres
-            </span>
-          </div>
-        )}
       </div>
 
-      {/* ============================================================ */}
-      {/* 3. RETOUR DE VALIDATION EN TEMPS RÉEL                        */}
-      {/* ============================================================ */}
-      <div id="validation-feedback-box" className="pt-0.5">
-        {/* CAS VALIDE */}
-        {validationResult.isValid && (
-          <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 flex items-start gap-2.5 text-emerald-300 animate-in fade-in duration-200">
-            <CheckCircle2 className="size-4 text-emerald-400 shrink-0 mt-0.5" />
-            <div className="space-y-0.5 text-xs">
-              <div className="font-bold flex items-center gap-1.5 text-white">
-                <span>✅ Numéro valide</span>
-                <span className="text-[10px] font-mono text-emerald-300 bg-emerald-500/20 px-1.5 py-0.2 rounded border border-emerald-500/30">
-                  {validationResult.fullInternationalNumber}
-                </span>
-                <span className="text-[10px] font-semibold text-zinc-400">
-                  · {currentOperator?.name}
-                </span>
-              </div>
-              <p className="text-[11px] text-emerald-200/90 leading-tight">
-                Numéro conforme aux spécifications {currentOperator?.name} ({selectedDialCode}).
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* CAS INVALIDE : Incompatibilité opérateur / préfixe */}
-        {!validationResult.isValid && validationResult.status === "incompatible_prefix" && (
-          <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-3 space-y-2 text-red-200 animate-in fade-in duration-200">
-            <div className="flex items-start gap-2">
-              <AlertCircle className="size-4 text-red-400 shrink-0 mt-0.5" />
-              <div className="text-xs space-y-0.5">
-                <div className="font-bold text-white">
-                  ❌ Numéro incompatible avec {currentOperator?.name}
-                </div>
-                <p className="text-[11px] text-red-200/90 leading-relaxed">
-                  {validationResult.errorMessage}
-                </p>
-              </div>
-            </div>
-
-            {/* Bouton d'action pour basculer vers l'opérateur détecté */}
-            {validationResult.suggestedOperator && (
-              <div className="pt-1.5 border-t border-red-500/20 flex items-center justify-between">
-                <span className="text-[10px] text-zinc-300">
-                  Changer pour l'opérateur correspondant :
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handleSwitchToSuggested(validationResult.suggestedOperator!.id)}
-                  className="py-1 px-2.5 rounded-lg bg-red-500/25 hover:bg-red-500/35 text-white font-bold text-[11px] border border-red-500/40 flex items-center gap-1.5 transition-all cursor-pointer"
-                >
-                  <span>Sélectionner {validationResult.suggestedOperator.name}</span>
-                  <ArrowRight className="size-3" />
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* CAS INVALIDE : Longueur incorrecte */}
-        {!validationResult.isValid &&
-          validationResult.status === "invalid_length" &&
-          rawPhoneNumber.length > 0 && (
-            <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 flex items-start gap-2 text-amber-200 animate-in fade-in duration-200">
-              <AlertCircle className="size-4 text-amber-400 shrink-0 mt-0.5" />
-              <div className="text-xs space-y-0.5">
-                <div className="font-bold text-white">❌ Longueur de numéro incorrecte</div>
-                <p className="text-[11px] text-amber-200/90 leading-relaxed">
-                  {validationResult.errorMessage}
-                </p>
-              </div>
-            </div>
-          )}
-
-        {/* CAS : Champ encore vide */}
-        {rawPhoneNumber.length === 0 && (
-          <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 text-[11px] text-zinc-400 flex items-center gap-2">
-            <Info className="size-3.5 text-zinc-500 shrink-0" />
-            <span>
-              Saisissez votre numéro {currentOperator?.name} sans indicatif ({selectedDialCode}).
-            </span>
-          </div>
-        )}
-      </div>
     </div>
   );
 };

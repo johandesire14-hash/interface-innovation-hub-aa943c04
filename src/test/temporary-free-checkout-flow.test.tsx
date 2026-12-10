@@ -73,6 +73,11 @@ describe("temporary free checkout", () => {
     expect(phoneInput).toBeEnabled();
     expect(dialCode).toBeEnabled();
     fireEvent.change(phoneInput, { target: { value: "06 123 45 67" } });
+    expect(screen.queryByText(/Disponible pour \+242/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Format attendu|Saisie sans indicatif/)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Numéro valide|Numéro conforme|Numéro incompatible|Longueur de numéro incorrecte/),
+    ).not.toBeInTheDocument();
 
     await waitFor(() => {
       expect(screen.getByRole("button", { name: /Payer/ })).toBeEnabled();
