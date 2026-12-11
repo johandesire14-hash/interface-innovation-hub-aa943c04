@@ -65,4 +65,33 @@ describe("les CTA de l’accueil ouvrent la connexion", () => {
     expect(navigateMock).toHaveBeenCalledWith({ to: "/app" });
     expect(consumeAppNavigationIntent()).toBe(true);
   });
+
+  it("ouvre l’inscription depuis le bouton de l’en-tête", () => {
+    render(<LandingPage />);
+
+    fireEvent.click(
+      within(screen.getByRole("banner")).getByRole("button", {
+        name: /S’inscrire.*Créer un compte/,
+      }),
+    );
+
+    expect(navigateMock).toHaveBeenCalledWith({
+      to: "/login",
+      search: { mode: "signup" },
+    });
+  });
+
+  it("ouvre l’espace utilisateur depuis l’inscription si le compte est connecté", () => {
+    useAuthMock.mockReturnValue({ user: { id: "user-1" } });
+    render(<LandingPage />);
+
+    fireEvent.click(
+      within(screen.getByRole("banner")).getByRole("button", {
+        name: /S’inscrire.*Créer un compte/,
+      }),
+    );
+
+    expect(navigateMock).toHaveBeenCalledWith({ to: "/app" });
+    expect(consumeAppNavigationIntent()).toBe(true);
+  });
 });
