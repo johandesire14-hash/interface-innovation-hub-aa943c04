@@ -321,6 +321,8 @@ async function confirmSandboxInvoice(request: Request, paymentId: string): Promi
 
   if (status === "SUCCESS") {
     const providerAmount = numericValue(
+      (sasPayResult.payload.data as any)?.requested_amount,
+      (sasPayResult.payload.data as any)?.amounts?.requested,
       sasPayResult.payload.data?.amount,
       (sasPayResult.payload.data as any)?.gross_amount,
       (sasPayResult.payload.data as any)?.paid_amount,
@@ -341,10 +343,16 @@ async function confirmSandboxInvoice(request: Request, paymentId: string): Promi
         {
           member_id: invoice.customerUid,
           offer_id: invoice.offerId,
-          company_id: invoice.companyId,
           status: "paid",
-          invoice_id: invoice.paymentId,
-          verified_at: invoice.confirmedAt,
+          granted_at: invoice.confirmedAt,
+          provider: "saspay",
+          provider_reference: invoice.paymentId,
+          metadata: {
+            company_id: invoice.companyId,
+            currency: invoice.currency,
+            gross_amount: invoice.grossAmount,
+            verified_at: invoice.confirmedAt,
+          },
         },
         { onConflict: "member_id,offer_id" },
       );
@@ -391,9 +399,10 @@ async function claimFreeOffer(request: Request): Promise<Response> {
       {
         member_id: auth.user.id,
         offer_id: offer.id,
-        company_id: offer.company_id,
         status: "free",
-        verified_at: new Date().toISOString(),
+        granted_at: new Date().toISOString(),
+        provider: "free",
+        metadata: { company_id: offer.company_id },
       },
       { onConflict: "member_id,offer_id" },
     );
