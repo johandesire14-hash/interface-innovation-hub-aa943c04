@@ -1,8 +1,5 @@
 import { createClient, type Session } from "@supabase/supabase-js";
 
-const DEFAULT_SUPABASE_URL = "https://frbxlfqaovyrflqzpqsg.supabase.co";
-const DEFAULT_SUPABASE_KEY = "sb_publishable_3WFUmj8Obd4Ep2d4Htzx6Q_opXCLv5W";
-
 const getSupabaseUrl = (): string => {
   try {
     if (typeof import.meta !== "undefined" && import.meta.env?.VITE_SUPABASE_URL) {
@@ -14,7 +11,7 @@ const getSupabaseUrl = (): string => {
       return String(process.env.VITE_SUPABASE_URL);
     }
   } catch {}
-  return DEFAULT_SUPABASE_URL;
+  return "";
 };
 
 const getSupabaseKey = (): string => {
@@ -28,11 +25,17 @@ const getSupabaseKey = (): string => {
       return String(process.env.VITE_SUPABASE_PUBLISHABLE_KEY);
     }
   } catch {}
-  return DEFAULT_SUPABASE_KEY;
+  return "";
 };
 
-const supabaseUrl = getSupabaseUrl().trim() || DEFAULT_SUPABASE_URL;
-const supabaseAnonKey = getSupabaseKey().trim() || DEFAULT_SUPABASE_KEY;
+const supabaseUrl = getSupabaseUrl().trim();
+const supabaseAnonKey = getSupabaseKey().trim();
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error(
+    "Supabase n’est pas configuré. Renseignez VITE_SUPABASE_URL et VITE_SUPABASE_PUBLISHABLE_KEY.",
+  );
+}
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {

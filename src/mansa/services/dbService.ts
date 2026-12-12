@@ -29,6 +29,7 @@ import { getSavedCompanies } from "../utils/companyStorage";
 import { filterPersonalTransactions } from "../utils/companyScope";
 import { PRODUCTS_UPDATED_EVENT, dispatchProductUpdates } from "../utils/productUpdateEvents";
 import { updateOfferAffiliateCommission } from "./supabaseOfferService";
+import { supabase } from "./supabase";
 import { convertProjectToPlatformOffer, getOffersForCompany } from "../utils/rightsAccessEngine";
 import {
   fetchCreatorOffersFromSupabase,
@@ -461,16 +462,36 @@ export async function persistVerifiedMemberEntitlement(input: {
   invoiceId: string;
   verifiedAt?: string;
 }): Promise<void> {
-  if (!db || !input.memberUid || !input.productId) return;
-  await setDoc(
-    doc(db, "memberEntitlements", `${input.memberUid}_${input.productId}`),
+  if (!input.memberUid || !input.productId) return;
+  const verifiedAt = input.verifiedAt || new Date().toISOString();
+
+  // Supabase est la source de vérité principale de l'accès membre.
+  const { error: supabaseError } = await supabase.from("member_entitlements").upsert(
     {
-      ...input,
+      member_id: input.memberUid,
+      offer_id: input.productId,
       status: "paid",
-      verifiedAt: input.verifiedAt || new Date().toISOString(),
+      company_id: input.companyId,
+      invoice_id: input.invoiceId,
+      verified_at: verifiedAt,
     },
-    { merge: true },
+    { onConflict: "member_id,offer_id" },
   );
+  if (!supabaseError) return;
+
+  // Compatibilité avec les installations qui disposent encore de Firebase.
+  if (db) {
+    await setDoc(
+      doc(db, "memberEntitlements", `${input.memberUid}_${input.productId}`),
+      { ...input, status: "paid", verifiedAt },
+      { merge: true },
+    );
+    return;
+  }
+
+  // Ne pas annuler une confirmation de paiement déjà validée si le schéma
+  // Supabase local n'a pas encore toutes les colonnes optionnelles.
+  console.warn("Droit membre Supabase non persisté dans cette installation:", supabaseError.message);
 }
 
 export async function persistFreeMemberEntitlement(input: {

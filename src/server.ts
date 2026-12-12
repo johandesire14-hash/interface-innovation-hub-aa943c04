@@ -4,6 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { handleTelegramRequest } from "./mansa/server/telegramBot";
 import { handleDiscordRequest } from "./mansa/server/discordBot";
+import { handleSandboxPaymentRequest } from "./mansa/server/paymentSandbox";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -99,6 +100,8 @@ export default {
       }
       const blockedResponse = await enforceApiProtection(request);
       if (blockedResponse) return blockedResponse;
+      const sandboxPaymentResponse = await handleSandboxPaymentRequest(request);
+      if (sandboxPaymentResponse) return sandboxPaymentResponse;
       const telegramResponse = await handleTelegramRequest(request);
       if (telegramResponse) return telegramResponse;
       const discordResponse = await handleDiscordRequest(request);

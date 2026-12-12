@@ -273,7 +273,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
           paymentMethod === "mobile_money" &&
           mobileMoneyValidation?.operatorId.toLowerCase().includes("wave")
             ? "wave"
-            : "kpay";
+            : "saspay";
         const invoiceResponse = await fetch("/api/payment/invoices", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -300,13 +300,14 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
         if (!invoiceResponse.ok || !invoiceData.success) {
           setIsProcessing(false);
           setPaymentError(
-            "Le paiement n’a pas pu être lancé. Vérifiez vos informations puis réessayez.",
+            invoiceData.error ||
+              "Le paiement n’a pas pu être lancé. Vérifiez vos informations puis réessayez.",
           );
           return;
         }
 
         // Mode test : simule uniquement la confirmation du prestataire.
-        // En production, cette étape sera remplacée par le webhook Wave/KPay.
+        // En production, cette étape sera remplacée par le webhook Wave/SasaPay.
         const confirmationResponse = await fetch(
           `/api/payment/invoices/${invoiceData.invoice.paymentId}/test-confirm`,
           {
@@ -330,7 +331,8 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
         if (!confirmationResponse.ok || !confirmationData.success) {
           setIsProcessing(false);
           setPaymentError(
-            "Le paiement est en attente de confirmation. Vérifiez votre historique dans quelques instants.",
+            confirmationData.error ||
+              "Le paiement est en attente de confirmation. Vérifiez votre historique dans quelques instants.",
           );
           return;
         }
@@ -351,8 +353,12 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
           verifiedAt: confirmationData.invoice.confirmedAt || new Date().toISOString(),
         });
       } catch (err: any) {
+        console.error("SASPay: confirmation ou activation de l'accès impossible:", err);
         setIsProcessing(false);
-        setPaymentError("Impossible de créer ou confirmer la facture. Réessayez.");
+        setPaymentError(
+          err?.message ||
+            "Impossible de finaliser le paiement. Vérifiez votre connexion puis réessayez.",
+        );
         return;
       }
     }

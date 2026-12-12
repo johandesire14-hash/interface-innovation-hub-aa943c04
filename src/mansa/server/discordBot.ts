@@ -39,8 +39,9 @@ async function discordCall<T>(path: string, init: RequestInit = {}): Promise<T> 
 }
 
 function authenticatedClient(accessToken: string) {
-  const url = process.env.VITE_SUPABASE_URL || "https://frbxlfqaovyrflqzpqsg.supabase.co";
-  const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_3WFUmj8Obd4Ep2d4Htzx6Q_opXCLv5W";
+  const url = process.env.VITE_SUPABASE_URL;
+  const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) throw new Error("Supabase n’est pas configuré pour le bot Discord.");
   return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     global: { headers: { Authorization: `Bearer ${accessToken}` } },

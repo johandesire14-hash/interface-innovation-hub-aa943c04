@@ -86,6 +86,16 @@ export async function recordConfirmedSale(input: {
     availableAt: new Date(now.getTime() + HOLD_PERIOD_MS).toISOString(),
     referenceInvoiceId: input.invoiceId,
   };
+  // Firebase est optionnel dans la configuration Supabase-only. Une vente
+  // SASPay déjà confirmée ne doit pas devenir un échec parce que l'ancien
+  // ledger Firestore n'est pas configuré.
+  if (!db) {
+    console.warn("Ledger Firebase indisponible: vente confirmée sans écriture Firestore", {
+      invoiceId: input.invoiceId,
+      creatorId: input.creatorId,
+    });
+    return entry;
+  }
   await runTransaction(db, async (transaction) => {
     const ref = doc(collection(db, "ledger_entries"));
     transaction.set(ref, entry);

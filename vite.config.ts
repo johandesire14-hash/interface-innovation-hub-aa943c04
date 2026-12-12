@@ -21,6 +21,7 @@ export default defineConfig({
         "5173-iqza0s83l1i7o2j61bip8-ffc082ce.us3.manus.computer",
         "8080-izefknh67osd0i36z6yld-deefc6a8.us5.manus.computer",
         "5173-iut5qh45qdtjvjpbpbgtj-5c00fe61.us5.manus.computer",
+        "8080-i8e792zxr6im4loziszq4-1814a05e.us5.manus.computer",
       ],
     },
   },
