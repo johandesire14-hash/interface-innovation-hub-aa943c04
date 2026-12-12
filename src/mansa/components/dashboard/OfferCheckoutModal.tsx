@@ -43,10 +43,9 @@ import {
 } from "../../utils/currency";
 import {
   createRealTransaction,
-  persistFreeMemberEntitlement,
-  persistVerifiedMemberEntitlement,
 } from "../../services/dbService";
 import { recordConfirmedSale } from "../../services/creatorPayoutLedger";
+import { supabase } from "../../services/supabase";
 import { CheckoutPreviewModal } from "./CheckoutPreviewModal";
 import { persistCustomerPurchase } from "./CustomerPurchasesView";
 
@@ -266,6 +265,13 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
       }
 
       try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const accessToken = sessionData.session?.access_token;
+        if (!accessToken) {
+          setIsProcessing(false);
+          setPaymentError("Votre session a expiré. Reconnectez-vous avant de continuer.");
+          return;
+        }
         const referralParams =
           typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
         const referralCode = referralParams?.get("a") || "";
@@ -276,7 +282,10 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
             : "saspay";
         const invoiceResponse = await fetch("/api/payment/invoices", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
           body: JSON.stringify({
             customerUid: user.uid,
             customerEmail,
@@ -312,18 +321,13 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
           `/api/payment/invoices/${invoiceData.invoice.paymentId}/test-confirm`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${accessToken}`,
+            },
             body: JSON.stringify({
-              amount: paymentAmount,
-              providerFee: 0,
-              referralCode,
-              referralProductId: offer.id,
-              customerUid: user.uid,
-              customerEmail,
-              productId: offer.id,
-              productName: offer.title,
-              companyId: offer.companyId,
-              currency: paymentCurrencyCode,
+              // La confirmation serveur utilise uniquement la facture
+              // enregistrée et l'utilisateur du token Supabase.
             }),
           },
         );
@@ -345,13 +349,6 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
           currency: confirmationData.invoice.currency,
           invoiceId: invoiceData.invoice.paymentId,
         });
-        await persistVerifiedMemberEntitlement({
-          memberUid: user.uid,
-          productId: offer.id,
-          companyId: offer.companyId,
-          invoiceId: invoiceData.invoice.paymentId,
-          verifiedAt: confirmationData.invoice.confirmedAt || new Date().toISOString(),
-        });
       } catch (err: any) {
         console.error("SASPay: confirmation ou activation de l'accès impossible:", err);
         setIsProcessing(false);
@@ -371,11 +368,21 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
       }
 
       try {
-        await persistFreeMemberEntitlement({
-          memberUid: user.uid,
-          productId: offer.id,
-          companyId: offer.companyId,
+        const { data: sessionData } = await supabase.auth.getSession();
+        const accessToken = sessionData.session?.access_token;
+        if (!accessToken) throw new Error("Votre session a expiré. Reconnectez-vous avant de continuer.");
+        const response = await fetch("/api/payment/entitlements/free", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
+          body: JSON.stringify({ offerId: offer.id }),
         });
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Impossible d’activer cette offre pour le moment.");
+        }
       } catch (error) {
         console.error("Free product entitlement could not be recorded:", error);
         setIsProcessing(false);

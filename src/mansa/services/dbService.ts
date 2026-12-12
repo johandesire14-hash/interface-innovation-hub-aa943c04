@@ -36,9 +36,7 @@ import {
   fetchCompanyOffersFromSupabase,
   upsertOfferToSupabase,
   deleteOfferFromSupabase,
-  claimFreeOfferRpc,
 } from "./supabaseOfferService";
-import { joinCommunityRpc } from "./supabaseCommunityService";
 import { fetchUserProfile, updateUserProfileInSupabase } from "./supabaseProfileService";
 
 export interface AccountPaymentMethodConfig {
@@ -462,36 +460,7 @@ export async function persistVerifiedMemberEntitlement(input: {
   invoiceId: string;
   verifiedAt?: string;
 }): Promise<void> {
-  if (!input.memberUid || !input.productId) return;
-  const verifiedAt = input.verifiedAt || new Date().toISOString();
-
-  // Supabase est la source de vérité principale de l'accès membre.
-  const { error: supabaseError } = await supabase.from("member_entitlements").upsert(
-    {
-      member_id: input.memberUid,
-      offer_id: input.productId,
-      status: "paid",
-      company_id: input.companyId,
-      invoice_id: input.invoiceId,
-      verified_at: verifiedAt,
-    },
-    { onConflict: "member_id,offer_id" },
-  );
-  if (!supabaseError) return;
-
-  // Compatibilité avec les installations qui disposent encore de Firebase.
-  if (db) {
-    await setDoc(
-      doc(db, "memberEntitlements", `${input.memberUid}_${input.productId}`),
-      { ...input, status: "paid", verifiedAt },
-      { merge: true },
-    );
-    return;
-  }
-
-  // Ne pas annuler une confirmation de paiement déjà validée si le schéma
-  // Supabase local n'a pas encore toutes les colonnes optionnelles.
-  console.warn("Droit membre Supabase non persisté dans cette installation:", supabaseError.message);
+  throw new Error("Les droits payés sont créés exclusivement par le serveur après vérification SASPay.");
 }
 
 export async function persistFreeMemberEntitlement(input: {
@@ -504,8 +473,21 @@ export async function persistFreeMemberEntitlement(input: {
   if (!input.companyId) throw new Error("La communauté de cette offre est introuvable.");
   if (!input.productId) throw new Error("L’identifiant de l’offre gratuite est manquant.");
 
-  await joinCommunityRpc(input.companyId);
-  await claimFreeOfferRpc(input.productId);
+  const { data } = await supabase.auth.getSession();
+  const accessToken = data.session?.access_token;
+  if (!accessToken) throw new Error("Connectez-vous à votre compte Mansa avant de continuer.");
+  const response = await fetch("/api/payment/entitlements/free", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify({ offerId: input.productId }),
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result?.success) {
+    throw new Error(result?.error || "Impossible d’activer cette offre pour le moment. Réessayez.");
+  }
 }
 
 export async function loadVerifiedMemberContent(

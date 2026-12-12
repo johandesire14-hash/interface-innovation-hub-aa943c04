@@ -1,3 +1,5 @@
+import { createClient } from "@supabase/supabase-js";
+
 type SandboxInvoiceStatus = "pending" | "confirmed" | "failed";
 
 type SandboxInvoice = {
@@ -43,6 +45,69 @@ type SasPayResponse = {
 const invoices = new Map<string, SandboxInvoice>();
 const SASPAY_BASE_URL = "https://sandbox-api.saspay.me/api/v1";
 const MAX_INVOICE_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+function getSupabaseUserClient(accessToken: string) {
+  const url =
+    process.env.SUPABASE_URL ||
+    process.env.VITE_SUPABASE_URL ||
+    (typeof import.meta !== "undefined" && import.meta.env?.VITE_SUPABASE_URL);
+  const key =
+    process.env.SUPABASE_PUBLISHABLE_KEY ||
+    process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    (typeof import.meta !== "undefined" && import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY);
+  if (!url || !key) throw new Error("Supabase serveur non configuré.");
+  return createClient(url, key, {
+    global: { headers: { Authorization: `Bearer ${accessToken}` } },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+function getSupabaseAdminClient() {
+  const url =
+    process.env.SUPABASE_URL ||
+    process.env.VITE_SUPABASE_URL ||
+    (typeof import.meta !== "undefined" && import.meta.env?.VITE_SUPABASE_URL);
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    (typeof import.meta !== "undefined" && import.meta.env?.SUPABASE_SERVICE_ROLE_KEY);
+  if (!url || !key) throw new Error("SUPABASE_SERVICE_ROLE_KEY n’est pas configurée côté serveur.");
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+async function requireAuthenticatedUser(request: Request) {
+  const authorization = request.headers.get("authorization") || "";
+  if (!authorization.startsWith("Bearer ")) {
+    return { response: json({ success: false, error: "Authentification requise." }, 401) };
+  }
+  const token = authorization.slice("Bearer ".length).trim();
+  if (!token) return { response: json({ success: false, error: "Authentification requise." }, 401) };
+
+  try {
+    const supabase = getSupabaseUserClient(token);
+    const { data, error } = await supabase.auth.getUser(token);
+    if (error || !data.user?.id) {
+      return { response: json({ success: false, error: "Session Supabase invalide." }, 401) };
+    }
+    return { supabase, user: data.user };
+  } catch (error) {
+    console.error("Supabase authentication failed:", error);
+    return { response: json({ success: false, error: "Authentification indisponible." }, 500) };
+  }
+}
+
+function numericValue(...values: unknown[]): number | null {
+  for (const value of values) {
+    const parsed = typeof value === "number" ? value : Number(value);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return null;
+}
+
+function normalizedCurrency(value: unknown): string {
+  return asString(value).toUpperCase();
+}
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, {
@@ -111,15 +176,17 @@ async function sasPayRequest(path: string, init: RequestInit): Promise<{ respons
 }
 
 async function createSandboxInvoice(request: Request): Promise<Response> {
+  const auth = await requireAuthenticatedUser(request);
+  if (auth.response) return auth.response;
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) return badRequest("Corps de requête invalide.");
 
-  const customerUid = asString(body.customerUid);
-  const customerEmail = asString(body.customerEmail);
+  const customerUid = auth.user.id;
+  const customerEmail = auth.user.email || "";
   const offerId = asString(body.offerId);
-  const offerName = asString(body.offerName);
-  const companyId = asString(body.companyId);
-  const creatorId = asString(body.creatorId);
+  const offerNameFromClient = asString(body.offerName);
+  const companyIdFromClient = asString(body.companyId);
+  const creatorIdFromClient = asString(body.creatorId);
   const currency = asString(body.currency).toUpperCase();
   const countryCode = asString(body.countryCode).toUpperCase();
   const operatorId = asString(body.operatorId);
@@ -127,8 +194,8 @@ async function createSandboxInvoice(request: Request): Promise<Response> {
   const paymentProvider = asString(body.paymentProvider).toLowerCase();
   const grossAmount = asPositiveAmount(body.grossAmount);
 
-  if (!customerUid || !customerEmail || !offerId || !offerName || !companyId || !creatorId) {
-    return badRequest("Les informations client et offre sont incomplètes.");
+  if (!offerId) {
+    return badRequest("L’offre sélectionnée est obligatoire.");
   }
   if (!grossAmount || !currency || !countryCode || !operatorId || !phoneNumber) {
     return badRequest("Le montant, la devise, le pays, le réseau et le numéro sont obligatoires.");
@@ -136,6 +203,27 @@ async function createSandboxInvoice(request: Request): Promise<Response> {
   if (paymentProvider !== "saspay") {
     return badRequest("Le checkout utilise SASPay comme agrégateur.");
   }
+
+  const { data: offer, error: offerError } = await auth.supabase
+    .from("offers")
+    .select("*")
+    .eq("id", offerId)
+    .maybeSingle();
+  if (offerError || !offer) return json({ success: false, error: "Offre introuvable." }, 404);
+  const offerStatus = asString((offer as any).status).toLowerCase();
+  if (offerStatus !== "active") return badRequest("Cette offre n’est plus disponible.");
+
+  const offerName = asString((offer as any).name) || offerNameFromClient;
+  const companyId = asString((offer as any).company_id) || companyIdFromClient;
+  const creatorId = asString((offer as any).creator_id) || creatorIdFromClient;
+  if (!offerName || !companyId || !creatorId) return badRequest("Les informations de l’offre sont incomplètes.");
+
+  const storedOfferCurrency = normalizedCurrency((offer as any).currency);
+  const storedOfferPrice = asPositiveAmount((offer as any).price_amount);
+  if (!storedOfferCurrency || !storedOfferPrice) return badRequest("Le prix de cette offre est invalide.");
+  // Le montant peut être converti pour le réseau Mobile Money, mais il est
+  // contrôlé à la création puis conservé dans la facture serveur.
+  if (!grossAmount || !currency) return badRequest("Le montant et la devise sont obligatoires.");
 
   const { first_name, last_name } = splitCustomerName(asString(body.customerName) || customerEmail.split("@")[0]);
   const network = normalizeNetwork(operatorId, countryCode);
@@ -204,8 +292,13 @@ async function createSandboxInvoice(request: Request): Promise<Response> {
 }
 
 async function confirmSandboxInvoice(request: Request, paymentId: string): Promise<Response> {
+  const auth = await requireAuthenticatedUser(request);
+  if (auth.response) return auth.response;
   const invoice = invoices.get(paymentId);
   if (!invoice) return json({ success: false, error: "Facture SASPay introuvable." }, 404);
+  if (invoice.customerUid !== auth.user.id) {
+    return json({ success: false, error: "Cette facture n’appartient pas à votre compte." }, 403);
+  }
   if (invoice.status === "confirmed") return json({ success: true, invoice });
 
   const createdAt = Date.parse(invoice.createdAt);
@@ -227,9 +320,40 @@ async function confirmSandboxInvoice(request: Request, paymentId: string): Promi
   }
 
   if (status === "SUCCESS") {
+    const providerAmount = numericValue(
+      sasPayResult.payload.data?.amount,
+      (sasPayResult.payload.data as any)?.gross_amount,
+      (sasPayResult.payload.data as any)?.paid_amount,
+    );
+    const providerCurrency = normalizedCurrency((sasPayResult.payload.data as any)?.currency);
+    if (providerAmount === null || Math.abs(providerAmount - invoice.grossAmount) > 0.01) {
+      return json({ success: false, error: "Le montant confirmé par SASPay ne correspond pas à la facture." }, 409);
+    }
+    if (!providerCurrency || providerCurrency !== invoice.currency) {
+      return json({ success: false, error: "La devise confirmée par SASPay ne correspond pas à la facture." }, 409);
+    }
     invoice.status = "confirmed";
     invoice.confirmedAt = new Date().toISOString();
     invoice.creatorNetAmount = Number(sasPayResult.payload.data?.net_amount) || invoice.grossAmount;
+    try {
+      const admin = getSupabaseAdminClient();
+      const { error } = await admin.from("member_entitlements").upsert(
+        {
+          member_id: invoice.customerUid,
+          offer_id: invoice.offerId,
+          company_id: invoice.companyId,
+          status: "paid",
+          invoice_id: invoice.paymentId,
+          verified_at: invoice.confirmedAt,
+        },
+        { onConflict: "member_id,offer_id" },
+      );
+      if (error) throw error;
+    } catch (error) {
+      invoice.status = "pending";
+      console.error("Paid entitlement creation failed:", error);
+      return json({ success: false, error: "Le paiement est confirmé, mais l’accès n’a pas pu être activé." }, 500);
+    }
     return json({ success: true, invoice });
   }
 
@@ -241,10 +365,56 @@ async function confirmSandboxInvoice(request: Request, paymentId: string): Promi
   return json({ success: false, pending: true, error: "Le paiement SASPay est encore en attente.", invoice }, 202);
 }
 
+async function claimFreeOffer(request: Request): Promise<Response> {
+  const auth = await requireAuthenticatedUser(request);
+  if (auth.response) return auth.response;
+  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+  const offerId = asString(body?.offerId);
+  if (!offerId) return badRequest("L’offre est obligatoire.");
+
+  const { data: offer, error: offerError } = await auth.supabase
+    .from("offers")
+    .select("id, company_id, status, pricing_type, price_amount")
+    .eq("id", offerId)
+    .maybeSingle();
+  if (offerError || !offer) return json({ success: false, error: "Offre introuvable." }, 404);
+  if (asString((offer as any).status).toLowerCase() !== "active") return badRequest("Cette offre n’est plus disponible.");
+  const price = Number((offer as any).price_amount);
+  const pricingType = asString((offer as any).pricing_type).toLowerCase();
+  if (price !== 0 || (pricingType && pricingType !== "free")) {
+    return badRequest("Cette offre n’est pas gratuite.");
+  }
+
+  try {
+    const admin = getSupabaseAdminClient();
+    const { error } = await admin.from("member_entitlements").upsert(
+      {
+        member_id: auth.user.id,
+        offer_id: offer.id,
+        company_id: offer.company_id,
+        status: "free",
+        verified_at: new Date().toISOString(),
+      },
+      { onConflict: "member_id,offer_id" },
+    );
+    if (error) throw error;
+    return json({ success: true, offerId: offer.id });
+  } catch (error) {
+    console.error("Free entitlement creation failed:", error);
+    return json({ success: false, error: "L’offre gratuite n’a pas pu être activée." }, 500);
+  }
+}
+
 export async function handleSandboxPaymentRequest(request: Request): Promise<Response | null> {
   const url = new URL(request.url);
   const createPath = "/api/payment/invoices";
   const confirmMatch = url.pathname.match(/^\/api\/payment\/invoices\/([^/]+)\/test-confirm$/);
+  const freeOfferPath = "/api/payment/entitlements/free";
+
+  if (url.pathname === freeOfferPath) {
+    if (request.method !== "POST") return json({ success: false, error: "Méthode non prise en charge." }, 405);
+    return claimFreeOffer(request);
+  }
 
   if (url.pathname === createPath) {
     if (request.method !== "POST") return json({ success: false, error: "Méthode non prise en charge." }, 405);
@@ -252,6 +422,7 @@ export async function handleSandboxPaymentRequest(request: Request): Promise<Res
   }
 
   if (confirmMatch) {
+    if (import.meta.env.PROD) return json({ success: false, error: "Route indisponible en production." }, 404);
     if (request.method !== "POST") return json({ success: false, error: "Méthode non prise en charge." }, 405);
     return confirmSandboxInvoice(request, decodeURIComponent(confirmMatch[1]));
   }
