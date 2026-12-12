@@ -1119,6 +1119,74 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string>("personnel");
   const [isCompanyOnboardingOpen, setIsCompanyOnboardingOpen] = useState(false);
 
+  useEffect(() => {
+    if (authLoading || !user?.uid || typeof window === "undefined") return;
+    let pendingPayment: {
+      paymentId?: string;
+      confirmationToken?: string;
+      customerUid?: string;
+      companyId?: string;
+    } | null = null;
+    try {
+      pendingPayment = JSON.parse(
+        window.sessionStorage.getItem("mansa_pending_saspay_payment") || "null",
+      );
+    } catch {
+      window.sessionStorage.removeItem("mansa_pending_saspay_payment");
+    }
+    if (
+      !pendingPayment?.paymentId ||
+      !pendingPayment.confirmationToken ||
+      pendingPayment.customerUid !== user.uid
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+    const resumePayment = async () => {
+      const { data } = await supabase.auth.getSession();
+      const accessToken = data.session?.access_token;
+      if (!accessToken) return;
+
+      for (let attempt = 0; attempt < 40 && !cancelled; attempt += 1) {
+        const response = await fetch(
+          `/api/payment/invoices/${encodeURIComponent(pendingPayment!.paymentId!)}/confirm`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({ confirmationToken: pendingPayment!.confirmationToken }),
+          },
+        );
+        const result = await response.json().catch(() => ({}));
+        if (response.ok && result.success) {
+          window.sessionStorage.removeItem("mansa_pending_saspay_payment");
+          await refreshMemberAccess();
+          if (!cancelled && pendingPayment?.companyId) {
+            setActiveWorkspaceId(pendingPayment.companyId);
+            setActiveNav("communaute");
+          }
+          return;
+        }
+        if (result.pending || response.status === 202 || response.status >= 500) {
+          await new Promise((resolve) => setTimeout(resolve, 3000));
+          continue;
+        }
+        window.sessionStorage.removeItem("mansa_pending_saspay_payment");
+        return;
+      }
+    };
+
+    void resumePayment().catch((error) =>
+      console.error("La confirmation du paiement après retour a échoué:", error),
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [authLoading, refreshMemberAccess, user?.uid]);
+
   const activeCompany = companies.find((c) => c.id === activeWorkspaceId) || null;
   const isCreatorCompanySelected = Boolean(activeCompany);
 

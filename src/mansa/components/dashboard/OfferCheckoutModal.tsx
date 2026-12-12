@@ -51,6 +51,8 @@ import { persistCustomerPurchase } from "./CustomerPurchasesView";
 
 export type { CreatorPlatformOffer };
 
+const PENDING_SASPAY_PAYMENT_KEY = "mansa_pending_saspay_payment";
+
 interface OfferCheckoutModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -245,6 +247,34 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
   const isPayButtonDisabled =
     isProcessing || (offer.pricingType === "paid" && !isCompanyOwner && !isMobileMoneyValid);
 
+  const waitForSasPayConfirmation = async (
+    paymentId: string,
+    confirmationToken: string,
+    accessToken: string,
+  ) => {
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      const response = await fetch(
+        `/api/payment/invoices/${encodeURIComponent(paymentId)}/confirm`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
+          body: JSON.stringify({ confirmationToken }),
+        },
+      );
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.success) return result;
+      if (result.pending || response.status === 202 || response.status >= 500) {
+        await new Promise((resolve) => setTimeout(resolve, 3000));
+        continue;
+      }
+      throw new Error(result.error || "Le paiement n’a pas pu être confirmé.");
+    }
+    throw new Error("La confirmation prend plus de temps que prévu. Revenez dans votre espace dans quelques instants.");
+  };
+
   const handleProcessPayment = async () => {
     setPaymentError(null);
     setIsProcessing(true);
@@ -275,11 +305,6 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
         const referralParams =
           typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
         const referralCode = referralParams?.get("a") || "";
-        const paymentProvider =
-          paymentMethod === "mobile_money" &&
-          mobileMoneyValidation?.operatorId.toLowerCase().includes("wave")
-            ? "wave"
-            : "saspay";
         const invoiceResponse = await fetch("/api/payment/invoices", {
           method: "POST",
           headers: {
@@ -296,10 +321,11 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
             creatorId: offer.creatorId || offer.companyId,
             grossAmount: paymentAmount,
             currency: paymentCurrencyCode,
-            paymentProvider,
+            paymentProvider: "saspay",
             operatorId: mobileMoneyValidation?.operatorId,
             countryCode: mobileMoneyValidation?.countryCode,
             phoneNumber: mobileMoneyValidation?.normalizedNumber,
+            returnUrl: `${window.location.origin}${window.location.pathname}${window.location.search}`,
             referralCode: referralCode || undefined,
             referralProductId: offer.id,
             expiresAt: new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString(),
@@ -315,40 +341,44 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
           return;
         }
 
-        // Mode test : simule uniquement la confirmation du prestataire.
-        // En production, cette étape sera remplacée par le webhook Wave/SasaPay.
-        const confirmationResponse = await fetch(
-          `/api/payment/invoices/${invoiceData.invoice.paymentId}/test-confirm`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${accessToken}`,
-            },
-            body: JSON.stringify({
-              // La confirmation serveur utilise uniquement la facture
-              // enregistrée et l'utilisateur du token Supabase.
-            }),
-          },
-        );
-        const confirmationData = await confirmationResponse.json();
-        if (!confirmationResponse.ok || !confirmationData.success) {
-          setIsProcessing(false);
-          setPaymentError(
-            confirmationData.error ||
-              "Le paiement est en attente de confirmation. Vérifiez votre historique dans quelques instants.",
-          );
+        const paymentId = invoiceData.invoice?.paymentId;
+        const confirmationToken = invoiceData.confirmationToken;
+        if (!paymentId || !confirmationToken) {
+          throw new Error("La confirmation du paiement n’a pas pu être préparée. Réessayez.");
+        }
+
+        const pendingPayment = JSON.stringify({
+          paymentId,
+          confirmationToken,
+          customerUid: user.uid,
+          companyId: offer.companyId,
+        });
+        window.sessionStorage.setItem(PENDING_SASPAY_PAYMENT_KEY, pendingPayment);
+
+        if (invoiceData.invoice.checkoutUrl) {
+          window.location.assign(invoiceData.invoice.checkoutUrl);
           return;
         }
-        await recordConfirmedSale({
-          creatorId: offer.creatorId || offer.companyId,
-          amount: confirmationData.invoice.creatorNetAmount,
-          grossAmount: confirmationData.invoice.grossAmount,
-          providerFee: confirmationData.invoice.providerFee,
-          platformFee: confirmationData.invoice.platformFee,
-          currency: confirmationData.invoice.currency,
-          invoiceId: invoiceData.invoice.paymentId,
-        });
+
+        const confirmationData = await waitForSasPayConfirmation(
+          paymentId,
+          confirmationToken,
+          accessToken,
+        );
+        window.sessionStorage.removeItem(PENDING_SASPAY_PAYMENT_KEY);
+        try {
+          await recordConfirmedSale({
+            creatorId: offer.creatorId || offer.companyId,
+            amount: confirmationData.invoice.creatorNetAmount,
+            grossAmount: confirmationData.invoice.grossAmount,
+            providerFee: confirmationData.invoice.providerFee,
+            platformFee: confirmationData.invoice.platformFee,
+            currency: confirmationData.invoice.currency,
+            invoiceId: invoiceData.invoice.paymentId,
+          });
+        } catch (ledgerError) {
+          console.error("Paiement confirmé, mais le registre des ventes n’a pas pu être mis à jour:", ledgerError);
+        }
       } catch (err: any) {
         console.error("SASPay: confirmation ou activation de l'accès impossible:", err);
         setIsProcessing(false);

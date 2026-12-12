@@ -3,12 +3,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OfferCheckoutModal } from "@/mansa/components/dashboard/OfferCheckoutModal";
 import { prepareTemporaryFreeCheckoutOffer } from "@/mansa/utils/temporaryFreeAccess";
 import type { CreatorPlatformOffer } from "@/mansa/types";
-import { persistFreeMemberEntitlement } from "@/mansa/services/dbService";
+import { supabase } from "@/mansa/services/supabase";
 
 vi.mock("@/mansa/services/dbService", () => ({
   createRealTransaction: vi.fn().mockResolvedValue(undefined),
   persistFreeMemberEntitlement: vi.fn().mockResolvedValue(undefined),
   persistVerifiedMemberEntitlement: vi.fn().mockResolvedValue(undefined),
+}));
+
+vi.mock("@/mansa/services/creatorPayoutLedger", () => ({
+  recordConfirmedSale: vi.fn().mockResolvedValue(undefined),
 }));
 
 const paidOffer: CreatorPlatformOffer = {
@@ -42,10 +46,16 @@ const euroOffer: CreatorPlatformOffer = {
 describe("temporary free checkout", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    const sessionResult = {
+      data: { session: { access_token: "test-session-token" } },
+      error: null,
+    } as unknown as Awaited<ReturnType<typeof supabase.auth.getSession>>;
+    vi.spyOn(supabase.auth, "getSession").mockResolvedValue(sessionResult);
   });
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
   it("lets a customer pay a euro-priced offer in the local Mobile Money currency", async () => {
@@ -53,9 +63,25 @@ describe("temporary free checkout", () => {
       .fn()
       .mockResolvedValueOnce({
         ok: true,
-        json: async () => ({ success: true, invoice: { paymentId: "test-invoice" } }),
+        json: async () => ({
+          success: true,
+          invoice: { paymentId: "test-invoice" },
+          confirmationToken: "signed-test-receipt",
+        }),
       })
-      .mockResolvedValueOnce({ ok: false, json: async () => ({ success: false }) });
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          success: true,
+          invoice: {
+            creatorNetAmount: 100,
+            grossAmount: 100,
+            providerFee: 0,
+            platformFee: 0,
+            currency: "XAF",
+          },
+        }),
+      });
     vi.stubGlobal("fetch", fetchMock);
 
     render(
@@ -76,7 +102,9 @@ describe("temporary free checkout", () => {
     expect(screen.queryByText(/Disponible pour \+242/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Format attendu|Saisie sans indicatif/)).not.toBeInTheDocument();
     expect(
-      screen.queryByText(/Numéro valide|Numéro conforme|Numéro incompatible|Longueur de numéro incorrecte/),
+      screen.queryByText(
+        /Numéro valide|Numéro conforme|Numéro incompatible|Longueur de numéro incorrecte/,
+      ),
     ).not.toBeInTheDocument();
 
     await waitFor(() => {
@@ -94,6 +122,11 @@ describe("temporary free checkout", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     const invoicePayload = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(invoicePayload).toMatchObject({ grossAmount: 6576, currency: "XAF" });
+    expect(fetchMock.mock.calls[0][1].body).toContain('"paymentProvider":"saspay"');
+    expect(fetchMock.mock.calls[1][0]).toBe("/api/payment/invoices/test-invoice/confirm");
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
+      confirmationToken: "signed-test-receipt",
+    });
   });
 
   it("converts an offer to zero cost for a non-manager, without mutating its source", () => {
@@ -114,6 +147,11 @@ describe("temporary free checkout", () => {
   it("completes the free checkout and grants the offer without a payment step", async () => {
     const onPaymentSuccess = vi.fn();
     const checkoutOffer = prepareTemporaryFreeCheckoutOffer(paidOffer, false, true);
+    const fetchMock = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ success: true, offerId: checkoutOffer.id }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
 
     render(
       <OfferCheckoutModal
@@ -136,6 +174,10 @@ describe("temporary free checkout", () => {
     expect(
       screen.getByText("Votre accès à Accès Club VIP Scalping est maintenant disponible."),
     ).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/payment/entitlements/free",
+      expect.objectContaining({ method: "POST" }),
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "Accéder à l'entreprise" }));
     expect(onPaymentSuccess).toHaveBeenCalledWith(
@@ -151,6 +193,11 @@ describe("temporary free checkout", () => {
 
   it("joins a genuinely free product and grants its associated applications", async () => {
     const onPaymentSuccess = vi.fn();
+    const fetchMock = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ success: true, offerId: freeOffer.id }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
 
     render(
       <OfferCheckoutModal
@@ -182,7 +229,11 @@ describe("temporary free checkout", () => {
   it("shows a safe persistence error without exposing Supabase details", async () => {
     const supabaseError = "Impossible d'obtenir cette offre gratuite : Offre non réclamable";
     const safeError = "Impossible d’activer cette offre pour le moment. Réessayez.";
-    vi.mocked(persistFreeMemberEntitlement).mockRejectedValueOnce(new Error(supabaseError));
+    const fetchMock = vi.fn().mockResolvedValueOnce({
+      ok: false,
+      json: async () => ({ success: false, error: supabaseError }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
 
     render(
       <OfferCheckoutModal

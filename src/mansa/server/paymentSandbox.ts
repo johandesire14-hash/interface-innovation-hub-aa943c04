@@ -1,8 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
+import {
+  convertBetweenCurrencies,
+  SUPPORTED_CURRENCIES,
+  type CurrencyCode,
+} from "../utils/currency";
 
-type SandboxInvoiceStatus = "pending" | "confirmed" | "failed";
+type PaymentStatus = "pending" | "confirmed" | "failed";
 
-type SandboxInvoice = {
+type PaymentInvoice = {
   paymentId: string;
   customerUid: string;
   customerEmail: string;
@@ -19,7 +24,7 @@ type SandboxInvoice = {
   phoneNumber?: string;
   referralCode?: string;
   referralProductId?: string;
-  status: SandboxInvoiceStatus;
+  status: PaymentStatus;
   providerFee: number;
   platformFee: number;
   creatorNetAmount: number;
@@ -29,22 +34,105 @@ type SandboxInvoice = {
   confirmedAt?: string;
 };
 
+type SasPayTransaction = {
+  id?: string;
+  status?: string;
+  checkout_url?: string;
+  net_amount?: string | number;
+  requested_amount?: string | number;
+  amount?: string | number;
+  currency?: string;
+  message?: string;
+};
+
 type SasPayResponse = {
   success?: boolean;
-  data?: {
-    id?: string;
-    status?: string;
-    checkout_url?: string;
-    net_amount?: string | number;
-    message?: string;
-  };
+  data?: SasPayTransaction;
+  id?: string;
+  status?: string;
+  checkout_url?: string;
+  net_amount?: string | number;
+  requested_amount?: string | number;
+  amount?: string | number;
+  currency?: string;
+  message?: string;
   error?: { message?: string; code?: string } | Record<string, unknown>;
   code?: number;
 };
 
-const invoices = new Map<string, SandboxInvoice>();
-const SASPAY_BASE_URL = "https://sandbox-api.saspay.me/api/v1";
 const MAX_INVOICE_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+type SignedPaymentReceipt = Pick<
+  PaymentInvoice,
+  | "paymentId"
+  | "customerUid"
+  | "offerId"
+  | "offerName"
+  | "offerType"
+  | "companyId"
+  | "creatorId"
+  | "grossAmount"
+  | "currency"
+  | "createdAt"
+  | "expiresAt"
+>;
+
+const encodeBase64Url = (bytes: Uint8Array): string => {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+};
+
+const decodeBase64Url = (value: string): Uint8Array<ArrayBuffer> => {
+  const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
+  const binary = atob(base64 + "=".repeat((4 - (base64.length % 4)) % 4));
+  const bytes = new Uint8Array(new ArrayBuffer(binary.length));
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  return bytes;
+};
+
+async function getReceiptSigningKey(usage: KeyUsage[]): Promise<CryptoKey> {
+  const secret = getSasPayApiKey();
+  if (!secret) throw new Error("SASPAY_API_KEY n’est pas configurée côté serveur.");
+  return crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    usage,
+  );
+}
+
+async function signPaymentReceipt(receipt: SignedPaymentReceipt): Promise<string> {
+  const encodedPayload = encodeBase64Url(new TextEncoder().encode(JSON.stringify(receipt)));
+  const signingKey = await getReceiptSigningKey(["sign"]);
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    signingKey,
+    new TextEncoder().encode(encodedPayload),
+  );
+  return `${encodedPayload}.${encodeBase64Url(new Uint8Array(signature))}`;
+}
+
+async function verifyPaymentReceipt(token: string): Promise<SignedPaymentReceipt | null> {
+  const [encodedPayload, encodedSignature, ...extra] = token.split(".");
+  if (!encodedPayload || !encodedSignature || extra.length > 0) return null;
+  try {
+    const signingKey = await getReceiptSigningKey(["verify"]);
+    const isValid = await crypto.subtle.verify(
+      "HMAC",
+      signingKey,
+      decodeBase64Url(encodedSignature),
+      new TextEncoder().encode(encodedPayload),
+    );
+    if (!isValid) return null;
+    return JSON.parse(new TextDecoder().decode(decodeBase64Url(encodedPayload))) as SignedPaymentReceipt;
+  } catch {
+    return null;
+  }
+}
 
 function getSupabaseUserClient(accessToken: string) {
   const url =
@@ -132,6 +220,18 @@ function getSasPayApiKey(): string {
   ).trim();
 }
 
+function getSasPayBaseUrl(apiKey: string): string {
+  const isLiveKey = apiKey.startsWith("sk_live_");
+  const isTestKey = apiKey.startsWith("sk_test_");
+  if (import.meta.env.PROD && !isLiveKey) {
+    throw new Error("La clé SASPay de production doit être configurée côté serveur.");
+  }
+  if (!import.meta.env.PROD && !isTestKey) {
+    throw new Error("Utilisez une clé SASPay de test pour les essais.");
+  }
+  return isLiveKey ? "https://api.saspay.me/api/v1" : "https://sandbox-api.saspay.me/api/v1";
+}
+
 function sasPayErrorMessage(payload: SasPayResponse): string {
   if (payload.error && typeof payload.error.message === "string") return payload.error.message;
   if (payload.error && typeof payload.error === "object") {
@@ -163,7 +263,7 @@ async function sasPayRequest(path: string, init: RequestInit): Promise<{ respons
   const key = getSasPayApiKey();
   if (!key) throw new Error("SASPAY_API_KEY n’est pas configurée côté serveur.");
 
-  const response = await fetch(`${SASPAY_BASE_URL}${path}`, {
+  const response = await fetch(`${getSasPayBaseUrl(key)}${path}`, {
     ...init,
     headers: {
       Authorization: `Bearer ${key}`,
@@ -175,7 +275,7 @@ async function sasPayRequest(path: string, init: RequestInit): Promise<{ respons
   return { response, payload };
 }
 
-async function createSandboxInvoice(request: Request): Promise<Response> {
+async function createPaymentInvoice(request: Request): Promise<Response> {
   const auth = await requireAuthenticatedUser(request);
   if (auth.response) return auth.response;
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
@@ -191,8 +291,8 @@ async function createSandboxInvoice(request: Request): Promise<Response> {
   const countryCode = asString(body.countryCode).toUpperCase();
   const operatorId = asString(body.operatorId);
   const phoneNumber = asString(body.phoneNumber);
-  const paymentProvider = asString(body.paymentProvider).toLowerCase();
   const grossAmount = asPositiveAmount(body.grossAmount);
+  const returnUrl = asString(body.returnUrl);
 
   if (!offerId) {
     return badRequest("L’offre sélectionnée est obligatoire.");
@@ -200,8 +300,13 @@ async function createSandboxInvoice(request: Request): Promise<Response> {
   if (!grossAmount || !currency || !countryCode || !operatorId || !phoneNumber) {
     return badRequest("Le montant, la devise, le pays, le réseau et le numéro sont obligatoires.");
   }
-  if (paymentProvider !== "saspay") {
-    return badRequest("Le checkout utilise SASPay comme agrégateur.");
+  if (!returnUrl) return badRequest("L’adresse de retour après le paiement est manquante.");
+  try {
+    const submittedOrigin = new URL(returnUrl).origin;
+    const allowedOrigin = request.headers.get("origin") || new URL(request.url).origin;
+    if (submittedOrigin !== allowedOrigin) return badRequest("L’adresse de retour est invalide.");
+  } catch {
+    return badRequest("L’adresse de retour est invalide.");
   }
 
   const { data: offer, error: offerError } = await auth.supabase
@@ -221,9 +326,25 @@ async function createSandboxInvoice(request: Request): Promise<Response> {
   const storedOfferCurrency = normalizedCurrency((offer as any).currency);
   const storedOfferPrice = asPositiveAmount((offer as any).price_amount);
   if (!storedOfferCurrency || !storedOfferPrice) return badRequest("Le prix de cette offre est invalide.");
-  // Le montant peut être converti pour le réseau Mobile Money, mais il est
-  // contrôlé à la création puis conservé dans la facture serveur.
-  if (!grossAmount || !currency) return badRequest("Le montant et la devise sont obligatoires.");
+  const paymentCurrency = SUPPORTED_CURRENCIES[currency as CurrencyCode];
+  if (!paymentCurrency || !SUPPORTED_CURRENCIES[storedOfferCurrency as CurrencyCode]) {
+    return badRequest("La devise choisie n’est pas prise en charge.");
+  }
+  // Le checkout propose le prix de base et, selon l’offre, un tarif annuel réduit.
+  // Ces deux montants sont recalculés ici à partir du prix enregistré, jamais du navigateur.
+  const expectedAmounts = [storedOfferPrice, storedOfferPrice * 12 * 0.8].map((price) => {
+    const converted = convertBetweenCurrencies(
+      price,
+      storedOfferCurrency as CurrencyCode,
+      currency as CurrencyCode,
+    );
+    return paymentCurrency.decimals === 0
+      ? Math.round(converted)
+      : Number(converted.toFixed(paymentCurrency.decimals));
+  });
+  if (!expectedAmounts.some((expected) => Math.abs(grossAmount - expected) <= 0.01)) {
+    return badRequest("Le montant ne correspond pas au prix enregistré de cette offre.");
+  }
 
   const { first_name, last_name } = splitCustomerName(asString(body.customerName) || customerEmail.split("@")[0]);
   const network = normalizeNetwork(operatorId, countryCode);
@@ -240,6 +361,8 @@ async function createSandboxInvoice(request: Request): Promise<Response> {
         country: countryCode,
         network,
         description: offerName,
+        return_url: returnUrl,
+        metadata: { mansa_customer_uid: customerUid, mansa_offer_id: offerId },
         customer: {
           email: customerEmail,
           first_name,
@@ -249,18 +372,23 @@ async function createSandboxInvoice(request: Request): Promise<Response> {
       }),
     });
   } catch (error) {
-    console.error("SASPay sandbox request failed:", error);
+    console.error("SASPay payment request failed:", error);
     return json({ success: false, error: "SASPay est momentanément indisponible." }, 502);
   }
 
-  const sasPayData = sasPayResult.payload.data;
-  if (!sasPayResult.response.ok || !sasPayResult.payload.success || !sasPayData?.id) {
-    console.error("SASPay sandbox rejected payment:", sasPayResult.payload);
+  const sasPayData = sasPayResult.payload.data || sasPayResult.payload;
+  if (
+    !sasPayResult.response.ok ||
+    sasPayResult.payload.success === false ||
+    !sasPayData.id
+  ) {
+    console.error("SASPay rejected payment:", sasPayResult.payload);
     return json({ success: false, error: sasPayErrorMessage(sasPayResult.payload) }, sasPayResult.response.status || 502);
   }
 
   const now = new Date().toISOString();
-  const invoice: SandboxInvoice = {
+  const expiry = new Date(Date.now() + MAX_INVOICE_AGE_MS).toISOString();
+  const invoice: PaymentInvoice = {
     paymentId: sasPayData.id,
     customerUid,
     customerEmail,
@@ -271,38 +399,51 @@ async function createSandboxInvoice(request: Request): Promise<Response> {
     creatorId,
     grossAmount,
     currency,
-    paymentProvider,
+    paymentProvider: "saspay",
     operatorId,
     countryCode,
     phoneNumber,
     referralCode: asString(body.referralCode) || undefined,
     referralProductId: asString(body.referralProductId) || undefined,
-    status: sasPayData.status === "SUCCESS" ? "confirmed" : "pending",
+    status: sasPayData.status?.toUpperCase() === "SUCCESS" ? "confirmed" : "pending",
     providerFee: 0,
     platformFee: 0,
     creatorNetAmount: Number(sasPayData.net_amount) || grossAmount,
     checkoutUrl: sasPayData.checkout_url || undefined,
     createdAt: now,
-    expiresAt: asString(body.expiresAt) || undefined,
-    ...(sasPayData.status === "SUCCESS" ? { confirmedAt: now } : {}),
+    expiresAt: expiry,
+    ...(sasPayData.status?.toUpperCase() === "SUCCESS" ? { confirmedAt: now } : {}),
   };
-  invoices.set(invoice.paymentId, invoice);
+  const confirmationToken = await signPaymentReceipt({
+    paymentId: invoice.paymentId,
+    customerUid: invoice.customerUid,
+    offerId: invoice.offerId,
+    offerName: invoice.offerName,
+    offerType: invoice.offerType,
+    companyId: invoice.companyId,
+    creatorId: invoice.creatorId,
+    grossAmount: invoice.grossAmount,
+    currency: invoice.currency,
+    createdAt: invoice.createdAt,
+    expiresAt: invoice.expiresAt,
+  });
 
-  return json({ success: true, invoice });
+  return json({ success: true, invoice, confirmationToken });
 }
 
-async function confirmSandboxInvoice(request: Request, paymentId: string): Promise<Response> {
+async function confirmPaymentInvoice(request: Request, paymentId: string): Promise<Response> {
   const auth = await requireAuthenticatedUser(request);
   if (auth.response) return auth.response;
-  const invoice = invoices.get(paymentId);
-  if (!invoice) return json({ success: false, error: "Facture SASPay introuvable." }, 404);
-  if (invoice.customerUid !== auth.user.id) {
+  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+  const receipt = await verifyPaymentReceipt(asString(body?.confirmationToken));
+  if (!receipt || receipt.paymentId !== paymentId) {
+    return json({ success: false, error: "La confirmation du paiement n’est pas valide." }, 403);
+  }
+  if (receipt.customerUid !== auth.user.id) {
     return json({ success: false, error: "Cette facture n’appartient pas à votre compte." }, 403);
   }
-  if (invoice.status === "confirmed") return json({ success: true, invoice });
-
-  const createdAt = Date.parse(invoice.createdAt);
-  if (!Number.isFinite(createdAt) || Date.now() - createdAt > MAX_INVOICE_AGE_MS) {
+  const expiresAt = Date.parse(receipt.expiresAt || "");
+  if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
     return json({ success: false, error: "La facture SASPay a expiré." }, 410);
   }
 
@@ -314,63 +455,69 @@ async function confirmSandboxInvoice(request: Request, paymentId: string): Promi
     return json({ success: false, error: "SASPay est momentanément indisponible." }, 502);
   }
 
-  const status = sasPayResult.payload.data?.status?.toUpperCase();
+  const paymentData = sasPayResult.payload.data || sasPayResult.payload;
+  const status = paymentData.status?.toUpperCase();
   if (!sasPayResult.response.ok) {
     return json({ success: false, error: sasPayErrorMessage(sasPayResult.payload) }, sasPayResult.response.status || 502);
   }
 
   if (status === "SUCCESS") {
-    const providerAmount = numericValue(
-      (sasPayResult.payload.data as any)?.requested_amount,
-      (sasPayResult.payload.data as any)?.amounts?.requested,
-      sasPayResult.payload.data?.amount,
-      (sasPayResult.payload.data as any)?.gross_amount,
-      (sasPayResult.payload.data as any)?.paid_amount,
-    );
-    const providerCurrency = normalizedCurrency((sasPayResult.payload.data as any)?.currency);
-    if (providerAmount === null || Math.abs(providerAmount - invoice.grossAmount) > 0.01) {
+    const providerAmount = numericValue(paymentData.requested_amount, paymentData.amount);
+    const providerCurrency = normalizedCurrency(paymentData.currency);
+    if (providerAmount === null || Math.abs(providerAmount - receipt.grossAmount) > 0.01) {
       return json({ success: false, error: "Le montant confirmé par SASPay ne correspond pas à la facture." }, 409);
     }
-    if (!providerCurrency || providerCurrency !== invoice.currency) {
+    if (!providerCurrency || providerCurrency !== receipt.currency) {
       return json({ success: false, error: "La devise confirmée par SASPay ne correspond pas à la facture." }, 409);
     }
-    invoice.status = "confirmed";
-    invoice.confirmedAt = new Date().toISOString();
-    invoice.creatorNetAmount = Number(sasPayResult.payload.data?.net_amount) || invoice.grossAmount;
+
+    const invoice: PaymentInvoice = {
+      ...receipt,
+      customerEmail: auth.user.email || "",
+      paymentProvider: "saspay",
+      status: "confirmed",
+      providerFee: 0,
+      platformFee: 0,
+      creatorNetAmount: Number(paymentData.net_amount) || receipt.grossAmount,
+      confirmedAt: new Date().toISOString(),
+    };
     try {
       const admin = getSupabaseAdminClient();
       const { error } = await admin.from("member_entitlements").upsert(
         {
-          member_id: invoice.customerUid,
+          member_id: receipt.customerUid,
           offer_id: invoice.offerId,
           status: "paid",
           granted_at: invoice.confirmedAt,
           provider: "saspay",
           provider_reference: invoice.paymentId,
           metadata: {
-            company_id: invoice.companyId,
-            currency: invoice.currency,
-            gross_amount: invoice.grossAmount,
+            company_id: receipt.companyId,
+            currency: receipt.currency,
+            gross_amount: receipt.grossAmount,
             verified_at: invoice.confirmedAt,
           },
         },
         { onConflict: "member_id,offer_id" },
       );
       if (error) throw error;
+
+      const { error: membershipError } = await auth.supabase.rpc("join_community", {
+        p_community_id: receipt.companyId,
+      });
+      if (membershipError) throw membershipError;
     } catch (error) {
-      invoice.status = "pending";
-      console.error("Paid entitlement creation failed:", error);
+      console.error("Paid offer access activation failed:", error);
       return json({ success: false, error: "Le paiement est confirmé, mais l’accès n’a pas pu être activé." }, 500);
     }
     return json({ success: true, invoice });
   }
 
   if (status === "FAILED" || status === "CANCELLED") {
-    invoice.status = "failed";
-    return json({ success: false, error: "Le paiement SASPay a échoué.", invoice }, 402);
+    return json({ success: false, error: "Le paiement SASPay a échoué." }, 402);
   }
 
-  return json({ success: false, pending: true, error: "Le paiement SASPay est encore en attente.", invoice }, 202);
+  return json({ success: false, pending: true, error: "Le paiement SASPay est encore en attente." }, 202);
 }
 
 async function claimFreeOffer(request: Request): Promise<Response> {
@@ -407,6 +554,10 @@ async function claimFreeOffer(request: Request): Promise<Response> {
       { onConflict: "member_id,offer_id" },
     );
     if (error) throw error;
+    const { error: membershipError } = await auth.supabase.rpc("join_community", {
+      p_community_id: offer.company_id,
+    });
+    if (membershipError) throw membershipError;
     return json({ success: true, offerId: offer.id });
   } catch (error) {
     console.error("Free entitlement creation failed:", error);
@@ -414,10 +565,10 @@ async function claimFreeOffer(request: Request): Promise<Response> {
   }
 }
 
-export async function handleSandboxPaymentRequest(request: Request): Promise<Response | null> {
+export async function handlePaymentRequest(request: Request): Promise<Response | null> {
   const url = new URL(request.url);
   const createPath = "/api/payment/invoices";
-  const confirmMatch = url.pathname.match(/^\/api\/payment\/invoices\/([^/]+)\/test-confirm$/);
+  const confirmMatch = url.pathname.match(/^\/api\/payment\/invoices\/([^/]+)\/confirm$/);
   const freeOfferPath = "/api/payment/entitlements/free";
 
   if (url.pathname === freeOfferPath) {
@@ -427,13 +578,12 @@ export async function handleSandboxPaymentRequest(request: Request): Promise<Res
 
   if (url.pathname === createPath) {
     if (request.method !== "POST") return json({ success: false, error: "Méthode non prise en charge." }, 405);
-    return createSandboxInvoice(request);
+    return createPaymentInvoice(request);
   }
 
   if (confirmMatch) {
-    if (import.meta.env.PROD) return json({ success: false, error: "Route indisponible en production." }, 404);
     if (request.method !== "POST") return json({ success: false, error: "Méthode non prise en charge." }, 405);
-    return confirmSandboxInvoice(request, decodeURIComponent(confirmMatch[1]));
+    return confirmPaymentInvoice(request, decodeURIComponent(confirmMatch[1]));
   }
 
   return null;
