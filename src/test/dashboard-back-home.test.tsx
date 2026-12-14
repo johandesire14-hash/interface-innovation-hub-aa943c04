@@ -262,7 +262,14 @@ describe("retour à l'accueil depuis les quatre applications", () => {
 
     renderDashboard();
 
-    expect(await screen.findAllByText("Communauté payée")).not.toHaveLength(0);
+    expect(await screen.findByRole("heading", { name: "Paiement réussi" })).toBeInTheDocument();
+    expect(screen.getByText("Redirection vers votre espace membre…")).toBeInTheDocument();
     expect(sessionStorage.getItem("mansa_pending_saspay_payment")).toBeNull();
+    await waitFor(
+      () =>
+        expect(screen.queryByRole("heading", { name: "Paiement réussi" })).not.toBeInTheDocument(),
+      { timeout: 4000 },
+    );
+    expect(await screen.findAllByText("Communauté payée")).not.toHaveLength(0);
   });
 });

@@ -1119,6 +1119,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string>("personnel");
   const [isCompanyOnboardingOpen, setIsCompanyOnboardingOpen] = useState(false);
+  const [paymentSuccessVisible, setPaymentSuccessVisible] = useState(false);
 
   useEffect(() => {
     if (authLoading || !user?.uid || typeof window === "undefined") return;
@@ -1168,13 +1169,22 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
           if (pendingPayment?.idempotencyStorageKey) {
             window.sessionStorage.removeItem(pendingPayment.idempotencyStorageKey);
           }
-          await refreshMemberAccess();
+          setPaymentSuccessVisible(true);
+          try {
+            await refreshMemberAccess();
+          } catch {
+            console.warn(
+              "L’accès membre n’a pas pu être actualisé immédiatement après le paiement.",
+            );
+          }
           const paidCompanyId = result.invoice?.companyId || pendingPayment?.companyId;
           if (!cancelled && paidCompanyId) {
             setActiveWorkspaceId("personnel");
             setSelectedCommunitySubId(paidCompanyId);
             setActiveNav("communaute");
           }
+          await new Promise((resolve) => window.setTimeout(resolve, 1800));
+          if (!cancelled) setPaymentSuccessVisible(false);
           return;
         }
         if (result.pending || response.status === 202 || response.status >= 500) {
@@ -2043,6 +2053,15 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
   return (
     <div className="mansa-dashboard mansa-viewport mansa-safe-bottom flex h-screen w-full flex-col bg-[#0f1012] text-[#eeeeee] font-sans antialiased overflow-hidden selection:bg-[#FA4616]/30 selection:text-[#FA4616]">
+      {paymentSuccessVisible && (
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-[#0f1012] px-6 text-center">
+          <div role="status" aria-live="polite" className="max-w-md">
+            <CheckCircle2 className="mx-auto mb-5 size-14 text-emerald-400" aria-hidden="true" />
+            <h1 className="text-2xl font-semibold text-white">Paiement réussi</h1>
+            <p className="mt-3 text-sm text-zinc-300">Redirection vers votre espace membre…</p>
+          </div>
+        </div>
+      )}
       {memberAccessError && (
         <div
           className="absolute left-1/2 top-16 z-50 w-[min(92vw,720px)] -translate-x-1/2 rounded-xl border border-red-400/30 bg-red-950/90 px-4 py-3 text-sm text-red-100 shadow-xl"

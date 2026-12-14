@@ -360,7 +360,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
             operatorId: mobileMoneyValidation?.operatorId,
             countryCode: mobileMoneyValidation?.countryCode,
             phoneNumber: mobileMoneyValidation?.normalizedNumber,
-            returnUrl: `${window.location.origin}${window.location.pathname}${window.location.search}`,
+            returnUrl: `${window.location.origin}/app`,
             referralCode: referralCode || undefined,
             referralProductId: offer.id,
             expiresAt: new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString(),

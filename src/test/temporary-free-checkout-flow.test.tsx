@@ -124,6 +124,7 @@ describe("temporary free checkout", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     const invoicePayload = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(invoicePayload).toMatchObject({ grossAmount: 6576, currency: "XAF" });
+    expect(invoicePayload.returnUrl).toBe(`${window.location.origin}/app`);
     expect(fetchMock.mock.calls[0][1].body).toContain('"paymentProvider":"saspay"');
     expect(fetchMock.mock.calls[1][0]).toBe("/api/payment/invoices/test-invoice/confirm");
     expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({

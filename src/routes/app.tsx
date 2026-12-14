@@ -6,6 +6,7 @@ import {
   consumeAppNavigationIntent,
   consumeOpenStudioIntent,
   consumePendingOpenStudioIntent,
+  isPendingSasPayReturnForUser,
 } from "@/mansa/utils/navigationState";
 import App from "@/mansa/App";
 
@@ -39,13 +40,18 @@ function AppRoute() {
   useEffect(() => {
     if (loading || !user || entryCheckStarted.current) return;
     entryCheckStarted.current = true;
-    if (!consumeAppNavigationIntent()) {
+    const pendingPayment =
+      typeof window !== "undefined"
+        ? window.sessionStorage.getItem("mansa_pending_saspay_payment")
+        : null;
+    const isPaymentReturn = isPendingSasPayReturnForUser(pendingPayment, user.uid);
+    if (!consumeAppNavigationIntent() && !isPaymentReturn) {
       consumePendingOpenStudioIntent();
       void navigate({ to: "/", replace: true });
       return;
     }
     setEntryAccepted(true);
-    if (!locationState?.openStudio) {
+    if (isPaymentReturn || !locationState?.openStudio) {
       consumePendingOpenStudioIntent();
       return;
     }

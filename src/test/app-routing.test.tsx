@@ -7,6 +7,7 @@ import {
   consumeAppNavigationIntent,
   consumeOpenStudioIntent,
   consumePendingOpenStudioIntent,
+  isPendingSasPayReturnForUser,
   markAppNavigationIntent,
   markOpenStudioIntent,
 } from "@/mansa/utils/navigationState";
@@ -38,6 +39,23 @@ describe("App routing", () => {
 
       expect(consumeAppNavigationIntent()).toBe(true);
       expect(consumeAppNavigationIntent()).toBe(false);
+    });
+
+    it("allows a SAS Pay return only for the matching signed-in user", () => {
+      const pendingPayment = JSON.stringify({
+        paymentId: "payment-123",
+        confirmationToken: "signed-receipt",
+        customerUid: "member-123",
+      });
+
+      expect(isPendingSasPayReturnForUser(pendingPayment, "member-123")).toBe(true);
+      expect(isPendingSasPayReturnForUser(pendingPayment, "another-member")).toBe(false);
+      expect(
+        isPendingSasPayReturnForUser(
+          JSON.stringify({ paymentId: "payment-123", customerUid: "member-123" }),
+          "member-123",
+        ),
+      ).toBe(false);
     });
   });
 
