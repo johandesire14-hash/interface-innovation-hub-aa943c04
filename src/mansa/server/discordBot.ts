@@ -60,9 +60,11 @@ async function authorizeGuild(accessToken: string, companyId: string, guildId: s
   if (entitlementError) throw new DiscordServiceError("Impossible de vérifier vos droits d’accès.", 503);
 
   const activeOfferIds = (entitlements || []).filter((row) => {
-    const expiryValue = row.expires_at || row.expiresAt || row.valid_until || row.ends_at || row.trial_ends_at;
+    const expiryValue = row.current_period_end || row.expires_at || row.expiresAt || row.valid_until || row.ends_at || row.trial_ends_at;
     const expiry = expiryValue ? Date.parse(String(expiryValue)) : Number.POSITIVE_INFINITY;
-    return ["free", "paid", "trial"].includes(String(row.status || "").toLowerCase()) && expiry > Date.now();
+    const status = String(row.status || "").toLowerCase();
+    const graceMs = status === "paid" && row.current_period_end ? 2 * 24 * 60 * 60 * 1000 : 0;
+    return ["free", "paid", "trial"].includes(status) && expiry + graceMs > Date.now();
   }).map((row) => String(row.offer_id || "")).filter(Boolean);
   if (!activeOfferIds.length) throw new DiscordServiceError("Aucun droit actif ne donne accès à ce serveur.", 403);
 

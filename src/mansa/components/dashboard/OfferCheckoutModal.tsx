@@ -41,9 +41,7 @@ import {
   getCurrencySymbol,
   SUPPORTED_CURRENCIES,
 } from "../../utils/currency";
-import {
-  createRealTransaction,
-} from "../../services/dbService";
+import { createRealTransaction } from "../../services/dbService";
 import { recordConfirmedSale } from "../../services/creatorPayoutLedger";
 import { supabase } from "../../services/supabase";
 import { CheckoutPreviewModal } from "./CheckoutPreviewModal";
@@ -52,6 +50,7 @@ import { persistCustomerPurchase } from "./CustomerPurchasesView";
 export type { CreatorPlatformOffer };
 
 const PENDING_SASPAY_PAYMENT_KEY = "mansa_pending_saspay_payment";
+const SASPAY_IDEMPOTENCY_PREFIX = "mansa_saspay_request:";
 
 interface OfferCheckoutModalProps {
   isOpen: boolean;
@@ -66,6 +65,7 @@ interface OfferCheckoutModalProps {
   onPaymentSuccess: (newSubscription: EnterpriseSubscription) => void;
   isCompanyOwner?: boolean;
   isAlreadyPurchased?: boolean;
+  currentPeriodEnd?: string | null;
   onAccessContent?: (offer: CreatorPlatformOffer) => void;
 }
 
@@ -77,6 +77,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
   onPaymentSuccess,
   isCompanyOwner = false,
   isAlreadyPurchased = false,
+  currentPeriodEnd,
   onAccessContent,
 }) => {
   if (!isOpen || !offer) return null;
@@ -84,7 +85,11 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
   const [selectedPlanId, setSelectedPlanId] = useState<string>(
     offer.pricingOptions && offer.pricingOptions.length > 0
       ? offer.pricingOptions[0].id
-      : "monthly",
+      : offer.billingCycle === "yearly"
+        ? "yearly"
+        : offer.billingCycle === "one_time"
+          ? "one_time"
+          : "monthly",
   );
   const [paymentMethod, setPaymentMethod] = useState<"card" | "mobile_money">("mobile_money");
   const [mobileMoneyValidation, setMobileMoneyValidation] = useState<PhoneValidationResult | null>(
@@ -121,20 +126,14 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
   const pricingPlans =
     offer.pricingOptions && offer.pricingOptions.length > 0
       ? offer.pricingOptions
-      : [
-          {
-            id: "monthly",
-            name: "Abonnement Mensuel",
-            price: offer.priceAmount,
-            billing: "par mois",
-          },
-          {
-            id: "yearly",
-            name: "Annuel (-20% de réduction)",
-            price: Math.round(offer.priceAmount * 12 * 0.8),
-            billing: "par an",
-          },
-        ];
+      : offer.billingCycle === "one_time"
+        ? [{ id: "one_time", name: "Paiement unique", price: offer.priceAmount, billing: "paiement unique" }]
+        : offer.billingCycle === "yearly"
+          ? [{ id: "yearly", name: "Abonnement annuel", price: offer.priceAmount, billing: "par an" }]
+          : [
+              { id: "monthly", name: "Abonnement mensuel", price: offer.priceAmount, billing: "par mois" },
+              { id: "yearly", name: "Annuel (-20 %)", price: Math.round(offer.priceAmount * 12 * 0.8), billing: "par an" },
+            ];
 
   const currentPlan = pricingPlans.find((p) => p.id === selectedPlanId) || pricingPlans[0];
   const referenceCurrencyCode = currentPlan.currency || offer.currency || "XAF";
@@ -157,6 +156,22 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
     paymentCurrencyDecimals === 0
       ? Math.round(convertedPaymentAmount)
       : Number(convertedPaymentAmount.toFixed(paymentCurrencyDecimals));
+  const selectedBillingCycle =
+    currentPlan.billing === "par an" || currentPlan.id === "yearly"
+      ? "yearly"
+      : currentPlan.billing === "paiement unique" || currentPlan.id === "one_time"
+        ? "one_time"
+        : offer.billingCycle === "one_time"
+          ? "one_time"
+          : "monthly";
+  const renewalNotice = (() => {
+    if (!isAlreadyPurchased || !currentPeriodEnd || selectedBillingCycle === "one_time") return null;
+    const existingEnd = Date.parse(currentPeriodEnd);
+    if (!Number.isFinite(existingEnd)) return null;
+    const durationDays = selectedBillingCycle === "yearly" ? 365 : 30;
+    const nextEnd = new Date(Math.max(existingEnd, Date.now()) + durationDays * 24 * 60 * 60 * 1000);
+    return `Abonné jusqu’au ${new Date(existingEnd).toLocaleDateString("fr-FR")}, la nouvelle date sera ${nextEnd.toLocaleDateString("fr-FR")}.`;
+  })();
 
   // Resolve all apps strictly to the 4 official Mansa Apps: Telegram, Discord, Fichiers, Cours & formations
   const resolvedApps = React.useMemo<string[]>(() => {
@@ -272,12 +287,15 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
       }
       throw new Error(result.error || "Le paiement n’a pas pu être confirmé.");
     }
-    throw new Error("La confirmation prend plus de temps que prévu. Revenez dans votre espace dans quelques instants.");
+    throw new Error(
+      "La confirmation prend plus de temps que prévu. Revenez dans votre espace dans quelques instants.",
+    );
   };
 
   const handleProcessPayment = async () => {
     setPaymentError(null);
     setIsProcessing(true);
+    let confirmedPeriodEnd: string | null = null;
 
     // The owner sees the same payment page, but the final action is free and
     // must never create an invoice or record a sale.
@@ -305,6 +323,21 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
         const referralParams =
           typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
         const referralCode = referralParams?.get("a") || "";
+        const idempotencyStorageKey = `${SASPAY_IDEMPOTENCY_PREFIX}${encodeURIComponent([
+          user.uid,
+          offer.id,
+          selectedBillingCycle,
+          paymentAmount,
+          paymentCurrencyCode,
+          mobileMoneyValidation?.operatorId || "",
+          mobileMoneyValidation?.countryCode || "",
+          mobileMoneyValidation?.normalizedNumber || "",
+        ].join("|"))}`;
+        let idempotencyKey = window.sessionStorage.getItem(idempotencyStorageKey);
+        if (!idempotencyKey) {
+          idempotencyKey = crypto.randomUUID();
+          window.sessionStorage.setItem(idempotencyStorageKey, idempotencyKey);
+        }
         const invoiceResponse = await fetch("/api/payment/invoices", {
           method: "POST",
           headers: {
@@ -320,8 +353,10 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
             companyId: offer.companyId,
             creatorId: offer.creatorId || offer.companyId,
             grossAmount: paymentAmount,
+            billingCycle: selectedBillingCycle,
             currency: paymentCurrencyCode,
             paymentProvider: "saspay",
+            idempotencyKey,
             operatorId: mobileMoneyValidation?.operatorId,
             countryCode: mobileMoneyValidation?.countryCode,
             phoneNumber: mobileMoneyValidation?.normalizedNumber,
@@ -334,6 +369,9 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
         const invoiceData = await invoiceResponse.json();
         if (!invoiceResponse.ok || !invoiceData.success) {
           setIsProcessing(false);
+          if (invoiceResponse.status === 409) {
+            window.sessionStorage.removeItem(idempotencyStorageKey);
+          }
           setPaymentError(
             invoiceData.error ||
               "Le paiement n’a pas pu être lancé. Vérifiez vos informations puis réessayez.",
@@ -352,6 +390,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
           confirmationToken,
           customerUid: user.uid,
           companyId: offer.companyId,
+          idempotencyStorageKey,
         });
         window.sessionStorage.setItem(PENDING_SASPAY_PAYMENT_KEY, pendingPayment);
 
@@ -365,7 +404,9 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
           confirmationToken,
           accessToken,
         );
+        confirmedPeriodEnd = confirmationData.invoice?.currentPeriodEnd || null;
         window.sessionStorage.removeItem(PENDING_SASPAY_PAYMENT_KEY);
+        window.sessionStorage.removeItem(idempotencyStorageKey);
         try {
           await recordConfirmedSale({
             creatorId: offer.creatorId || offer.companyId,
@@ -377,7 +418,10 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
             invoiceId: invoiceData.invoice.paymentId,
           });
         } catch (ledgerError) {
-          console.error("Paiement confirmé, mais le registre des ventes n’a pas pu être mis à jour:", ledgerError);
+          console.error(
+            "Paiement confirmé, mais le registre des ventes n’a pas pu être mis à jour:",
+            ledgerError,
+          );
         }
       } catch (err: any) {
         console.error("SASPay: confirmation ou activation de l'accès impossible:", err);
@@ -400,7 +444,8 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
       try {
         const { data: sessionData } = await supabase.auth.getSession();
         const accessToken = sessionData.session?.access_token;
-        if (!accessToken) throw new Error("Votre session a expiré. Reconnectez-vous avant de continuer.");
+        if (!accessToken)
+          throw new Error("Votre session a expiré. Reconnectez-vous avant de continuer.");
         const response = await fetch("/api/payment/entitlements/free", {
           method: "POST",
           headers: {
@@ -421,7 +466,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
       }
     }
 
-    setTimeout(() => {
+    const completeCheckout = () => {
       // Determine what apps are unlocked with this purchase
       const baseApps = ["dashboard", "support"];
       const offerApps = offer.includedApps || [];
@@ -437,6 +482,8 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
         companyGradient: offer.companyGradient || "from-[#0d2818] via-[#051f10] to-[#010a04]",
         productName: offer.title,
         productId: offer.id,
+        currentPeriodEnd: confirmedPeriodEnd || currentPeriodEnd || null,
+        billingCycle: selectedBillingCycle,
         priceDisplay: offer.priceDisplay,
         status: "active",
         subscribedAt: "À l'instant",
@@ -482,7 +529,6 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
       });
       setCreatedSubscription(newSub);
       setIsProcessing(false);
-      setIsCompleted(true);
 
       // Enregistrement systématique de la vente rattachée au compte financier du créateur
       if (
@@ -509,7 +555,15 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
               : "Carte Bancaire (Stripe/Visa)",
         }).catch((err) => console.warn("Could not log sale transaction:", err));
       }
-    }, 1200);
+
+      if (!isCompanyOwner && offer.pricingType === "paid") {
+        onPaymentSuccess(newSub);
+        onClose();
+        return;
+      }
+      setIsCompleted(true);
+    };
+    completeCheckout();
   };
 
   const handleFinalConfirm = () => {
@@ -594,6 +648,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
       isProcessing={isProcessing}
       isSubmitDisabled={isPayButtonDisabled}
       paymentError={paymentError}
+      subscriptionNotice={renewalNotice}
     />
   );
 };

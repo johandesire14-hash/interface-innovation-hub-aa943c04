@@ -1,33 +1,17 @@
-<!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
+> Ne réécrivez jamais l’historique Git déjà publié — pas de poussée forcée, de rebase, d’amendement ou de fusion de commits déjà envoyés — afin de préserver l’historique du projet.
 >
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+> Les commits poussés sur la branche connectée peuvent être synchronisés avec l’éditeur du projet. Gardez cette branche dans un état fonctionnel.
 
-## What Lovable manages
+## Ressources gérées par le projet
 
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
+Les règles ci-dessous décrivent des ressources appartenant au projet. Utilisez le processus réellement configuré pour chacune ; ne supposez pas qu’un éditeur ou un service externe gère la base de données.
 
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `add_connector` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
+- **Base de données.** Appliquez les changements de schéma uniquement via le processus de base de données autorisé pour la tâche. N’ajoutez pas de secrets au dépôt.
+- **Fichiers générés.** Ne modifiez pas un fichier dont l’en-tête indique qu’il est généré automatiquement.
+- **Appels aux modèles.** Gardez les appels de modèles derrière la passerelle configurée pour le projet ; ne mettez jamais de clé serveur dans le code exécuté par le navigateur.
+- **Connecteurs.** Utilisez les connecteurs configurés pour le projet et vérifiez qu’ils sont activés avant de les appeler. Les clés doivent rester dans le gestionnaire de secrets du projet.
+- **Secrets.** Ne placez aucune valeur secrète dans le dépôt.
 
 - When legacy Firestore is absent, affiliate catalog reads use the existing offers client and only explicit commission metadata; this avoids configuration crashes and invented programs. Affiliate links must not be fabricated before a persistent link store is connected.
 - Affiliate presentation uses shared table/history adapters; creator rows are restricted to the active company's exact offer IDs, and personal history requires attributable own links, to avoid cross-workspace totals.

@@ -32,6 +32,7 @@ export interface OfferRow {
 export interface MemberEntitlementRow {
   offer_id: string;
   status: "free" | "paid" | "trial" | string;
+  current_period_end?: string | null;
   expires_at?: string | null;
   expiresAt?: string | null;
   valid_until?: string | null;
@@ -321,12 +322,14 @@ export async function fetchCreatorOffersFromSupabase(
     for (const entitlement of entitlementData || []) {
       if (!["free", "paid", "trial"].includes(String(entitlement.status))) continue;
       const expiry =
+        entitlement.current_period_end ||
         entitlement.expires_at ||
         entitlement.expiresAt ||
         entitlement.valid_until ||
         entitlement.ends_at ||
         entitlement.trial_ends_at;
-      if (expiry && new Date(expiry).getTime() <= Date.now()) continue;
+      const graceMs = entitlement.status === "paid" && entitlement.current_period_end ? 2 * 24 * 60 * 60 * 1000 : 0;
+      if (expiry && new Date(expiry).getTime() + graceMs <= Date.now()) continue;
       if (!activeMembersByOffer.has(entitlement.offer_id)) {
         activeMembersByOffer.set(entitlement.offer_id, new Set<string>());
       }
@@ -837,7 +840,9 @@ export async function fetchMemberEntitlements(memberId: string): Promise<MemberE
 
   return (data as MemberEntitlementRow[]).filter((item) => {
     const expiry =
+      item.current_period_end ||
       item.expires_at || item.expiresAt || item.valid_until || item.ends_at || item.trial_ends_at;
-    return !expiry || new Date(expiry).getTime() > Date.now();
+    const graceMs = item.status === "paid" && item.current_period_end ? 2 * 24 * 60 * 60 * 1000 : 0;
+    return !expiry || new Date(expiry).getTime() + graceMs > Date.now();
   });
 }

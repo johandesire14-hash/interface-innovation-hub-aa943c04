@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   from: vi.fn(),
   rpc: vi.fn(),
   upsert: vi.fn(),
+  insert: vi.fn(),
   fetch: vi.fn(),
 }));
 
@@ -21,7 +22,10 @@ const offer = {
   creator_id: "creator-test",
   currency: "EUR",
   price_amount: 10,
+  billing_cycle: "monthly",
 };
+const paymentRows = new Map<string, Record<string, any>>();
+const requestIdempotencyKey = "00000000-0000-4000-8000-000000000001";
 
 function makeRequest(path: string, body: unknown) {
   return new Request(`https://mansa.test${path}`, {
@@ -47,6 +51,7 @@ function createInvoiceBody(grossAmount: number) {
     operatorId: "MTN",
     phoneNumber: "+242061234567",
     returnUrl: "https://mansa.test/dashboard",
+    idempotencyKey: requestIdempotencyKey,
   };
 }
 
@@ -61,6 +66,7 @@ describe("serveur des paiements SASPay", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    paymentRows.clear();
     for (const key of environmentKeys) savedEnvironment.set(key, process.env[key]);
     process.env["SASPAY_API_KEY"] = ["sk", "test", "fake-key-for-tests-only"].join("_");
     process.env.SUPABASE_URL = "https://supabase.test";
@@ -82,10 +88,45 @@ describe("serveur des paiements SASPay", () => {
         const eq = vi.fn().mockReturnValue({ maybeSingle });
         return { select: vi.fn().mockReturnValue({ eq }) };
       }
+      if (table === "payments") {
+        const select = vi.fn().mockReturnValue({
+          eq: vi.fn().mockImplementation((_column: string, key: string) => ({
+            maybeSingle: vi.fn().mockResolvedValue({ data: paymentRows.get(key) || null, error: null }),
+          })),
+        });
+        const insert = vi.fn().mockImplementation((values: Record<string, any>) => ({
+          select: vi.fn().mockReturnValue({
+            single: vi.fn().mockImplementation(async () => {
+              mocks.insert(values);
+              if (paymentRows.has(values.idempotency_key)) {
+                return { data: null, error: { code: "23505" } };
+              }
+              const row = { id: "payment-attempt-test", ...values };
+              paymentRows.set(values.idempotency_key, row);
+              return { data: row, error: null };
+            }),
+          }),
+        }));
+        const update = vi.fn().mockImplementation((changes: Record<string, any>) => ({
+          eq: vi.fn().mockImplementation((_column: string, id: string) => ({
+            eq: vi.fn().mockImplementation(async () => {
+              for (const [key, row] of paymentRows) {
+                if (row.id === id) paymentRows.set(key, { ...row, ...changes });
+              }
+              return { error: null };
+            }),
+          })),
+        }));
+        return { select, insert, update };
+      }
       return { upsert: mocks.upsert };
     });
     mocks.upsert.mockResolvedValue({ error: null });
-    mocks.rpc.mockResolvedValue({ error: null });
+    mocks.rpc.mockImplementation((name: string) =>
+      name === "confirm_saspay_membership_payment"
+        ? { data: { applied: true, current_period_end: "2027-01-11T00:00:00.000Z" }, error: null }
+        : { data: null, error: null },
+    );
     vi.stubGlobal("fetch", mocks.fetch);
   });
 
@@ -155,17 +196,44 @@ describe("serveur des paiements SASPay", () => {
     expect(confirmationResponse?.status).toBe(200);
     expect(confirmation.success).toBe(true);
     expect(confirmation.invoice.status).toBe("confirmed");
-    expect(mocks.upsert).toHaveBeenCalledWith(
-      expect.objectContaining({
-        member_id: "customer-test",
-        offer_id: "offer-euro",
-        status: "paid",
-        provider: "saspay",
-      }),
-      { onConflict: "member_id,offer_id" },
-    );
+    expect(mocks.rpc).toHaveBeenCalledWith("confirm_saspay_membership_payment", {
+      p_sas_pay_transaction_id: "saspay-payment-test",
+      p_provider_amount: 6576,
+      p_provider_currency: "XAF",
+    });
     expect(mocks.rpc).toHaveBeenCalledWith("join_community", {
       p_community_id: "community-test",
     });
+  });
+
+  it("réutilise la même tentative et la même clé SASPay si la création est répétée", async () => {
+    mocks.fetch.mockImplementation(async () => new Response(
+      JSON.stringify({
+        success: true,
+        data: {
+          id: "saspay-payment-idempotent",
+          status: "PENDING",
+          checkout_url: "https://checkout.saspay.test/pay",
+        },
+      }),
+      { status: 201 },
+    ));
+
+    const firstResponse = await handlePaymentRequest(
+      makeRequest("/api/payment/invoices", createInvoiceBody(6576)),
+    );
+    const first = await firstResponse?.json();
+    const retryResponse = await handlePaymentRequest(
+      makeRequest("/api/payment/invoices", createInvoiceBody(6576)),
+    );
+    const retry = await retryResponse?.json();
+
+    expect(firstResponse?.status).toBe(200);
+    expect(retryResponse?.status).toBe(200);
+    expect(retry.invoice.paymentId).toBe(first.invoice.paymentId);
+    expect(mocks.insert).toHaveBeenCalledTimes(1);
+    expect(mocks.fetch).toHaveBeenCalledTimes(2);
+    expect(mocks.fetch.mock.calls[0][1].headers["Idempotency-Key"]).toBe(requestIdempotencyKey);
+    expect(mocks.fetch.mock.calls[1][1].headers["Idempotency-Key"]).toBe(requestIdempotencyKey);
   });
 });

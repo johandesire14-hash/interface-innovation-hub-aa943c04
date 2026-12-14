@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { Company, CreatorPlatformOffer } from "@/mansa/types";
 import { buildMemberAccessSnapshot } from "@/mansa/services/supabaseMemberAccessService";
 
@@ -76,5 +76,51 @@ describe("member access rehydration", () => {
       "Cours & formations",
       "Fichiers",
     ]);
+  });
+
+  it("garde l’accès payant pendant les deux jours de grâce", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-06-15T00:00:00.000Z"));
+    try {
+      const snapshot = buildMemberAccessSnapshot({
+        communities: [community],
+        offersByCommunity: { [community.id]: [freeOffer] },
+        memberships: [],
+        entitlements: [
+          {
+            offer_id: freeOffer.id,
+            status: "paid",
+            current_period_end: "2026-06-14T00:00:00.000Z",
+          },
+        ],
+      });
+
+      expect(snapshot.unlockedOfferIds).toContain(freeOffer.id);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("ferme l’accès payant après les deux jours de grâce", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-06-15T00:00:00.000Z"));
+    try {
+      const snapshot = buildMemberAccessSnapshot({
+        communities: [community],
+        offersByCommunity: { [community.id]: [freeOffer] },
+        memberships: [],
+        entitlements: [
+          {
+            offer_id: freeOffer.id,
+            status: "paid",
+            current_period_end: "2026-06-12T23:00:00.000Z",
+          },
+        ],
+      });
+
+      expect(snapshot.unlockedOfferIds).not.toContain(freeOffer.id);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

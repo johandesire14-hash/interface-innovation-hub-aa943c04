@@ -4178,6 +4178,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
               (currentSub?.unlockedProductIds || []).includes(checkoutModalOffer.id) ||
               currentSub?.productId === checkoutModalOffer.id)
           }
+          currentPeriodEnd={currentSub?.productId === checkoutModalOffer.id ? currentSub.currentPeriodEnd : null}
           onAccessContent={(off) => {
             const isOfferTg =
               off.includedApps?.includes("Telegram") ||
@@ -4254,6 +4255,10 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
             saveSubscription(userKey, updatedSubscription);
             setCurrentSub(updatedSubscription);
             setCheckoutModalOffer(null);
+            if (newSub.hasPaidOffer && !isCompanyOwner) {
+              setActiveTab("accueil");
+              setCompanyTab("accueil");
+            }
             window.dispatchEvent(new Event("mansa_member_access_refresh_requested"));
           }}
           user={user}
@@ -4286,6 +4291,24 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
           onClose={() => setIsManageMembershipModalOpen(false)}
           subscription={currentSub}
           isCompanyOwner={isCompanyOwner}
+          userId={user?.uid}
+          onRenew={async () => {
+            const renewalOfferId = currentSub.productId || currentSub.unlockedProductIds?.[0];
+            let renewalOffer = enterpriseOffers.find((offer) => offer.id === renewalOfferId);
+            if (!renewalOffer && companyOffersId) {
+              try {
+                const allOffers = await fetchCompanyOffersFromSupabase(companyOffersId, false);
+                renewalOffer = allOffers.find((offer) => offer.id === renewalOfferId);
+              } catch (error) {
+                console.error("Impossible de charger l’offre à renouveler:", error);
+              }
+            }
+            if (renewalOffer) {
+              setCheckoutModalOffer(renewalOffer);
+            } else {
+              setCompanyTab("produits");
+            }
+          }}
           onCancelSubscription={handleCancelActiveSubscription}
           onLeaveCompany={handleLeaveEnterprise}
           onViewOffers={() => {

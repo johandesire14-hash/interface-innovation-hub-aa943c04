@@ -300,6 +300,8 @@ export interface EnterpriseSubscription {
   companyGradient?: string;
   productName: string;
   productId?: string;
+  currentPeriodEnd?: string | null;
+  billingCycle?: "monthly" | "yearly" | "one_time";
   priceDisplay: string;
   status: "active" | "trial" | "canceled";
   subscribedAt?: string;

@@ -191,6 +191,7 @@ import {
 } from "../services/dbService";
 import { isCreatorPayoutConfigured } from "../utils/payoutConfig";
 import { getUserNotifications, UserNotification } from "../utils/userNotifications";
+import { fetchSubscriptionReminders } from "../services/supabaseSubscriptionBillingService";
 import type { CreatorEnterpriseCard } from "./dashboard/DiscoverCreatorsView";
 
 interface UserDashboardProps {
@@ -1126,6 +1127,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
       confirmationToken?: string;
       customerUid?: string;
       companyId?: string;
+      idempotencyStorageKey?: string;
     } | null = null;
     try {
       pendingPayment = JSON.parse(
@@ -1163,9 +1165,14 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
         const result = await response.json().catch(() => ({}));
         if (response.ok && result.success) {
           window.sessionStorage.removeItem("mansa_pending_saspay_payment");
+          if (pendingPayment?.idempotencyStorageKey) {
+            window.sessionStorage.removeItem(pendingPayment.idempotencyStorageKey);
+          }
           await refreshMemberAccess();
-          if (!cancelled && pendingPayment?.companyId) {
-            setActiveWorkspaceId(pendingPayment.companyId);
+          const paidCompanyId = result.invoice?.companyId || pendingPayment?.companyId;
+          if (!cancelled && paidCompanyId) {
+            setActiveWorkspaceId("personnel");
+            setSelectedCommunitySubId(paidCompanyId);
             setActiveNav("communaute");
           }
           return;
@@ -1175,6 +1182,9 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
           continue;
         }
         window.sessionStorage.removeItem("mansa_pending_saspay_payment");
+        if (pendingPayment?.idempotencyStorageKey) {
+          window.sessionStorage.removeItem(pendingPayment.idempotencyStorageKey);
+        }
         return;
       }
     };
@@ -1772,6 +1782,36 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
   const [userNotifications, setUserNotifications] = useState<UserNotification[]>(() =>
     getUserNotifications(safeUserEmail),
   );
+  const [unreadSubscriptionReminderCount, setUnreadSubscriptionReminderCount] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    const refreshUnreadReminders = () => {
+      if (!user?.uid) {
+        setUnreadSubscriptionReminderCount(0);
+        return;
+      }
+      void fetchSubscriptionReminders(user.uid)
+        .then((reminders) => {
+          if (active) setUnreadSubscriptionReminderCount(reminders.filter((item) => !item.readAt).length);
+        })
+        .catch(() => {
+          if (active) setUnreadSubscriptionReminderCount(0);
+        });
+    };
+    if (!user?.uid) {
+      setUnreadSubscriptionReminderCount(0);
+      return () => { active = false; };
+    }
+    refreshUnreadReminders();
+    window.addEventListener("mansa_subscription_notifications_updated", refreshUnreadReminders);
+    window.addEventListener("focus", refreshUnreadReminders);
+    return () => {
+      active = false;
+      window.removeEventListener("mansa_subscription_notifications_updated", refreshUnreadReminders);
+      window.removeEventListener("focus", refreshUnreadReminders);
+    };
+  }, [user?.uid]);
 
   useEffect(() => {
     const refreshNotifications = () =>
@@ -2053,11 +2093,14 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
               setAccountSettingsInitialTab("notifications");
               setIsAccountSettingsModalOpen(true);
             }}
-            className="hidden sm:flex p-1.5 text-zinc-400 hover:text-white transition-colors cursor-pointer rounded-lg hover:bg-white/5 min-h-[36px] min-w-[36px] items-center justify-center"
+            className="relative hidden sm:flex p-1.5 text-zinc-400 hover:text-white transition-colors cursor-pointer rounded-lg hover:bg-white/5 min-h-[36px] min-w-[36px] items-center justify-center"
             title="Notifications"
             aria-label={lang === "fr" ? "Ouvrir les notifications" : "Open notifications"}
           >
             <Bell className="size-4" />
+            {unreadSubscriptionReminderCount > 0 && (
+              <span className="absolute right-0.5 top-0.5 size-2 rounded-full bg-amber-400" />
+            )}
           </button>
 
           {/* L’avatar ouvre directement les paramètres du compte, sans menu déroulant. */}
@@ -2068,7 +2111,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
               setIsAccountSettingsModalOpen(true);
             }}
             aria-label={lang === "fr" ? "Ouvrir les paramètres du compte" : "Open account settings"}
-            className="flex size-8 items-center justify-center rounded-full text-xs font-bold hover:brightness-110 transition-[filter] cursor-pointer border border-white/10"
+            className="relative flex size-8 items-center justify-center rounded-full text-xs font-bold hover:brightness-110 transition-[filter] cursor-pointer border border-white/10"
           >
             {profile?.photoURL ? (
               <ProfileImage
@@ -2078,6 +2121,9 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
               />
             ) : (
               <Settings className="size-4" />
+            )}
+            {unreadSubscriptionReminderCount > 0 && (
+              <span className="absolute right-0 top-0 size-2 rounded-full bg-amber-400 sm:hidden" />
             )}
           </button>
         </div>

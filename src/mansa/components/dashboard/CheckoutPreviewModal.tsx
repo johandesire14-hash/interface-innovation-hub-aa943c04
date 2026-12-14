@@ -39,6 +39,7 @@ interface CheckoutPreviewModalProps {
   isProcessing?: boolean;
   isSubmitDisabled?: boolean;
   paymentError?: string | null;
+  subscriptionNotice?: string | null;
 }
 
 const billingLabel = (billing: CheckoutPreviewPlan["billing"]) => {
@@ -81,6 +82,7 @@ export const CheckoutPreviewModal: React.FC<CheckoutPreviewModalProps> = ({
   isProcessing = false,
   isSubmitDisabled = false,
   paymentError = null,
+  subscriptionNotice = null,
 }) => {
   const [email, setEmail] = useState(initialEmail);
   const [paymentMethod, setPaymentMethod] = useState<"card" | "mobile_money">(initialPaymentMethod);
@@ -142,6 +144,12 @@ export const CheckoutPreviewModal: React.FC<CheckoutPreviewModalProps> = ({
               <p className="text-[11px] text-zinc-400">{billingLabel(cycle)}</p>
             )}
           </div>
+
+          {subscriptionNotice && (
+            <div className="rounded-xl border border-blue-400/20 bg-blue-500/10 px-3 py-2 text-center text-xs text-blue-100">
+              {subscriptionNotice}
+            </div>
+          )}
 
           {pricingOptions.length > 1 && (
             <fieldset className="space-y-2">

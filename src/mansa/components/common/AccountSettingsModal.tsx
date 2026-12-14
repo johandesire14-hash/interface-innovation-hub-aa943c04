@@ -40,6 +40,11 @@ import {
 } from "../../services/dbService";
 import { subscribeToCreatorTransactions } from "../../services/dbService";
 import { supabase } from "../../services/supabase";
+import {
+  fetchSubscriptionReminders,
+  markSubscriptionReminderRead,
+  type SubscriptionReminderNotification,
+} from "../../services/supabaseSubscriptionBillingService";
 import { CustomerPurchasesView } from "../dashboard/CustomerPurchasesView";
 import { UserProfileLink } from "./UserProfileLink";
 import { ActivityView } from "./ActivityView";
@@ -116,6 +121,35 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
   const [appTheme, setAppThemeState] = useState<AppTheme>(() => getAppTheme());
   const [isDeleteAccountConfirmOpen, setIsDeleteAccountConfirmOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(isModal);
+  const [subscriptionReminders, setSubscriptionReminders] = useState<SubscriptionReminderNotification[]>([]);
+  const [subscriptionRemindersError, setSubscriptionRemindersError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    if (!isOpen || activeTab !== "notifications" || !user?.uid) return () => { active = false; };
+    void fetchSubscriptionReminders(user.uid)
+      .then((notifications) => {
+        if (active) {
+          setSubscriptionReminders(notifications);
+          setSubscriptionRemindersError(null);
+        }
+      })
+      .catch(() => {
+        if (active) setSubscriptionRemindersError("Les notifications sont momentanément indisponibles.");
+      });
+    return () => { active = false; };
+  }, [isOpen, activeTab, user?.uid]);
+
+  const handleReadSubscriptionReminder = async (notificationId: string) => {
+    try {
+      await markSubscriptionReminderRead(notificationId);
+      setSubscriptionReminders((current) => current.map((item) =>
+        item.id === notificationId ? { ...item, readAt: new Date().toISOString() } : item,
+      ));
+    } catch {
+      setSubscriptionRemindersError("Impossible de mettre à jour cette notification.");
+    }
+  };
 
   useEffect(() => {
     if (isModal) setMobileMenuOpen(true);
@@ -995,33 +1029,42 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
           {/* ================================================================= */}
           {activeTab === "notifications" && (
             <div className="space-y-3 text-xs">
-              <div className="rounded-xl border border-white/[0.08] bg-[#14161b] p-4 flex items-center justify-between">
-                <div>
-                  <span className="font-semibold text-white block">
-                    Alertes de ventes instantanées
-                  </span>
-                  <span className="text-[11px] text-zinc-400">
-                    Recevez un ping à chaque nouveau paiement Wave ou Mobile Money.
-                  </span>
-                </div>
-                <button className="h-6 w-11 rounded-full bg-[#0055ff] p-0.5 relative inline-flex cursor-pointer">
-                  <span className="size-5 rounded-full bg-white translate-x-5 transition-transform" />
-                </button>
+              <div className="rounded-xl border border-white/[0.08] bg-[#14161b] p-4">
+                <h3 className="font-semibold text-white">Rappels d’abonnement</h3>
+                <p className="mt-1 text-[11px] text-zinc-400">
+                  Les rappels apparaissent ici 3 jours puis 1 jour avant la fin. Aucun courriel ni lien de paiement n’est envoyé.
+                </p>
               </div>
-
-              <div className="rounded-xl border border-white/[0.08] bg-[#14161b] p-4 flex items-center justify-between">
-                <div>
-                  <span className="font-semibold text-white block">
-                    Rapports hebdomadaires de revenus
-                  </span>
-                  <span className="text-[11px] text-zinc-400">
-                    Récapitulatif chaque lundi matin par email.
-                  </span>
+              {subscriptionRemindersError && (
+                <p role="alert" className="rounded-lg border border-amber-500/20 bg-amber-500/10 p-3 text-amber-200">
+                  {subscriptionRemindersError}
+                </p>
+              )}
+              {!subscriptionRemindersError && subscriptionReminders.length === 0 && (
+                <div className="rounded-xl border border-white/[0.08] bg-[#14161b] p-4 text-zinc-400">
+                  Aucun rappel pour le moment.
                 </div>
-                <button className="h-6 w-11 rounded-full bg-[#0055ff] p-0.5 relative inline-flex cursor-pointer">
-                  <span className="size-5 rounded-full bg-white translate-x-5 transition-transform" />
-                </button>
-              </div>
+              )}
+              {subscriptionReminders.map((notification) => (
+                <div key={notification.id} className={`rounded-xl border p-4 ${notification.readAt ? "border-white/[0.06] bg-[#14161b]/60" : "border-blue-400/20 bg-blue-500/10"}`}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="font-semibold text-white">{notification.title}</p>
+                      <p className="mt-1 text-[11px] leading-relaxed text-zinc-300">{notification.message}</p>
+                      <p className="mt-2 text-[10px] text-zinc-500">Fin prévue : {new Date(notification.periodEnd).toLocaleDateString("fr-FR")}</p>
+                    </div>
+                    {!notification.readAt && (
+                      <button
+                        type="button"
+                        onClick={() => void handleReadSubscriptionReminder(notification.id)}
+                        className="shrink-0 rounded-lg border border-white/10 px-2.5 py-1.5 text-[10px] font-semibold text-zinc-200 hover:bg-white/5"
+                      >
+                        Lu
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
           )}
 

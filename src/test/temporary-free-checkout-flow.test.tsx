@@ -59,6 +59,8 @@ describe("temporary free checkout", () => {
   });
 
   it("lets a customer pay a euro-priced offer in the local Mobile Money currency", async () => {
+    const onPaymentSuccess = vi.fn();
+    const onClose = vi.fn();
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce({
@@ -74,8 +76,8 @@ describe("temporary free checkout", () => {
         json: async () => ({
           success: true,
           invoice: {
-            creatorNetAmount: 100,
-            grossAmount: 100,
+            creatorNetAmount: 6500,
+            grossAmount: 6576,
             providerFee: 0,
             platformFee: 0,
             currency: "XAF",
@@ -87,10 +89,10 @@ describe("temporary free checkout", () => {
     render(
       <OfferCheckoutModal
         isOpen
-        onClose={() => {}}
+        onClose={onClose}
         offer={euroOffer}
         user={{ uid: "test-customer", name: "Client test", email: "client@example.test" }}
-        onPaymentSuccess={() => {}}
+        onPaymentSuccess={onPaymentSuccess}
       />,
     );
 
@@ -126,6 +128,12 @@ describe("temporary free checkout", () => {
     expect(fetchMock.mock.calls[1][0]).toBe("/api/payment/invoices/test-invoice/confirm");
     expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
       confirmationToken: "signed-test-receipt",
+    });
+    await waitFor(() => {
+      expect(onPaymentSuccess).toHaveBeenCalledWith(
+        expect.objectContaining({ companyId: "good-money", hasPaidOffer: true }),
+      );
+      expect(onClose).toHaveBeenCalledOnce();
     });
   });
 

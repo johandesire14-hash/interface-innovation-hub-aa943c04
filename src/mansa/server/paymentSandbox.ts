@@ -9,11 +9,13 @@ type PaymentStatus = "pending" | "confirmed" | "failed";
 
 type PaymentInvoice = {
   paymentId: string;
+  paymentAttemptId: string;
   customerUid: string;
   customerEmail: string;
   offerId: string;
   offerName: string;
   offerType: string;
+  billingCycle: "monthly" | "yearly" | "one_time";
   companyId: string;
   creatorId: string;
   grossAmount: number;
@@ -32,6 +34,7 @@ type PaymentInvoice = {
   createdAt: string;
   expiresAt?: string;
   confirmedAt?: string;
+  currentPeriodEnd?: string | null;
 };
 
 type SasPayTransaction = {
@@ -65,10 +68,12 @@ const MAX_INVOICE_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 type SignedPaymentReceipt = Pick<
   PaymentInvoice,
   | "paymentId"
+  | "paymentAttemptId"
   | "customerUid"
   | "offerId"
   | "offerName"
   | "offerType"
+  | "billingCycle"
   | "companyId"
   | "creatorId"
   | "grossAmount"
@@ -292,10 +297,15 @@ async function createPaymentInvoice(request: Request): Promise<Response> {
   const operatorId = asString(body.operatorId);
   const phoneNumber = asString(body.phoneNumber);
   const grossAmount = asPositiveAmount(body.grossAmount);
+  const requestedCycle = asString(body.billingCycle).toLowerCase();
   const returnUrl = asString(body.returnUrl);
+  const idempotencyKey = asString(body.idempotencyKey);
 
   if (!offerId) {
     return badRequest("L’offre sélectionnée est obligatoire.");
+  }
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)) {
+    return badRequest("La référence de cette tentative de paiement est invalide.");
   }
   if (!grossAmount || !currency || !countryCode || !operatorId || !phoneNumber) {
     return badRequest("Le montant, la devise, le pays, le réseau et le numéro sont obligatoires.");
@@ -325,14 +335,29 @@ async function createPaymentInvoice(request: Request): Promise<Response> {
 
   const storedOfferCurrency = normalizedCurrency((offer as any).currency);
   const storedOfferPrice = asPositiveAmount((offer as any).price_amount);
+  const storedBillingCycle = asString((offer as any).billing_cycle).toLowerCase() || "monthly";
   if (!storedOfferCurrency || !storedOfferPrice) return badRequest("Le prix de cette offre est invalide.");
+  const billingCycle = (requestedCycle || storedBillingCycle) as "monthly" | "yearly" | "one_time";
+  if (!(["monthly", "yearly", "one_time"] as string[]).includes(billingCycle)) {
+    return badRequest("La formule choisie n’est pas valide.");
+  }
+  if (
+    (storedBillingCycle === "one_time" && billingCycle !== "one_time") ||
+    (storedBillingCycle === "yearly" && billingCycle !== "yearly") ||
+    (storedBillingCycle === "monthly" && billingCycle === "one_time")
+  ) {
+    return badRequest("La formule choisie ne correspond pas à cette offre.");
+  }
   const paymentCurrency = SUPPORTED_CURRENCIES[currency as CurrencyCode];
   if (!paymentCurrency || !SUPPORTED_CURRENCIES[storedOfferCurrency as CurrencyCode]) {
     return badRequest("La devise choisie n’est pas prise en charge.");
   }
   // Le checkout propose le prix de base et, selon l’offre, un tarif annuel réduit.
   // Ces deux montants sont recalculés ici à partir du prix enregistré, jamais du navigateur.
-  const expectedAmounts = [storedOfferPrice, storedOfferPrice * 12 * 0.8].map((price) => {
+  const selectedBasePrice = billingCycle === "yearly" && storedBillingCycle === "monthly"
+    ? storedOfferPrice * 12 * 0.8
+    : storedOfferPrice;
+  const expectedAmounts = [selectedBasePrice].map((price) => {
     const converted = convertBetweenCurrencies(
       price,
       storedOfferCurrency as CurrencyCode,
@@ -348,7 +373,61 @@ async function createPaymentInvoice(request: Request): Promise<Response> {
 
   const { first_name, last_name } = splitCustomerName(asString(body.customerName) || customerEmail.split("@")[0]);
   const network = normalizeNetwork(operatorId, countryCode);
-  const idempotencyKey = crypto.randomUUID();
+
+  let paymentAttemptId = "";
+  try {
+    const admin = getSupabaseAdminClient();
+    const paymentFields = "id,user_id,offer_id,amount,currency,billing_cycle,status";
+    const findAttempt = () => admin
+      .from("payments")
+      .select(paymentFields)
+      .eq("idempotency_key", idempotencyKey)
+      .maybeSingle();
+    const existingAttempt = await findAttempt();
+    if (existingAttempt.error) throw existingAttempt.error;
+
+    let paymentAttempt = existingAttempt.data;
+    if (!paymentAttempt) {
+      const insertedAttempt = await admin.from("payments")
+        .insert({
+        idempotency_key: idempotencyKey,
+        user_id: customerUid,
+        offer_id: offerId,
+        amount: grossAmount,
+        currency,
+        billing_cycle: billingCycle,
+        status: "pending",
+        })
+        .select(paymentFields)
+        .single();
+      if (insertedAttempt.error?.code === "23505") {
+        const racedAttempt = await findAttempt();
+        if (racedAttempt.error || !racedAttempt.data) throw racedAttempt.error || insertedAttempt.error;
+        paymentAttempt = racedAttempt.data;
+      } else if (insertedAttempt.error || !insertedAttempt.data) {
+        throw insertedAttempt.error || new Error("Payment attempt was not saved.");
+      } else {
+        paymentAttempt = insertedAttempt.data;
+      }
+    }
+
+    const sameRequest = paymentAttempt.user_id === customerUid
+      && paymentAttempt.offer_id === offerId
+      && Math.abs(Number(paymentAttempt.amount) - grossAmount) <= 0.01
+      && String(paymentAttempt.currency).toUpperCase() === currency
+      && paymentAttempt.billing_cycle === billingCycle;
+    if (!sameRequest) {
+      return json({ success: false, error: "Cette référence de paiement a déjà été utilisée." }, 409);
+    }
+    if (paymentAttempt.status !== "pending") {
+      return json({ success: false, error: "Cette tentative de paiement est déjà terminée. Actualisez la page avant de réessayer." }, 409);
+    }
+    if (!paymentAttempt.id) throw new Error("Payment attempt was not saved.");
+    paymentAttemptId = String(paymentAttempt.id);
+  } catch (error) {
+    console.error("Could not record pending payment attempt:", error);
+    return json({ success: false, error: "La tentative de paiement n’a pas pu être enregistrée." }, 500);
+  }
 
   let sasPayResult: { response: Response; payload: SasPayResponse };
   try {
@@ -373,6 +452,11 @@ async function createPaymentInvoice(request: Request): Promise<Response> {
     });
   } catch (error) {
     console.error("SASPay payment request failed:", error);
+    try {
+      await getSupabaseAdminClient().from("payments")
+        .update({ status: "failed", updated_at: new Date().toISOString() })
+        .eq("id", paymentAttemptId).eq("status", "pending");
+    } catch { /* The durable pending attempt remains visible for later review. */ }
     return json({ success: false, error: "SASPay est momentanément indisponible." }, 502);
   }
 
@@ -383,18 +467,31 @@ async function createPaymentInvoice(request: Request): Promise<Response> {
     !sasPayData.id
   ) {
     console.error("SASPay rejected payment:", sasPayResult.payload);
+    await getSupabaseAdminClient().from("payments")
+      .update({ status: "failed", updated_at: new Date().toISOString() })
+      .eq("id", paymentAttemptId).eq("status", "pending");
     return json({ success: false, error: sasPayErrorMessage(sasPayResult.payload) }, sasPayResult.response.status || 502);
+  }
+
+  const { error: providerIdError } = await getSupabaseAdminClient().from("payments")
+    .update({ sas_pay_transaction_id: sasPayData.id, updated_at: new Date().toISOString() })
+    .eq("id", paymentAttemptId).eq("status", "pending");
+  if (providerIdError) {
+    console.error("SASPay payment ID could not be saved:", providerIdError);
+    return json({ success: false, error: "Le paiement a été créé, mais son suivi n’a pas pu être enregistré." }, 500);
   }
 
   const now = new Date().toISOString();
   const expiry = new Date(Date.now() + MAX_INVOICE_AGE_MS).toISOString();
   const invoice: PaymentInvoice = {
     paymentId: sasPayData.id,
+    paymentAttemptId,
     customerUid,
     customerEmail,
     offerId,
     offerName,
     offerType: asString(body.offerType) || "membership",
+    billingCycle,
     companyId,
     creatorId,
     grossAmount,
@@ -416,10 +513,12 @@ async function createPaymentInvoice(request: Request): Promise<Response> {
   };
   const confirmationToken = await signPaymentReceipt({
     paymentId: invoice.paymentId,
+    paymentAttemptId: invoice.paymentAttemptId,
     customerUid: invoice.customerUid,
     offerId: invoice.offerId,
     offerName: invoice.offerName,
     offerType: invoice.offerType,
+    billingCycle: invoice.billingCycle,
     companyId: invoice.companyId,
     creatorId: invoice.creatorId,
     grossAmount: invoice.grossAmount,
@@ -462,6 +561,9 @@ async function confirmPaymentInvoice(request: Request, paymentId: string): Promi
   }
 
   if (status === "SUCCESS") {
+    if (paymentData.id && paymentData.id !== paymentId) {
+      return json({ success: false, error: "L’identifiant confirmé par SASPay ne correspond pas à la facture." }, 409);
+    }
     const providerAmount = numericValue(paymentData.requested_amount, paymentData.amount);
     const providerCurrency = normalizedCurrency(paymentData.currency);
     if (providerAmount === null || Math.abs(providerAmount - receipt.grossAmount) > 0.01) {
@@ -471,36 +573,18 @@ async function confirmPaymentInvoice(request: Request, paymentId: string): Promi
       return json({ success: false, error: "La devise confirmée par SASPay ne correspond pas à la facture." }, 409);
     }
 
-    const invoice: PaymentInvoice = {
-      ...receipt,
-      customerEmail: auth.user.email || "",
-      paymentProvider: "saspay",
-      status: "confirmed",
-      providerFee: 0,
-      platformFee: 0,
-      creatorNetAmount: Number(paymentData.net_amount) || receipt.grossAmount,
-      confirmedAt: new Date().toISOString(),
-    };
+    let currentPeriodEnd: string | null = null;
+    let paymentApplied = true;
     try {
       const admin = getSupabaseAdminClient();
-      const { error } = await admin.from("member_entitlements").upsert(
-        {
-          member_id: receipt.customerUid,
-          offer_id: invoice.offerId,
-          status: "paid",
-          granted_at: invoice.confirmedAt,
-          provider: "saspay",
-          provider_reference: invoice.paymentId,
-          metadata: {
-            company_id: receipt.companyId,
-            currency: receipt.currency,
-            gross_amount: receipt.grossAmount,
-            verified_at: invoice.confirmedAt,
-          },
-        },
-        { onConflict: "member_id,offer_id" },
-      );
+      const { data: activation, error } = await admin.rpc("confirm_saspay_membership_payment", {
+        p_sas_pay_transaction_id: paymentId,
+        p_provider_amount: providerAmount,
+        p_provider_currency: providerCurrency,
+      });
       if (error) throw error;
+      currentPeriodEnd = activation?.current_period_end ? String(activation.current_period_end) : null;
+      paymentApplied = activation?.applied !== false;
 
       const { error: membershipError } = await auth.supabase.rpc("join_community", {
         p_community_id: receipt.companyId,
@@ -510,10 +594,24 @@ async function confirmPaymentInvoice(request: Request, paymentId: string): Promi
       console.error("Paid offer access activation failed:", error);
       return json({ success: false, error: "Le paiement est confirmé, mais l’accès n’a pas pu être activé." }, 500);
     }
-    return json({ success: true, invoice });
+    const invoice: PaymentInvoice = {
+      ...receipt,
+      customerEmail: auth.user.email || "",
+      paymentProvider: "saspay",
+      status: "confirmed",
+      providerFee: 0,
+      platformFee: 0,
+      creatorNetAmount: Number(paymentData.net_amount) || receipt.grossAmount,
+      confirmedAt: new Date().toISOString(),
+      currentPeriodEnd,
+    };
+    return json({ success: true, paymentApplied, invoice });
   }
 
   if (status === "FAILED" || status === "CANCELLED") {
+    await getSupabaseAdminClient().from("payments")
+      .update({ status: "failed", updated_at: new Date().toISOString() })
+      .eq("sas_pay_transaction_id", paymentId).eq("status", "pending");
     return json({ success: false, error: "Le paiement SASPay a échoué." }, 402);
   }
 

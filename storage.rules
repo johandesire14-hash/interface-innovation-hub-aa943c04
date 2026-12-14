@@ -45,9 +45,14 @@ service firebase.storage {
           && firestore.get(/databases/(default)/documents/products/$(productId)).data.get('creatorId', '') == request.auth.uid;
       }
       function hasActiveEntitlement() {
+        let entitlementPath = /databases/(default)/documents/offerEntitlements/$(productId)/members/$(request.auth.uid);
+        let entitlementData = firestore.get(entitlementPath).data;
         return signedIn()
-          && firestore.exists(/databases/(default)/documents/offerEntitlements/$(productId)/members/$(request.auth.uid))
-          && firestore.get(/databases/(default)/documents/offerEntitlements/$(productId)/members/$(request.auth.uid)).data.get('status', '') == 'active';
+          && firestore.exists(entitlementPath)
+          && entitlementData.get('status', '') == 'active'
+          && (!('currentPeriodEnd' in entitlementData)
+            || entitlementData.currentPeriodEnd == null
+            || entitlementData.currentPeriodEnd > request.time - duration.value(2, 'd'));
       }
       allow read: if isProductOwner() || hasActiveEntitlement();
       allow create, update: if isProductOwner() && request.resource.size < 250 * 1024 * 1024;

@@ -50,11 +50,15 @@ service cloud.firestore {
 
     function hasActiveOfferEntitlement(productId) {
       let entitlementPath = /databases/$(database)/documents/offerEntitlements/$(productId)/members/$(request.auth.uid);
+      let entitlementData = get(entitlementPath).data;
       return signedIn()
         && exists(entitlementPath)
-        && get(entitlementPath).data.get('status', '') == 'active'
-        && get(entitlementPath).data.get('memberUid', '') == request.auth.uid
-        && get(entitlementPath).data.get('productId', '') == productId;
+        && entitlementData.get('status', '') == 'active'
+        && entitlementData.get('memberUid', '') == request.auth.uid
+        && entitlementData.get('productId', '') == productId
+        && (!('currentPeriodEnd' in entitlementData)
+          || entitlementData.currentPeriodEnd == null
+          || entitlementData.currentPeriodEnd > request.time - duration.value(2, 'd'));
     }
 
     function canReadPrivateProductContent(productId) {
@@ -69,8 +73,12 @@ service cloud.firestore {
       return signedIn()
         && exists(/databases/$(database)/documents/memberEntitlements/$(request.auth.uid + '_' + productId))
         && get(/databases/$(database)/documents/memberEntitlements/$(request.auth.uid + '_' + productId)).data.get('memberUid', '') == request.auth.uid
-        && get(/databases/$(database)/documents/memberEntitlements/$(request.auth.uid + '_' + productId)).data.get('status', '') in ['paid', 'free']
-        && get(/databases/$(database)/documents/memberEntitlements/$(request.auth.uid + '_' + productId)).data.get('productId', '') == productId;
+        && get(/databases/$(database)/documents/memberEntitlements/$(request.auth.uid + '_' + productId)).data.get('status', '') == 'free'
+        && get(/databases/$(database)/documents/memberEntitlements/$(request.auth.uid + '_' + productId)).data.get('productId', '') == productId
+        && isActiveFreeProduct(
+          productId,
+          get(/databases/$(database)/documents/memberEntitlements/$(request.auth.uid + '_' + productId)).data.get('companyId', '')
+        );
     }
 
     function isActiveFreeProduct(productId, companyId) {
@@ -821,6 +829,8 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // Les paiements ne peuvent être confirmés que par un serveur de confiance.
+    // Un membre peut créer uniquement un droit gratuit pour une offre vérifiée.
     match /memberEntitlements/{entitlementId} {
       allow get: if signedIn() && resource.data.get('memberUid', '') == request.auth.uid;
       allow list: if false;
@@ -836,20 +846,13 @@ service cloud.firestore {
         && request.resource.data.get('productId', '').size() > 0
         && request.resource.data.get('companyId', '') is string
         && request.resource.data.get('verifiedAt', '') is string
-        && (
-          (request.resource.data.get('status', '') == 'paid'
-            && request.resource.data.get('invoiceId', '') is string
-            && request.resource.data.get('invoiceId', '').size() > 0)
-          || (request.resource.data.get('status', '') == 'free'
-            && !request.resource.data.keys().hasAny(['invoiceId'])
-            && isActiveFreeProduct(
-              request.resource.data.productId,
-              request.resource.data.companyId
-            ))
+        && request.resource.data.get('status', '') == 'free'
+        && !request.resource.data.keys().hasAny(['invoiceId'])
+        && isActiveFreeProduct(
+          request.resource.data.productId,
+          request.resource.data.companyId
         );
-      allow update: if signedIn()
-        && resource.data.get('memberUid', '') == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['verifiedAt']);
+      allow update: if false;
       allow delete: if false;
     }
 

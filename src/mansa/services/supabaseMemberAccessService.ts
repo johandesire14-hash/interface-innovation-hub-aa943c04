@@ -22,12 +22,16 @@ const isActiveEntitlement = (entitlement: MemberEntitlementRow): boolean => {
   if (!["free", "paid", "trial"].includes(String(entitlement.status))) return false;
 
   const expiry =
+    entitlement.current_period_end ||
     entitlement.expires_at ||
     entitlement.expiresAt ||
     entitlement.valid_until ||
     entitlement.ends_at ||
     entitlement.trial_ends_at;
-  return !expiry || new Date(expiry).getTime() > Date.now();
+  const graceMs = entitlement.status === "paid" && entitlement.current_period_end
+    ? 2 * 24 * 60 * 60 * 1000
+    : 0;
+  return !expiry || new Date(expiry).getTime() + graceMs > Date.now();
 };
 
 const buildSubscription = (
@@ -40,6 +44,7 @@ const buildSubscription = (
   const unlockedOfferIds = unique(activeEntitlements.map((item) => item.offer_id));
   const authorizedOffers = offers.filter((offer) => unlockedOfferIds.includes(offer.id));
   const firstOffer = authorizedOffers[0];
+  const firstEntitlement = activeEntitlements.find((item) => item.offer_id === firstOffer?.id);
   const includedApps = unique([
     "dashboard",
     "support",
@@ -57,6 +62,8 @@ const buildSubscription = (
     ...(community.colorGradient ? { companyGradient: community.colorGradient } : {}),
     productName: firstOffer?.title || "Adhésion à la communauté",
     ...(firstOffer?.id ? { productId: firstOffer.id } : {}),
+    ...(firstEntitlement?.current_period_end ? { currentPeriodEnd: firstEntitlement.current_period_end } : {}),
+    ...(firstOffer?.billingCycle ? { billingCycle: firstOffer.billingCycle } : {}),
     priceDisplay: firstOffer?.priceDisplay || "Gratuit",
     status: "active",
     ...(membership.joinedAt ? { subscribedAt: membership.joinedAt } : {}),

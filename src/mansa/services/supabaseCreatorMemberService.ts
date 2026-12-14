@@ -35,6 +35,7 @@ interface EntitlementRow {
   member_id: string;
   offer_id: string;
   status: string;
+  current_period_end?: string | null;
   expires_at?: string | null;
   expiresAt?: string | null;
   valid_until?: string | null;
@@ -53,12 +54,13 @@ interface ProfileRow {
 const activeStatuses = new Set(["free", "paid", "trial"]);
 
 const getExpiry = (row: EntitlementRow): string | null =>
-  row.expires_at || row.expiresAt || row.valid_until || row.ends_at || row.trial_ends_at || null;
+  row.current_period_end || row.expires_at || row.expiresAt || row.valid_until || row.ends_at || row.trial_ends_at || null;
 
 const isActiveEntitlement = (row: EntitlementRow): boolean => {
   if (!activeStatuses.has(String(row.status))) return false;
   const expiry = getExpiry(row);
-  return !expiry || new Date(expiry).getTime() > Date.now();
+  const graceMs = row.status === "paid" && row.current_period_end ? 2 * 24 * 60 * 60 * 1000 : 0;
+  return !expiry || new Date(expiry).getTime() + graceMs > Date.now();
 };
 
 const throwReadError = (resource: string, error: { message?: string } | null): never => {
@@ -173,7 +175,7 @@ export async function fetchCreatorOfferActiveUserCounts(
 
   const { data: entitlements, error: entitlementError } = await supabase
     .from("member_entitlements")
-    .select("member_id, offer_id, status, expires_at")
+    .select("member_id, offer_id, status, expires_at, current_period_end")
     .in("offer_id", offerIds);
   if (entitlementError) throwReadError("les droits des offres", entitlementError);
 

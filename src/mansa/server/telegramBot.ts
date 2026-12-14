@@ -221,9 +221,10 @@ export async function createMemberTelegramInvite(
     .filter((item) => {
       const status = String(item.status || "").toLowerCase();
       const expiryValue =
-        item.expires_at || item.expiresAt || item.valid_until || item.ends_at || item.trial_ends_at;
+        item.current_period_end || item.expires_at || item.expiresAt || item.valid_until || item.ends_at || item.trial_ends_at;
       const expiry = expiryValue ? Date.parse(String(expiryValue)) : Number.POSITIVE_INFINITY;
-      return ["free", "paid", "trial"].includes(status) && expiry > now;
+      const graceMs = status === "paid" && item.current_period_end ? 2 * 24 * 60 * 60 * 1000 : 0;
+      return ["free", "paid", "trial"].includes(status) && expiry + graceMs > now;
     })
     .map((item) => String(item.offer_id || ""))
     .filter(Boolean);

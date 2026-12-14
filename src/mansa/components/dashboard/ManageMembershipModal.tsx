@@ -1,5 +1,5 @@
 // @ts-nocheck
-import React, { useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import {
   X,
   ShieldCheck,
@@ -14,6 +14,10 @@ import {
 } from "lucide-react";
 import { EnterpriseSubscription } from "../../types";
 import { useModalDismiss } from "../../hooks/useModalDismiss";
+import {
+  fetchSubscriptionPaymentHistory,
+  type SubscriptionPaymentHistoryItem,
+} from "../../services/supabaseSubscriptionBillingService";
 
 interface ManageMembershipModalProps {
   isOpen: boolean;
@@ -23,6 +27,8 @@ interface ManageMembershipModalProps {
   onCancelSubscription: () => void;
   onLeaveCompany: () => void;
   onViewOffers?: () => void;
+  onRenew?: () => void;
+  userId?: string;
   lang?: "fr" | "en";
 }
 
@@ -34,6 +40,8 @@ export const ManageMembershipModal: React.FC<ManageMembershipModalProps> = ({
   onCancelSubscription,
   onLeaveCompany,
   onViewOffers,
+  onRenew,
+  userId,
   lang = "fr",
 }) => {
   const { overlayProps, contentProps } = useModalDismiss({ isOpen, onClose });
@@ -42,6 +50,27 @@ export const ManageMembershipModal: React.FC<ManageMembershipModalProps> = ({
   const [confirmLeaveOpen, setConfirmLeaveOpen] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [feedbackNotice, setFeedbackNotice] = useState<string | null>(null);
+  const [paymentHistory, setPaymentHistory] = useState<SubscriptionPaymentHistoryItem[]>([]);
+  const [historyError, setHistoryError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    if (!isOpen || !userId || !subscription.productId) {
+      setPaymentHistory([]);
+      return () => { active = false; };
+    }
+    void fetchSubscriptionPaymentHistory(userId, subscription.productId)
+      .then((rows) => {
+        if (active) {
+          setPaymentHistory(rows);
+          setHistoryError(null);
+        }
+      })
+      .catch(() => {
+        if (active) setHistoryError("L’historique des paiements est momentanément indisponible.");
+      });
+    return () => { active = false; };
+  }, [isOpen, userId, subscription.productId]);
 
   if (!isOpen) return null;
 
@@ -142,40 +171,42 @@ export const ManageMembershipModal: React.FC<ManageMembershipModalProps> = ({
                   <div className="flex items-center gap-2 text-zinc-300">
                     <Calendar className="size-3.5 text-zinc-400 shrink-0" />
                     <span>
-                      Début : <strong className="text-white font-medium">{subscription.subscribedAt || "15 Janv. 2026"}</strong>
+                      Début : <strong className="text-white font-medium">{subscription.subscribedAt ? new Date(subscription.subscribedAt).toLocaleDateString("fr-FR") : "—"}</strong>
                     </span>
                   </div>
                   <div className="flex items-center gap-2 text-zinc-300">
                     <CreditCard className="size-3.5 text-zinc-400 shrink-0" />
                     <span>
-                      Renouvellement : <strong className="text-white font-medium">Mensuel</strong>
+                      Formule : <strong className="text-white font-medium">{subscription.billingCycle === "yearly" ? "Annuelle" : subscription.billingCycle === "one_time" ? "Paiement unique" : "Mensuelle"}</strong>
                     </span>
                   </div>
                   <div className="sm:col-span-2 flex items-center gap-2 text-zinc-400 text-[11px]">
                     <Info className="size-3.5 text-indigo-400 shrink-0" />
-                    <span>Prochaine échéance : <span className="text-zinc-200 font-medium">15 Oct. 2026</span></span>
+                    <span>
+                      {subscription.currentPeriodEnd
+                        ? <>Date de fin : <span className="text-zinc-200 font-medium">{new Date(subscription.currentPeriodEnd).toLocaleDateString("fr-FR")}</span></>
+                        : subscription.billingCycle === "one_time"
+                          ? <span className="text-zinc-200 font-medium">Accès permanent — achat unique</span>
+                          : "Date de fin indisponible"}
+                    </span>
                   </div>
                 </div>
 
                 {/* Informations importantes liées à l'abonnement */}
                 <div className="p-3 rounded-lg bg-white/[0.03] border border-white/5 text-xs text-zinc-400 space-y-1.5">
                   <div className="font-semibold text-zinc-300">Informations importantes :</div>
-                  <ul className="space-y-1 list-disc list-inside text-[11px] leading-relaxed">
-                    <li>Accès direct aux canaux Telegram/Discord VIP et alertes en direct.</li>
-                    <li>Prélèvement automatique à chaque échéance mensuelle.</li>
-                    <li>En cas de résiliation, vos accès restent disponibles jusqu'à l'échéance.</li>
-                  </ul>
+                  <p className="text-[11px] leading-relaxed">Paiement manuel, renouvelle avant la date de fin.</p>
                 </div>
 
-                {/* Action de gestion : Résilier uniquement lorsque permis */}
-                <div className="pt-2 flex justify-end">
+                {subscription.billingCycle !== "one_time" && onRenew && (
                   <button
-                    onClick={() => setConfirmCancelOpen(true)}
-                    className="px-3.5 py-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 hover:text-rose-200 text-xs font-semibold transition-all cursor-pointer"
+                    type="button"
+                    onClick={() => { onClose(); onRenew(); }}
+                    className="w-full rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-black transition-colors hover:bg-emerald-400"
                   >
-                    Résilier
+                    Renouveler
                   </button>
-                </div>
+                )}
               </div>
             ) : (
               /* Aucun abonnement actif */
@@ -206,6 +237,23 @@ export const ManageMembershipModal: React.FC<ManageMembershipModalProps> = ({
                 )}
               </div>
             )}
+
+            <section className="space-y-2 border-t border-white/10 pt-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">Historique des paiements</h3>
+              {historyError && <p className="text-xs text-amber-300">{historyError}</p>}
+              {!historyError && paymentHistory.length === 0 && (
+                <p className="text-xs text-zinc-500">Aucun paiement enregistré pour cette offre.</p>
+              )}
+              {paymentHistory.map((payment) => (
+                <div key={payment.id} className="flex items-center justify-between gap-3 rounded-lg bg-white/[0.03] px-3 py-2 text-xs">
+                  <span className="text-zinc-300">{new Date(payment.createdAt).toLocaleDateString("fr-FR")}</span>
+                  <span className="font-medium text-white">{payment.amount.toLocaleString("fr-FR")} {payment.currency}</span>
+                  <span className={payment.status === "success" ? "text-emerald-300" : payment.status === "failed" ? "text-rose-300" : "text-amber-300"}>
+                    {payment.status === "success" ? "Confirmé" : payment.status === "failed" ? "Échoué" : "En attente"}
+                  </span>
+                </div>
+              ))}
+            </section>
           </div>
 
           {!isCompanyOwner && (
