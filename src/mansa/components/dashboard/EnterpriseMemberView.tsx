@@ -234,6 +234,7 @@ interface EnterpriseMemberViewProps {
     onBack: () => void,
   ) => React.ReactNode;
   onCheckoutOpenChange?: (open: boolean) => void;
+  onPaymentConfirmed?: (companyId: string) => void | Promise<void>;
 }
 
 export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
@@ -253,6 +254,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
   onOpenCreatorAppWorkspace,
   renderCreatorAppWorkspace,
   onCheckoutOpenChange,
+  onPaymentConfirmed,
 }) => {
   // Navigation inside the enterprise hub - defaults to "accueil" for company home view
   const [activeTab, setActiveTab] = useState<
@@ -4258,8 +4260,14 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
             if (newSub.hasPaidOffer && !isCompanyOwner) {
               setActiveTab("accueil");
               setCompanyTab("accueil");
+              if (onPaymentConfirmed) {
+                void onPaymentConfirmed(newSub.companyId);
+              } else {
+                window.dispatchEvent(new Event("mansa_member_access_refresh_requested"));
+              }
+            } else {
+              window.dispatchEvent(new Event("mansa_member_access_refresh_requested"));
             }
-            window.dispatchEvent(new Event("mansa_member_access_refresh_requested"));
           }}
           user={user}
         />

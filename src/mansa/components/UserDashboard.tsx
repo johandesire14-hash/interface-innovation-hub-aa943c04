@@ -2161,6 +2161,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             subscription={currentCommunitySub}
             lang={lang}
             onCheckoutOpenChange={setIsMemberCheckoutOpen}
+            onPaymentConfirmed={async (companyId) => {
+              await refreshMemberAccess();
+              setActiveWorkspaceId("personnel");
+              setSelectedCommunitySubId(companyId);
+              setActiveNav("communaute");
+            }}
             onBackToPersonal={() => {
               if (previewCommunitySubId) {
                 setMemberSubscriptions((prev) => {
