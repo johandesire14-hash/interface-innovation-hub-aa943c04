@@ -130,12 +130,18 @@ describe("temporary free checkout", () => {
     expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
       confirmationToken: "signed-test-receipt",
     });
-    await waitFor(() => {
-      expect(onPaymentSuccess).toHaveBeenCalledWith(
-        expect.objectContaining({ companyId: "good-money", hasPaidOffer: true }),
-      );
-      expect(onClose).toHaveBeenCalledOnce();
-    });
+    expect(await screen.findByRole("heading", { name: "Paiement réussi" })).toBeInTheDocument();
+    expect(screen.getByText("Redirection vers votre espace membre…")).toBeInTheDocument();
+    expect(onPaymentSuccess).not.toHaveBeenCalled();
+    await waitFor(
+      () => {
+        expect(onPaymentSuccess).toHaveBeenCalledWith(
+          expect.objectContaining({ companyId: "good-money", hasPaidOffer: true }),
+        );
+        expect(onClose).toHaveBeenCalledOnce();
+      },
+      { timeout: 5000 },
+    );
   });
 
   it("converts an offer to zero cost for a non-manager, without mutating its source", () => {

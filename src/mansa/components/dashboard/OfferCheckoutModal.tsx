@@ -261,6 +261,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
 
   const isPayButtonDisabled =
     isProcessing || (offer.pricingType === "paid" && !isCompanyOwner && !isMobileMoneyValid);
+  const isConfirmedPaidCustomerCheckout = !isCompanyOwner && offer.pricingType === "paid";
 
   const waitForSasPayConfirmation = async (
     paymentId: string,
@@ -556,9 +557,12 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
         }).catch((err) => console.warn("Could not log sale transaction:", err));
       }
 
-      if (!isCompanyOwner && offer.pricingType === "paid") {
-        onPaymentSuccess(newSub);
-        onClose();
+      if (isConfirmedPaidCustomerCheckout) {
+        setIsCompleted(true);
+        window.setTimeout(() => {
+          onPaymentSuccess(newSub);
+          onClose();
+        }, 3000);
         return;
       }
       setIsCompleted(true);
@@ -578,7 +582,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
     onClose,
     closeOnEscape: true,
     lockScroll: true,
-    disabled: isProcessing,
+    disabled: isProcessing || (isConfirmedPaidCustomerCheckout && isCompleted),
   });
 
   if (isCompleted && createdSubscription) {
@@ -587,18 +591,38 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
         <div className="w-full max-w-[510px] rounded-2xl border border-white/10 bg-[#101012] p-6 text-center text-white shadow-2xl">
           <CheckCircle2 className="mx-auto mb-4 size-12 text-emerald-400" />
           <h2 className="text-xl font-black">
-            {createdSubscription.hasPaidOffer ? "Paiement validé avec succès !" : "Bienvenue !"}
+            {isConfirmedPaidCustomerCheckout
+              ? "Paiement réussi"
+              : createdSubscription.hasPaidOffer
+                ? "Paiement validé avec succès !"
+                : "Bienvenue !"}
           </h2>
-          <p className="mt-2 text-sm text-zinc-300">
-            Votre accès à {offer.title} est maintenant disponible.
-          </p>
-          <button
-            type="button"
-            onClick={handleFinalConfirm}
-            className="mt-6 w-full rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-black hover:bg-emerald-400"
-          >
-            Accéder à l'entreprise
-          </button>
+          {isConfirmedPaidCustomerCheckout ? (
+            <>
+              <p className="mt-2 text-sm text-zinc-300">
+                Redirection vers votre espace membre…
+              </p>
+              <div
+                className="mx-auto mt-6 h-2 w-56 max-w-full overflow-hidden rounded-full bg-zinc-800"
+                aria-hidden="true"
+              >
+                <div className="h-full w-1/2 animate-pulse rounded-full bg-emerald-500" />
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="mt-2 text-sm text-zinc-300">
+                Votre accès à {offer.title} est maintenant disponible.
+              </p>
+              <button
+                type="button"
+                onClick={handleFinalConfirm}
+                className="mt-6 w-full rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-black hover:bg-emerald-400"
+              >
+                Accéder à l'entreprise
+              </button>
+            </>
+          )}
         </div>
       </div>
     );
