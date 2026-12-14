@@ -1183,7 +1183,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             setSelectedCommunitySubId(paidCompanyId);
             setActiveNav("communaute");
           }
-          await new Promise((resolve) => window.setTimeout(resolve, 1800));
+          await new Promise((resolve) => window.setTimeout(resolve, 3000));
           if (!cancelled) setPaymentSuccessVisible(false);
           return;
         }
@@ -2059,6 +2059,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             <CheckCircle2 className="mx-auto mb-5 size-14 text-emerald-400" aria-hidden="true" />
             <h1 className="text-2xl font-semibold text-white">Paiement réussi</h1>
             <p className="mt-3 text-sm text-zinc-300">Redirection vers votre espace membre…</p>
+            <div
+              className="mx-auto mt-7 h-2 w-56 max-w-full overflow-hidden rounded-full bg-zinc-800"
+              aria-hidden="true"
+            >
+              <div className="h-full w-1/2 animate-pulse rounded-full bg-emerald-500" />
+            </div>
           </div>
         </div>
       )}

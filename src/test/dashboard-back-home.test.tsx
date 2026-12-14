@@ -268,7 +268,7 @@ describe("retour à l'accueil depuis les quatre applications", () => {
     await waitFor(
       () =>
         expect(screen.queryByRole("heading", { name: "Paiement réussi" })).not.toBeInTheDocument(),
-      { timeout: 4000 },
+      { timeout: 5000 },
     );
     expect(await screen.findAllByText("Communauté payée")).not.toHaveLength(0);
   });
