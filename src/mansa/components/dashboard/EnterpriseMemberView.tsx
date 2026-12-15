@@ -235,6 +235,7 @@ interface EnterpriseMemberViewProps {
   ) => React.ReactNode;
   onCheckoutOpenChange?: (open: boolean) => void;
   onPaymentConfirmed?: (companyId: string) => void | Promise<void>;
+  openPurchasedContentRequest?: string | null;
 }
 
 export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
@@ -255,6 +256,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
   renderCreatorAppWorkspace,
   onCheckoutOpenChange,
   onPaymentConfirmed,
+  openPurchasedContentRequest,
 }) => {
   // Navigation inside the enterprise hub - defaults to "accueil" for company home view
   const [activeTab, setActiveTab] = useState<
@@ -526,20 +528,32 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
   // Ressources strictement autorisées pour ce membre et cette entreprise
   const authorizedTelegramChannels = React.useMemo(() => {
-    return getMemberAuthorizedTelegramChannels(
+    const catalogChannels = getMemberAuthorizedTelegramChannels(
       companyId,
       scopedMemberUnlockedOfferIds,
       memberPurchasedOffers,
     );
-  }, [companyId, scopedMemberUnlockedOfferIds, memberPurchasedOffers]);
+    const subscriptionChannels = currentSub.telegramChannels || [];
+    return Array.from(
+      new Map(
+        [...catalogChannels, ...subscriptionChannels].map((channel) => [channel.id, channel]),
+      ).values(),
+    );
+  }, [companyId, currentSub.telegramChannels, scopedMemberUnlockedOfferIds, memberPurchasedOffers]);
 
   const authorizedDiscordChannels = React.useMemo(() => {
-    return getMemberAuthorizedDiscordChannels(
+    const catalogChannels = getMemberAuthorizedDiscordChannels(
       companyId,
       scopedMemberUnlockedOfferIds,
       memberPurchasedOffers,
     );
-  }, [companyId, scopedMemberUnlockedOfferIds, memberPurchasedOffers]);
+    const subscriptionChannels = currentSub.discordChannels || [];
+    return Array.from(
+      new Map(
+        [...catalogChannels, ...subscriptionChannels].map((channel) => [channel.id, channel]),
+      ).values(),
+    );
+  }, [companyId, currentSub.discordChannels, scopedMemberUnlockedOfferIds, memberPurchasedOffers]);
 
   const authorizedEbooks = React.useMemo(() => {
     return getMemberAuthorizedEbooks(
@@ -1343,6 +1357,14 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     if (!offer) return;
     openResourceModal(app === "courses" ? "courses" : "files");
   };
+
+  React.useEffect(() => {
+    if (!openPurchasedContentRequest) return;
+    // Après un paiement, rester sur l'accueil de l'espace membre.
+    // Le membre choisit lui-même Telegram, Discord ou un autre contenu.
+    setActiveTab("accueil");
+    setCompanyTab("accueil");
+  }, [openPurchasedContentRequest]);
 
   // Redirection automatique si onglet non autorisé
   React.useEffect(() => {

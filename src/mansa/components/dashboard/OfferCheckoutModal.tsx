@@ -559,10 +559,6 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
 
       if (isConfirmedPaidCustomerCheckout) {
         setIsCompleted(true);
-        window.setTimeout(() => {
-          onPaymentSuccess(newSub);
-          onClose();
-        }, 3000);
         return;
       }
       setIsCompleted(true);
@@ -600,14 +596,15 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
           {isConfirmedPaidCustomerCheckout ? (
             <>
               <p className="mt-2 text-sm text-zinc-300">
-                Redirection vers votre espace membre…
+                Votre paiement a été confirmé. Continuez vers votre espace membre.
               </p>
-              <div
-                className="mx-auto mt-6 h-2 w-56 max-w-full overflow-hidden rounded-full bg-zinc-800"
-                aria-hidden="true"
+              <button
+                type="button"
+                onClick={handleFinalConfirm}
+                className="mt-6 w-full rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-black hover:bg-emerald-400"
               >
-                <div className="h-full w-1/2 animate-pulse rounded-full bg-emerald-500" />
-              </div>
+                Continuer
+              </button>
             </>
           ) : (
             <>

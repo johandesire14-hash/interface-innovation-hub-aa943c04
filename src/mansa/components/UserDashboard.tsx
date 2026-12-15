@@ -1120,6 +1120,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string>("personnel");
   const [isCompanyOnboardingOpen, setIsCompanyOnboardingOpen] = useState(false);
   const [paymentSuccessVisible, setPaymentSuccessVisible] = useState(false);
+  const [openPurchasedContentRequest, setOpenPurchasedContentRequest] = useState<string | null>(null);
 
   useEffect(() => {
     if (authLoading || !user?.uid || typeof window === "undefined") return;
@@ -1182,9 +1183,8 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             setActiveWorkspaceId("personnel");
             setSelectedCommunitySubId(paidCompanyId);
             setActiveNav("communaute");
+            setOpenPurchasedContentRequest(`${paidCompanyId}:${Date.now()}`);
           }
-          await new Promise((resolve) => window.setTimeout(resolve, 3000));
-          if (!cancelled) setPaymentSuccessVisible(false);
           return;
         }
         if (result.pending || response.status === 202 || response.status >= 500) {
@@ -2058,13 +2058,20 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
           <div role="status" aria-live="polite" className="max-w-md">
             <CheckCircle2 className="mx-auto mb-5 size-14 text-emerald-400" aria-hidden="true" />
             <h1 className="text-2xl font-semibold text-white">Paiement réussi</h1>
-            <p className="mt-3 text-sm text-zinc-300">Redirection vers votre espace membre…</p>
-            <div
-              className="mx-auto mt-7 h-2 w-56 max-w-full overflow-hidden rounded-full bg-zinc-800"
-              aria-hidden="true"
+            <p className="mt-3 text-sm text-zinc-300">
+              Votre paiement a été confirmé. Continuez vers l’espace membre de la communauté.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveWorkspaceId("personnel");
+                setActiveNav("communaute");
+                setPaymentSuccessVisible(false);
+              }}
+              className="mt-7 w-full rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-black hover:bg-emerald-400"
             >
-              <div className="h-full w-1/2 animate-pulse rounded-full bg-emerald-500" />
-            </div>
+              Continuer
+            </button>
           </div>
         </div>
       )}
@@ -2160,12 +2167,14 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
           <EnterpriseMemberView
             subscription={currentCommunitySub}
             lang={lang}
+            openPurchasedContentRequest={openPurchasedContentRequest}
             onCheckoutOpenChange={setIsMemberCheckoutOpen}
             onPaymentConfirmed={async (companyId) => {
               await refreshMemberAccess();
               setActiveWorkspaceId("personnel");
               setSelectedCommunitySubId(companyId);
               setActiveNav("communaute");
+              setOpenPurchasedContentRequest(`${companyId}:${Date.now()}`);
             }}
             onBackToPersonal={() => {
               if (previewCommunitySubId) {
