@@ -1364,6 +1364,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     // Le membre choisit lui-même Telegram, Discord ou un autre contenu.
     setActiveTab("accueil");
     setCompanyTab("accueil");
+    setIsMobileCompanyNavOpen(true);
+    setIsMobileSidebarOpen(false);
   }, [openPurchasedContentRequest]);
 
   // Redirection automatique si onglet non autorisé
@@ -4203,35 +4205,13 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
               currentSub?.productId === checkoutModalOffer.id)
           }
           currentPeriodEnd={currentSub?.productId === checkoutModalOffer.id ? currentSub.currentPeriodEnd : null}
-          onAccessContent={(off) => {
-            const isOfferTg =
-              off.includedApps?.includes("Telegram") ||
-              (off.telegramChannels && off.telegramChannels.length > 0);
-            const isOfferDc =
-              off.includedApps?.includes("Discord") ||
-              (off.discordChannels && off.discordChannels.length > 0);
-            const isOfferEb =
-              off.type === "ebook" ||
-              (off.ebooks && off.ebooks.length > 0) ||
-              Boolean(off.digitalFiles?.length);
-            const isOfferCo =
-              off.type === "course" ||
-              (off.courses && off.courses.length > 0) ||
-              Boolean(off.courseModules?.length);
-
-            if (isOfferTg) {
-              setActiveTab("telegram");
-              setTelegramFlowStep("channels_list");
-            } else if (isOfferDc) {
-              setActiveTab("discord");
-              setDiscordFlowStep("channels_list");
-            } else if (isOfferEb) {
-              openResourceModal("files");
-            } else if (isOfferCo) {
-              openResourceModal("courses");
-            } else {
-              setActiveTab("accueil");
-            }
+          onAccessContent={() => {
+            // Le bouton de sortie du paiement mène toujours à l'accueil membre.
+            // Les contenus restent accessibles depuis le menu, sur action explicite.
+            setActiveTab("accueil");
+            setCompanyTab("accueil");
+            setIsMobileCompanyNavOpen(true);
+            setIsMobileSidebarOpen(false);
           }}
           onPaymentSuccess={(newSub) => {
             // Update includedApps and unlockedProductIds for current enterprise
@@ -4282,6 +4262,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
             if (newSub.hasPaidOffer && !isCompanyOwner) {
               setActiveTab("accueil");
               setCompanyTab("accueil");
+              setIsMobileCompanyNavOpen(true);
+              setIsMobileSidebarOpen(false);
               if (onPaymentConfirmed) {
                 void onPaymentConfirmed(newSub.companyId);
               } else {
