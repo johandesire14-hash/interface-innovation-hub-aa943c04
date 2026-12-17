@@ -134,19 +134,18 @@ export async function validateLicense(key: string) {
         </div>
 
         {/* Tab Selector */}
-        <div className="flex flex-wrap items-center justify-center gap-2 pb-8">
+        <div className="mansa-tab-list flex flex-wrap items-center justify-center gap-2 pb-8">
           {TABS.map((tab) => {
             const isSelected = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
+                aria-pressed={isSelected}
                 onClick={() => {
                   if (isEmbedTabId(tab.id)) setActiveTab(tab.id);
                 }}
-                className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
-                  isSelected
-                    ? "bg-[#FA4616] text-white shadow-[0_4px_0_0_#C4350F]"
-                    : "border border-white/10 bg-[#121316] text-zinc-400 hover:text-white hover:border-white/20"
+                className={`mansa-tab-trigger flex items-center gap-2 px-5 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
+                  isSelected ? "" : "text-zinc-400 hover:text-white"
                 }`}
               >
                 {tab.id === "checkout" && <CreditCard className="size-3.5" />}

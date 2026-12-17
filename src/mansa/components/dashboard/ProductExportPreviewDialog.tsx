@@ -63,7 +63,7 @@ export function ProductExportPreviewDialog({
           <DialogTitle className="text-white">Aperçu du tableau</DialogTitle>
         </DialogHeader>
 
-        <div className="flex shrink-0 gap-2 overflow-x-auto border-b border-white/10 pb-2" role="tablist" aria-label="Feuilles de l’export">
+        <div className="mansa-tab-list flex shrink-0 gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Feuilles de l’export">
           {sheets.map((sheet) => (
             <button
               key={sheet.name}
@@ -71,9 +71,9 @@ export function ProductExportPreviewDialog({
               role="tab"
               aria-selected={activeSheet.name === sheet.name}
               onClick={() => setActiveSheetName(sheet.name)}
-              className={`shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+              className={`mansa-tab-trigger shrink-0 px-3 py-2 text-xs font-semibold transition-colors ${
                 activeSheet.name === sheet.name
-                  ? "bg-[#00C805]/15 text-[#00C805]"
+                  ? ""
                   : "text-zinc-400 hover:bg-white/[0.06] hover:text-white"
               }`}
             >

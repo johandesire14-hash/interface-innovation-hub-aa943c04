@@ -89,14 +89,15 @@ export const PaymentMethodsTemplate: React.FC<PaymentMethodsTemplateProps> = ({
         <h3 className="text-2xl font-bold text-white">Méthodes de paiement</h3>
       </div>
 
-      <div className="overflow-x-auto border-b border-white/10">
-        <div className="flex min-w-max items-end gap-7">
+      <div className="overflow-x-auto">
+        <div className="mansa-tab-list flex min-w-max items-center gap-7 px-2">
           {categories.map(([id, label]) => (
             <button
               key={id}
               type="button"
               onClick={() => onPaymentCategoryChange(id)}
-              className={`border-b-2 border-transparent px-1 pb-3 text-sm transition-colors ${paymentCategory === id ? "font-bold text-white" : "font-semibold text-zinc-500 hover:text-zinc-200"}`}
+              aria-pressed={paymentCategory === id}
+              className={`mansa-tab-trigger px-1 py-3 text-sm transition-colors ${paymentCategory === id ? "font-bold" : "font-semibold text-zinc-500 hover:text-zinc-200"}`}
             >
               {label}
             </button>

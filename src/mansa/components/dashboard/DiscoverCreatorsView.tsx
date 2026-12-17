@@ -341,15 +341,14 @@ export const DiscoverCreatorsView: React.FC<DiscoverCreatorsViewProps> = ({
           </div>
 
           {/* Category Chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full sm:w-auto pb-1 sm:pb-0">
+          <div className="mansa-tab-list flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full sm:w-auto pb-1 sm:pb-0">
             {categories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                  selectedCategory === cat.id
-                    ? "bg-white text-black font-bold shadow-sm"
-                    : "bg-white/[0.03] text-zinc-400 hover:text-white hover:bg-white/5 border border-white/5"
+                aria-pressed={selectedCategory === cat.id}
+                className={`mansa-tab-trigger px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                  selectedCategory === cat.id ? "font-bold" : "hover:bg-white/5"
                 }`}
               >
                 {cat.label}

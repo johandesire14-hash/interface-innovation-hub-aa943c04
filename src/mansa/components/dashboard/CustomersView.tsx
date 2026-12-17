@@ -374,7 +374,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
       <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-4 space-y-4">
         {/* Filters and search */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
+          <div className="mansa-tab-list flex flex-wrap items-center gap-1.5 w-full md:w-auto">
             {[
               { id: "all", label: "Tous les membres" },
               { id: "active", label: "Actifs" },
@@ -384,10 +384,11 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
               <button
                 key={t.id}
                 onClick={() => setStatusFilter(t.id as any)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                aria-pressed={statusFilter === t.id}
+                className={`mansa-tab-trigger px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   statusFilter === t.id
-                    ? "bg-[#0055ff] text-white"
-                    : "bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white"
+                    ? ""
+                    : "hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {t.label}

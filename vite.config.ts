@@ -18,6 +18,7 @@ export default defineConfig({
   vite: {
     server: {
       allowedHosts: [
+        "5173-i2ul3mmpj9qqnt9czmbgb-c8eb77c1.us5.manus.computer",
         "5173-io376eo6bf2s2gn7c2e73-a4cead96.us5.manus.computer",
         "5173-iqza0s83l1i7o2j61bip8-ffc082ce.us3.manus.computer",
         "8080-izefknh67osd0i36z6yld-deefc6a8.us5.manus.computer",

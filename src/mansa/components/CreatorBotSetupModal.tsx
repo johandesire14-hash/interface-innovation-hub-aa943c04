@@ -243,15 +243,12 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
 
         {/* Platform Switcher Tabs (Only shown if mode is "both") */}
         {effectiveMode === "both" && (
-          <div className="flex border-b border-white/10 bg-[#101217] px-6">
+          <div className="mansa-tab-list flex border-b border-white/10 px-6">
             <button
               type="button"
               onClick={() => setActiveTab("telegram")}
-              className={`flex items-center gap-2 py-3 px-4 text-xs font-bold border-b-2 transition-all cursor-pointer ${
-                activeTab === "telegram"
-                  ? "border-[#229ED9] text-white bg-white/[0.03]"
-                  : "border-transparent text-zinc-400 hover:text-zinc-200"
-              }`}
+              aria-pressed={activeTab === "telegram"}
+              className="mansa-tab-trigger flex items-center gap-2 py-3 px-4 text-xs font-bold transition-all cursor-pointer"
             >
               <Send className="size-4 text-[#229ED9]" />
               <span>Telegram (Canal & Groupe)</span>
@@ -261,11 +258,8 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab("discord")}
-              className={`flex items-center gap-2 py-3 px-4 text-xs font-bold border-b-2 transition-all cursor-pointer ${
-                activeTab === "discord"
-                  ? "border-[#5865F2] text-white bg-white/[0.03]"
-                  : "border-transparent text-zinc-400 hover:text-zinc-200"
-              }`}
+              aria-pressed={activeTab === "discord"}
+              className="mansa-tab-trigger flex items-center gap-2 py-3 px-4 text-xs font-bold transition-all cursor-pointer"
             >
               <Bot className="size-4 text-[#5865F2]" />
               <span>Discord (Serveur & Rôles)</span>

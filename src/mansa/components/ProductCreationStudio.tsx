@@ -821,20 +821,18 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
         </div>
 
         {/* Center: Device Switcher */}
-        <div className="hidden items-center rounded-xl border border-white/10 bg-[#17181c] p-1 text-xs sm:flex">
+        <div className="mansa-tab-list hidden items-center border border-white/10 p-1 text-xs sm:flex">
           <button
             type="button"
             aria-pressed={viewMode === "desktop"}
             onClick={() => setViewMode("desktop")}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1 font-semibold transition-all cursor-pointer ${
+            className={`mansa-tab-trigger flex items-center gap-1.5 px-3 py-1 font-semibold transition-all cursor-pointer ${
               viewMode === "desktop"
-                ? "bg-[#252830] text-white shadow-sm"
+                ? "bg-[#00C805] text-[#080A09] shadow-sm"
                 : "text-zinc-400 hover:text-zinc-200"
             }`}
           >
-            <Monitor
-              className={`size-3.5 ${viewMode === "desktop" ? "text-[#00C805]" : "text-zinc-400"}`}
-            />
+            <Monitor className="size-3.5" />
             <span>Bureau</span>
           </button>
 
@@ -842,15 +840,13 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
             type="button"
             aria-pressed={viewMode === "mobile"}
             onClick={() => setViewMode("mobile")}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1 font-semibold transition-all cursor-pointer ${
+            className={`mansa-tab-trigger flex items-center gap-1.5 px-3 py-1 font-semibold transition-all cursor-pointer ${
               viewMode === "mobile"
-                ? "bg-[#252830] text-white shadow-sm"
+                ? "bg-[#00C805] text-[#080A09] shadow-sm"
                 : "text-zinc-400 hover:text-zinc-200"
             }`}
           >
-            <Smartphone
-              className={`size-3.5 ${viewMode === "mobile" ? "text-[#00C805]" : "text-zinc-400"}`}
-            />
+            <Smartphone className="size-3.5" />
             <span>Mobile</span>
           </button>
 
@@ -858,15 +854,13 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
             type="button"
             aria-pressed={viewMode === "member"}
             onClick={() => setViewMode("member")}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1 font-semibold transition-all cursor-pointer ${
+            className={`mansa-tab-trigger flex items-center gap-1.5 px-3 py-1 font-semibold transition-all cursor-pointer ${
               viewMode === "member"
-                ? "bg-[#252830] text-white shadow-sm"
+                ? "bg-[#00C805] text-[#080A09] shadow-sm"
                 : "text-zinc-400 hover:text-zinc-200"
             }`}
           >
-            <Users
-              className={`size-3.5 ${viewMode === "member" ? "text-[#00C805]" : "text-zinc-400"}`}
-            />
+            <Users className="size-3.5" />
             <span>Vue membre</span>
           </button>
         </div>
@@ -1420,38 +1414,32 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
             </button>
 
             {/* Contrôles d'affichage dans le flux mobile, entre création et preview. */}
-            <div className="flex items-center rounded-xl border border-white/10 bg-[#17181c] p-1 text-xs sm:hidden">
+            <div className="mansa-tab-list flex items-center border border-white/10 p-1 text-xs sm:hidden">
               <button
                 type="button"
                 aria-pressed={viewMode === "desktop"}
                 onClick={() => setViewMode("desktop")}
-                className={`flex flex-1 items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition-all cursor-pointer ${viewMode === "desktop" ? "bg-[#252830] text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200"}`}
+                className={`mansa-tab-trigger flex flex-1 items-center justify-center gap-1 px-2 py-2 font-semibold transition-all cursor-pointer ${viewMode === "desktop" ? "bg-[#00C805] text-[#080A09] shadow-sm" : "text-zinc-400 hover:text-zinc-200"}`}
               >
-                <Monitor
-                  className={`size-3.5 ${viewMode === "desktop" ? "text-[#00C805]" : "text-zinc-400"}`}
-                />
+                <Monitor className="size-3.5" />
                 <span>Bureau</span>
               </button>
               <button
                 type="button"
                 aria-pressed={viewMode === "mobile"}
                 onClick={() => setViewMode("mobile")}
-                className={`flex flex-1 items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition-all cursor-pointer ${viewMode === "mobile" ? "bg-[#252830] text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200"}`}
+                className={`mansa-tab-trigger flex flex-1 items-center justify-center gap-1 px-2 py-2 font-semibold transition-all cursor-pointer ${viewMode === "mobile" ? "bg-[#00C805] text-[#080A09] shadow-sm" : "text-zinc-400 hover:text-zinc-200"}`}
               >
-                <Smartphone
-                  className={`size-3.5 ${viewMode === "mobile" ? "text-[#00C805]" : "text-zinc-400"}`}
-                />
+                <Smartphone className="size-3.5" />
                 <span>Mobile</span>
               </button>
               <button
                 type="button"
                 aria-pressed={viewMode === "member"}
                 onClick={() => setViewMode("member")}
-                className={`flex flex-1 items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition-all cursor-pointer ${viewMode === "member" ? "bg-[#252830] text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200"}`}
+                className={`mansa-tab-trigger flex flex-1 items-center justify-center gap-1 px-2 py-2 font-semibold transition-all cursor-pointer ${viewMode === "member" ? "bg-[#00C805] text-[#080A09] shadow-sm" : "text-zinc-400 hover:text-zinc-200"}`}
               >
-                <Users
-                  className={`size-3.5 ${viewMode === "member" ? "text-[#00C805]" : "text-zinc-400"}`}
-                />
+                <Users className="size-3.5" />
                 <span>Membre</span>
               </button>
             </div>

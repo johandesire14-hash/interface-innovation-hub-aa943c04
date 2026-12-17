@@ -695,15 +695,16 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
 
         {/* Action Buttons, CSV Export & Timeframe pills */}
         <div className="flex flex-wrap items-center gap-2">
-          {/* Timeframe pill selector */}
-          <div className="flex items-center rounded-xl border border-white/10 bg-[#171920] p-1 text-xs font-mono">
+          {/* Timeframe selector */}
+          <div className="mansa-tab-list flex items-center border border-white/10 p-1 text-xs font-mono">
             {(["7d", "14d", "30d"] as const).map((range) => (
               <button
                 key={range}
                 onClick={() => setDataRange(range)}
-                className={`rounded-lg px-3 py-1 font-semibold transition-all cursor-pointer ${
+                aria-pressed={dataRange === range}
+                className={`mansa-tab-trigger px-3 py-1 font-semibold transition-all cursor-pointer ${
                   dataRange === range
-                    ? "bg-[#36bd78] text-black font-bold shadow-sm"
+                    ? "font-bold shadow-sm"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -803,12 +804,13 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
 
       {/* Chart Style Switcher Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[#16181e] p-1 text-xs">
+        <div className="mansa-tab-list flex min-w-0 max-w-full flex-wrap items-center gap-1.5 border border-white/10 p-1 text-xs">
           <button
             onClick={() => setChartType("area")}
-            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
+            aria-pressed={chartType === "area"}
+            className={`mansa-tab-trigger flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 font-medium transition-all cursor-pointer ${
               chartType === "area"
-                ? "bg-[#252932] text-white font-bold"
+                ? "font-bold"
                 : "text-zinc-400 hover:text-zinc-200"
             }`}
           >
@@ -818,9 +820,10 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
 
           <button
             onClick={() => setChartType("breakdown")}
-            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
+            aria-pressed={chartType === "breakdown"}
+            className={`mansa-tab-trigger flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 font-medium transition-all cursor-pointer ${
               chartType === "breakdown"
-                ? "bg-[#252932] text-white font-bold"
+                ? "font-bold"
                 : "text-zinc-400 hover:text-zinc-200"
             }`}
           >
@@ -830,9 +833,10 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
 
           <button
             onClick={() => setChartType("sales")}
-            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
+            aria-pressed={chartType === "sales"}
+            className={`mansa-tab-trigger flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 font-medium transition-all cursor-pointer ${
               chartType === "sales"
-                ? "bg-[#252932] text-white font-bold"
+                ? "font-bold"
                 : "text-zinc-400 hover:text-zinc-200"
             }`}
           >
@@ -842,9 +846,10 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
 
           <button
             onClick={() => setChartType("cumulative")}
-            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
+            aria-pressed={chartType === "cumulative"}
+            className={`mansa-tab-trigger flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 font-medium transition-all cursor-pointer ${
               chartType === "cumulative"
-                ? "bg-[#252932] text-white font-bold"
+                ? "font-bold"
                 : "text-zinc-400 hover:text-zinc-200"
             }`}
           >

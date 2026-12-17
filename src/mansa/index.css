@@ -138,6 +138,32 @@
   );
 }
 
+.mansa-tab-list {
+  border-radius: 0.75rem !important;
+  background-color: #1b1f23;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #aab2b9;
+}
+
+.mansa-tab-list .mansa-tab-trigger {
+  border-radius: 0.5rem !important;
+}
+
+.mansa-tab-trigger {
+  border-radius: 0.5rem !important;
+  background-color: transparent;
+  color: #aab2b9;
+  box-shadow: none;
+}
+
+.mansa-tab-trigger[aria-selected="true"],
+.mansa-tab-trigger[aria-pressed="true"],
+.mansa-tab-trigger[data-state="active"] {
+  border-radius: 0.5rem !important;
+  background-color: #00C805;
+  color: #080A09;
+}
+
 @keyframes loader-slide {
   0% {
     transform: translateX(-120%);

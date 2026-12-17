@@ -259,27 +259,30 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
       </div>
 
       {/* 3. TABS */}
-      <div className="flex items-center gap-2 border-b border-white/[0.08] pb-2 text-xs font-semibold">
+      <div className="mansa-tab-list flex items-center gap-2 text-xs font-semibold">
         <button
           onClick={() => setActiveTab("all")}
-          className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-            activeTab === "all" ? "bg-white/10 text-white font-bold" : "text-zinc-400 hover:text-white"
+          aria-pressed={activeTab === "all"}
+          className={`mansa-tab-trigger px-3 py-1.5 transition-colors cursor-pointer ${
+            activeTab === "all" ? "font-bold" : "hover:text-white"
           }`}
         >
           Tous les accords ({deals.length})
         </button>
         <button
           onClick={() => setActiveTab("active")}
-          className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-            activeTab === "active" ? "bg-white/10 text-white font-bold" : "text-zinc-400 hover:text-white"
+          aria-pressed={activeTab === "active"}
+          className={`mansa-tab-trigger px-3 py-1.5 transition-colors cursor-pointer ${
+            activeTab === "active" ? "font-bold" : "hover:text-white"
           }`}
         >
           Actifs ({deals.filter((d) => d.status === "active").length})
         </button>
         <button
           onClick={() => setActiveTab("opportunities")}
-          className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-            activeTab === "opportunities" ? "bg-white/10 text-white font-bold" : "text-zinc-400 hover:text-white"
+          aria-pressed={activeTab === "opportunities"}
+          className={`mansa-tab-trigger px-3 py-1.5 transition-colors cursor-pointer ${
+            activeTab === "opportunities" ? "font-bold" : "hover:text-white"
           }`}
         >
           En négociation ({deals.filter((d) => d.status !== "active").length})

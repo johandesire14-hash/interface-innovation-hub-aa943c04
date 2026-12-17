@@ -342,20 +342,18 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           </select>
 
           {/* View Mode Toggle */}
-          <div className="flex items-center rounded-xl border border-white/10 bg-[#16181f] p-0.5 text-xs">
+          <div className="mansa-tab-list flex items-center p-0.5 text-xs">
             <button
               onClick={() => setViewMode("grid")}
-              className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
-                viewMode === "grid" ? "bg-[#252830] text-white" : "text-zinc-400 hover:text-white"
-              }`}
+              aria-pressed={viewMode === "grid"}
+              className="mansa-tab-trigger px-2.5 py-1 font-medium transition-colors cursor-pointer hover:text-white"
             >
               Grille
             </button>
             <button
               onClick={() => setViewMode("table")}
-              className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
-                viewMode === "table" ? "bg-[#252830] text-white" : "text-zinc-400 hover:text-white"
-              }`}
+              aria-pressed={viewMode === "table"}
+              className="mansa-tab-trigger px-2.5 py-1 font-medium transition-colors cursor-pointer hover:text-white"
             >
               Tableau
             </button>

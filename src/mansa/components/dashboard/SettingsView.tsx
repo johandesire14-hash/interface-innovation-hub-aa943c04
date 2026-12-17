@@ -442,13 +442,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
 
         {/* Dual Tab Switcher */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#121316] border border-white/10 self-start sm:self-auto">
+        <div className="mansa-tab-list flex items-center gap-1.5 p-1 bg-[#121316] border border-white/10 self-start sm:self-auto">
           <button
             type="button"
             onClick={() => setActiveTab("account")}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            aria-pressed={activeTab === "account"}
+            className={`mansa-tab-trigger flex items-center gap-2 px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "account"
-                ? "bg-[#00C805] text-black shadow-md"
+                ? "shadow-md"
                 : "text-zinc-400 hover:text-white"
             }`}
           >
@@ -459,9 +460,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <button
             type="button"
             onClick={() => setActiveTab("store")}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            aria-pressed={activeTab === "store"}
+            className={`mansa-tab-trigger flex items-center gap-2 px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "store"
-                ? "bg-[#00C805] text-black shadow-md"
+                ? "shadow-md"
                 : "text-zinc-400 hover:text-white"
             }`}
           >

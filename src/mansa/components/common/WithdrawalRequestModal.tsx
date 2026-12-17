@@ -462,14 +462,15 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
                 />
               </button>
             </div>
-            <div className="overflow-x-auto border-b border-white/10">
-              <div className="flex min-w-max items-end gap-5">
+            <div className="overflow-x-auto">
+              <div className="mansa-tab-list flex min-w-max items-end gap-5">
                 {WITHDRAWAL_CATEGORIES.map(([id, label]) => (
                   <button
                     key={id}
                     type="button"
+                    aria-pressed={category === id}
                     onClick={() => setCategory(id)}
-                    className={`border-b-2 px-1 pb-3 text-xs font-semibold ${category === id ? "border-[#00C805] text-white" : "border-transparent text-zinc-500 hover:text-zinc-200"}`}
+                    className="mansa-tab-trigger px-1 pb-3 text-xs font-semibold"
                   >
                     {label}
                   </button>

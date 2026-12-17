@@ -131,7 +131,7 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
             </div>
           ) : (
             <>
-              <div className="mb-5 flex flex-wrap items-center gap-2 border-b border-white/[0.08] pb-4">
+              <div className="mansa-tab-list mb-5 flex flex-wrap items-center gap-2 pb-4">
                 {(["all", "pdf", "other"] as const).map((value) => {
                   const label =
                     value === "all" ? "Tous" : value === "pdf" ? "Documents" : "Autres fichiers";
@@ -140,7 +140,8 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                       key={value}
                       type="button"
                       onClick={() => setFilter(value)}
-                      className={`rounded-lg px-3 py-2 text-xs font-bold transition ${filter === value ? "bg-[#00C805] text-[#06351f]" : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"}`}
+                      aria-pressed={filter === value}
+                      className={`mansa-tab-trigger px-3 py-2 text-xs font-bold transition ${filter === value ? "" : "hover:bg-white/[0.05] hover:text-white"}`}
                     >
                       {label}
                     </button>

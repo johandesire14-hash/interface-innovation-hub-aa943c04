@@ -498,13 +498,14 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
       <ContextualLocationPrompt currentCurrency={activeCurrency} className="my-1" />
 
       {/* 4 Navigation Subtabs */}
-      <div className="mansa-snap-x flex items-center gap-1 border-b border-white/[0.08] overflow-x-auto no-scrollbar pb-px">
+      <div className="mansa-tab-list mansa-snap-x flex items-center gap-1 overflow-x-auto no-scrollbar">
         <button
           onClick={() => setActiveTab("overview")}
-          className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all whitespace-nowrap cursor-pointer ${
+          aria-pressed={activeTab === "overview"}
+          className={`mansa-tab-trigger flex items-center gap-2 px-4 py-3 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "overview"
-              ? "border-[#00C805] text-white bg-[#00C805]/5"
-              : "border-transparent text-zinc-400 hover:text-zinc-200"
+              ? "bg-[#00C805] text-[#080A09]"
+              : "text-zinc-400 hover:text-zinc-200"
           }`}
         >
           <DollarSign className="size-3.5" />
@@ -513,10 +514,11 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
 
         <button
           onClick={() => setActiveTab("sales")}
-          className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all whitespace-nowrap cursor-pointer ${
+          aria-pressed={activeTab === "sales"}
+          className={`mansa-tab-trigger flex items-center gap-2 px-4 py-3 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "sales"
-              ? "border-[#00C805] text-white bg-[#00C805]/5"
-              : "border-transparent text-zinc-400 hover:text-zinc-200"
+              ? "bg-[#00C805] text-[#080A09]"
+              : "text-zinc-400 hover:text-zinc-200"
           }`}
         >
           <ArrowDownLeft className="size-3.5" />
@@ -525,10 +527,11 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
 
         <button
           onClick={() => setActiveTab("withdrawals")}
-          className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all whitespace-nowrap cursor-pointer ${
+          aria-pressed={activeTab === "withdrawals"}
+          className={`mansa-tab-trigger flex items-center gap-2 px-4 py-3 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "withdrawals"
-              ? "border-[#00C805] text-white bg-[#00C805]/5"
-              : "border-transparent text-zinc-400 hover:text-zinc-200"
+              ? "bg-[#00C805] text-[#080A09]"
+              : "text-zinc-400 hover:text-zinc-200"
           }`}
         >
           <ArrowUpRight className="size-3.5" />
@@ -537,10 +540,11 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
 
         <button
           onClick={() => setActiveTab("payout_methods")}
-          className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all whitespace-nowrap cursor-pointer ${
+          aria-pressed={activeTab === "payout_methods"}
+          className={`mansa-tab-trigger flex items-center gap-2 px-4 py-3 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "payout_methods"
-              ? "border-[#00C805] text-white bg-[#00C805]/5"
-              : "border-transparent text-zinc-400 hover:text-zinc-200"
+              ? "bg-[#00C805] text-[#080A09]"
+              : "text-zinc-400 hover:text-zinc-200"
           }`}
         >
           <CreditCard className="size-3.5" />

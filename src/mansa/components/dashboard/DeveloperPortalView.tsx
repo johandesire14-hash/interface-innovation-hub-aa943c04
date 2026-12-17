@@ -325,28 +325,25 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
             <h3 className="text-sm font-bold text-white">SDK & Intégration Rapide</h3>
           </div>
 
-          <div className="flex items-center gap-1 rounded-xl bg-[#121316] border border-white/10 p-1">
+          <div className="mansa-tab-list flex items-center gap-1 bg-[#121316] border border-white/10 p-1">
             <button
               onClick={() => setActiveCodeTab("node")}
-              className={`px-3 py-1 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
-                activeCodeTab === "node" ? "bg-[#0055ff] text-white" : "text-zinc-400 hover:text-white"
-              }`}
+              aria-pressed={activeCodeTab === "node"}
+              className="mansa-tab-trigger px-3 py-1 text-xs font-mono font-semibold transition-colors cursor-pointer"
             >
               Node.js / TS
             </button>
             <button
               onClick={() => setActiveCodeTab("python")}
-              className={`px-3 py-1 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
-                activeCodeTab === "python" ? "bg-[#0055ff] text-white" : "text-zinc-400 hover:text-white"
-              }`}
+              aria-pressed={activeCodeTab === "python"}
+              className="mansa-tab-trigger px-3 py-1 text-xs font-mono font-semibold transition-colors cursor-pointer"
             >
               Python
             </button>
             <button
               onClick={() => setActiveCodeTab("curl")}
-              className={`px-3 py-1 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
-                activeCodeTab === "curl" ? "bg-[#0055ff] text-white" : "text-zinc-400 hover:text-white"
-              }`}
+              aria-pressed={activeCodeTab === "curl"}
+              className="mansa-tab-trigger px-3 py-1 text-xs font-mono font-semibold transition-colors cursor-pointer"
             >
               cURL
             </button>

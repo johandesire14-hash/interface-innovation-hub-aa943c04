@@ -326,13 +326,14 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                   </div>
 
                   {/* App Nav Pills */}
-                  <div className="mansa-snap-x flex items-center gap-1.5 p-1 rounded-xl bg-[#16181f] border border-white/5 self-start sm:self-auto overflow-x-auto max-w-full">
+                  <div className="mansa-snap-x mansa-tab-list flex items-center gap-1.5 p-1 bg-[#16181f] border border-white/5 self-start sm:self-auto overflow-x-auto max-w-full">
                     {selectedPurchase.hasAudioPreview && (
                       <button
                         onClick={() => setActiveSubApp("audio")}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        aria-pressed={activeSubApp === "audio"}
+                        className={`mansa-tab-trigger flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                           activeSubApp === "audio"
-                            ? "bg-[#00C805] text-black shadow-md font-extrabold"
+                            ? "shadow-md font-extrabold"
                             : "text-zinc-400 hover:text-white"
                         }`}
                       >
@@ -344,9 +345,10 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                     {selectedPurchase.hasTelegramApp && (
                       <button
                         onClick={() => setActiveSubApp("telegram")}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        aria-pressed={activeSubApp === "telegram"}
+                        className={`mansa-tab-trigger flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                           activeSubApp === "telegram"
-                            ? "bg-[#229ED9] text-white shadow-md"
+                            ? "shadow-md"
                             : "text-zinc-400 hover:text-white"
                         }`}
                       >
@@ -358,9 +360,10 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                     {selectedPurchase.hasDiscordApp && (
                       <button
                         onClick={() => setActiveSubApp("discord")}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        aria-pressed={activeSubApp === "discord"}
+                        className={`mansa-tab-trigger flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                           activeSubApp === "discord"
-                            ? "bg-[#5865F2] text-white shadow-md"
+                            ? "shadow-md"
                             : "text-zinc-400 hover:text-white"
                         }`}
                       >
@@ -372,9 +375,10 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                     {selectedPurchase.hasFilesApp && (
                       <button
                         onClick={() => setActiveSubApp("files")}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        aria-pressed={activeSubApp === "files"}
+                        className={`mansa-tab-trigger flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                           activeSubApp === "files"
-                            ? "bg-white/20 text-white"
+                            ? ""
                             : "text-zinc-400 hover:text-white"
                         }`}
                       >

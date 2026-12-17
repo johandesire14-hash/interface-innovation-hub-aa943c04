@@ -67,7 +67,7 @@ export const MarketplaceSection: React.FC<MarketplaceSectionProps> = ({
         </div>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap items-center gap-2 pb-6">
+        <div className="mansa-tab-list flex flex-wrap items-center gap-2 pb-6">
           {[
             { id: "all", label: "Toutes les offres" },
             { id: "trading", label: "Trading & Crypto" },
@@ -81,16 +81,13 @@ export const MarketplaceSection: React.FC<MarketplaceSectionProps> = ({
             return (
               <button
                 key={cat.id}
+                aria-pressed={isSelected}
                 onClick={() => {
                   if (selectedCategory !== cat.id) {
                     setSelectedCategory(cat.id);
                   }
                 }}
-                className={`rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
-                  isSelected
-                    ? "bg-white text-black shadow-md"
-                    : "border border-black/10 bg-white text-[#555555] hover:text-[#171717] hover:bg-[#ecece9]"
-                }`}
+                className="mansa-tab-trigger px-4 py-2 text-xs font-bold transition-all cursor-pointer"
               >
                 {cat.label}
               </button>

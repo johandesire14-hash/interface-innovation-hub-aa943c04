@@ -3141,16 +3141,14 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
             {/* 3. NAVIGATION INTERNE : BARRE D'ONGLETS HORIZONTALE */}
             {/* Comprenant "Accueil", "Produits" et "Avis" */}
-            <div className="mt-6 sm:mt-8 border-b border-white/[0.08] px-4 sm:px-8 lg:px-10 bg-[#0a0b0d] overflow-x-auto no-scrollbar">
-              <nav className="flex items-center gap-6 sm:gap-8 -mb-px min-w-max">
+            <div className="mt-6 sm:mt-8 px-4 sm:px-8 lg:px-10 bg-[#0a0b0d] overflow-x-auto no-scrollbar">
+              <nav role="tablist" className="mansa-tab-list flex items-center gap-6 sm:gap-8 min-w-max">
                 {/* Onglet Accueil (actif par défaut) */}
                 <button
+                  role="tab"
+                  aria-selected={companyTab === "accueil"}
                   onClick={() => setCompanyTab("accueil")}
-                  className={`py-3.5 text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 relative ${
-                    companyTab === "accueil"
-                      ? "text-white border-b-2 border-transparent font-bold"
-                      : "text-zinc-400 hover:text-zinc-200 border-b-2 border-transparent"
-                  }`}
+                  className={`mansa-tab-trigger py-3.5 text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${companyTab === "accueil" ? "font-bold" : ""}`}
                 >
                   <Home className="size-4" />
                   <span>Accueil</span>
@@ -3158,33 +3156,29 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
                 {/* Onglet Produits */}
                 <button
+                  role="tab"
+                  aria-selected={companyTab === "produits"}
                   onClick={() => setCompanyTab("produits")}
-                  className={`py-3.5 text-sm transition-all cursor-pointer flex items-center gap-2 relative ${
-                    companyTab === "produits"
-                      ? "text-white border-b-2 border-transparent font-bold"
-                      : "text-zinc-400 hover:text-zinc-200 border-b-2 border-transparent"
-                  }`}
+                  className={`mansa-tab-trigger py-3.5 text-sm transition-all cursor-pointer flex items-center gap-2 ${companyTab === "produits" ? "font-bold" : ""}`}
                 >
                   <FileText className="size-4" />
                   <span>Produits</span>
-                  <span className="px-1.5 py-0.5 rounded-md bg-white/[0.06] text-[11px] text-zinc-400 font-mono">
+                  <span className="px-1.5 py-0.5 text-[11px] font-mono">
                     {enterpriseOffers.length}
                   </span>
                 </button>
 
                 {/* Onglet Avis */}
                 <button
+                  role="tab"
+                  aria-selected={companyTab === "avis"}
                   onClick={() => setCompanyTab("avis")}
-                  className={`py-3.5 text-sm transition-all cursor-pointer flex items-center gap-2 relative ${
-                    companyTab === "avis"
-                      ? "text-white border-b-2 border-transparent font-bold"
-                      : "text-zinc-400 hover:text-zinc-200 border-b-2 border-transparent"
-                  }`}
+                  className={`mansa-tab-trigger py-3.5 text-sm transition-all cursor-pointer flex items-center gap-2 ${companyTab === "avis" ? "font-bold" : ""}`}
                 >
                   <Star className="size-4 text-amber-400 fill-amber-400/20" />
                   <span>Avis</span>
                   {currentSub.reviewsCount ? (
-                    <span className="text-[11px] text-zinc-400 font-medium">
+                    <span className="text-[11px] font-medium">
                       ({currentSub.reviewsCount})
                     </span>
                   ) : null}

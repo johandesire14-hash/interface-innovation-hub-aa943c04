@@ -525,21 +525,21 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
           {isModal && onClose && <button type="button" onClick={onClose} aria-label="Fermer" className="rounded-full p-2 text-zinc-400 hover:bg-white/10 hover:text-white"><X className="size-5" /></button>}
         </div>
         <div className="mx-7 border-t border-white/10" />
-        <nav className="min-h-0 flex-1 overflow-y-auto px-7 py-2">
+        <nav className="mansa-tab-list min-h-0 flex-1 overflow-y-auto px-7 py-2">
           {[
             { id: "notifications" as AccountSettingsTab, label: "Notifications", icon: Bell },
             { id: "resolution" as AccountSettingsTab, label: "Centre de résolution", icon: AlertCircle },
             { id: "commandes" as AccountSettingsTab, label: "Mon activité", icon: Bookmark },
             { id: "profil" as AccountSettingsTab, label: "Paramètres du profil", icon: User },
           ].map(({ id, label, icon: Icon }) => (
-            <button key={id} type="button" onClick={() => { setActiveTab(id); setMobileMenuOpen(false); }} className="flex min-h-14 w-full items-center gap-4 text-left text-[17px] text-white transition-colors hover:text-[#00C805]">
+            <button key={id} type="button" onClick={() => { setActiveTab(id); setMobileMenuOpen(false); }} aria-pressed={activeTab === id} className="mansa-tab-trigger flex min-h-14 w-full items-center gap-4 text-left text-[17px] transition-colors">
               <Icon className="size-6 shrink-0 text-zinc-200" strokeWidth={1.8} /><span>{label}</span>
             </button>
           ))}
           <div className="my-2 border-t border-white/10" />
           {navItems.filter((item) => ["invitations", "comptes_connectes", "securite", "paiements", "portefeuille", "verifications"].includes(item.id)).map((item) => {
             const Icon = item.icon;
-            return <button key={item.id} type="button" onClick={() => { setActiveTab(item.id); setMobileMenuOpen(false); }} className="flex min-h-14 w-full items-center gap-4 text-left text-[17px] text-white transition-colors hover:text-[#00C805]"><Icon className="size-6 shrink-0 text-zinc-200" strokeWidth={1.8} /><span>{item.fullLabel || item.label}</span></button>;
+            return <button key={item.id} type="button" onClick={() => { setActiveTab(item.id); setMobileMenuOpen(false); }} aria-pressed={activeTab === item.id} className="mansa-tab-trigger flex min-h-14 w-full items-center gap-4 text-left text-[17px] transition-colors"><Icon className="size-6 shrink-0 text-zinc-200" strokeWidth={1.8} /><span>{item.fullLabel || item.label}</span></button>;
           })}
           <button type="button" onClick={() => setAppTheme(appTheme === "dark" ? "light" : "dark")} className="flex min-h-14 w-full items-center gap-4 text-left text-[17px] text-white transition-colors hover:text-[#00C805]">
             {appTheme === "dark" ? <Moon className="size-6 text-zinc-200" strokeWidth={1.8} /> : <Sun className="size-6 text-zinc-200" strokeWidth={1.8} />}<span>Apparence</span>
@@ -572,7 +572,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
           </div>
 
           {/* Navigation links */}
-          <nav className="mt-2">
+          <nav className="mansa-tab-list mt-2">
             <div className="space-y-0.5">
               {filteredNavItems
                 .filter((item) => item.id !== "resolution")
@@ -583,13 +583,15 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                     <button
                       key={item.id}
                       onClick={() => setActiveTab(item.id as AccountSettingsTab)}
-                      className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer text-left ${
+                      aria-pressed={isActive}
+
+                      className={`mansa-tab-trigger w-full flex items-center gap-3 px-3 py-2 text-xs font-medium transition-colors cursor-pointer text-left ${
                         isActive
-                          ? "bg-[#252830] text-white font-semibold shadow-sm"
+                          ? "font-semibold shadow-sm"
                           : "text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04]"
                       }`}
                     >
-                      <Icon className={`size-4 ${isActive ? "text-white" : "text-zinc-400"}`} />
+                      <Icon className="size-4 text-zinc-400" />
                       <span className="truncate">{item.label}</span>
                     </button>
                   );
@@ -601,9 +603,11 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                   type="button"
                   onClick={() => setActiveTab("resolution")}
                   aria-label="Centre de résolution"
-                  className={`flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[9px] font-medium leading-tight transition-colors cursor-pointer ${
+                  aria-pressed={activeTab === "resolution"}
+
+                  className={`mansa-tab-trigger flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 py-1 text-[9px] font-medium leading-tight transition-colors cursor-pointer ${
                     activeTab === "resolution"
-                      ? "bg-[#252830] text-white font-semibold shadow-sm"
+                      ? "font-semibold shadow-sm"
                       : "text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04]"
                   }`}
                 >

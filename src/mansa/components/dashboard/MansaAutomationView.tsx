@@ -374,13 +374,12 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-white/10 pb-2 overflow-x-auto text-xs font-semibold">
+      <div className="mansa-tab-list flex items-center gap-2 overflow-x-auto text-xs font-semibold">
         <button
           onClick={() => setActiveTab("simulator")}
-          className={`px-3.5 py-2 rounded-xl flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
-            activeTab === "simulator"
-              ? "bg-[#FA4616] text-white shadow-sm"
-              : "text-zinc-400 hover:bg-white/5 hover:text-white"
+          aria-pressed={activeTab === "simulator"}
+          className={`mansa-tab-trigger px-3.5 py-2 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+            activeTab === "simulator" ? "shadow-sm" : "text-zinc-400 hover:bg-white/5 hover:text-white"
           }`}
         >
           <Zap className="size-3.5" />
@@ -389,10 +388,9 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
 
         <button
           onClick={() => setActiveTab("members")}
-          className={`px-3.5 py-2 rounded-xl flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
-            activeTab === "members"
-              ? "bg-[#0055ff] text-white"
-              : "text-zinc-400 hover:bg-white/5 hover:text-white"
+          aria-pressed={activeTab === "members"}
+          className={`mansa-tab-trigger px-3.5 py-2 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+            activeTab === "members" ? "" : "text-zinc-400 hover:bg-white/5 hover:text-white"
           }`}
         >
           <Users className="size-3.5" />
@@ -401,10 +399,9 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
 
         <button
           onClick={() => setActiveTab("bots")}
-          className={`px-3.5 py-2 rounded-xl flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
-            activeTab === "bots"
-              ? "bg-purple-600 text-white"
-              : "text-zinc-400 hover:bg-white/5 hover:text-white"
+          aria-pressed={activeTab === "bots"}
+          className={`mansa-tab-trigger px-3.5 py-2 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+            activeTab === "bots" ? "" : "text-zinc-400 hover:bg-white/5 hover:text-white"
           }`}
         >
           <Bot className="size-3.5" />
@@ -413,10 +410,9 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
 
         <button
           onClick={() => setActiveTab("logs")}
-          className={`px-3.5 py-2 rounded-xl flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
-            activeTab === "logs"
-              ? "bg-zinc-800 text-white"
-              : "text-zinc-400 hover:bg-white/5 hover:text-white"
+          aria-pressed={activeTab === "logs"}
+          className={`mansa-tab-trigger px-3.5 py-2 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+            activeTab === "logs" ? "" : "text-zinc-400 hover:bg-white/5 hover:text-white"
           }`}
         >
           <Terminal className="size-3.5" />
@@ -425,10 +421,9 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
 
         <button
           onClick={() => setActiveTab("code")}
-          className={`px-3.5 py-2 rounded-xl flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
-            activeTab === "code"
-              ? "bg-[#00C805] text-white"
-              : "text-zinc-400 hover:bg-white/5 hover:text-white"
+          aria-pressed={activeTab === "code"}
+          className={`mansa-tab-trigger px-3.5 py-2 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+            activeTab === "code" ? "" : "text-zinc-400 hover:bg-white/5 hover:text-white"
           }`}
         >
           <Code2 className="size-3.5" />
@@ -1038,7 +1033,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
       {/* TAB 5: VAULT DU CODE SOURCE & INSTALLATION */}
       {activeTab === "code" && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2 border-b border-white/10 pb-2">
+          <div className="mansa-tab-list flex items-center gap-2">
             {[
               { id: "server", label: "server.js (Webhook & HMAC)", icon: FileCode },
               { id: "discord", label: "services/discordService.js", icon: Bot },
@@ -1051,10 +1046,9 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
                 <button
                   key={tab.id}
                   onClick={() => setCodeTab(tab.id as any)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                    codeTab === tab.id
-                      ? "bg-white/10 text-white border border-white/20"
-                      : "text-zinc-400 hover:text-white"
+                  aria-pressed={codeTab === tab.id}
+                  className={`mansa-tab-trigger px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                    codeTab === tab.id ? "" : "text-zinc-400 hover:text-white"
                   }`}
                 >
                   <Icon className="size-3.5" />

@@ -236,7 +236,7 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                 </section>
               )}
 
-              <div className="mb-5 flex flex-wrap items-center gap-2 border-b border-white/[0.08] pb-4">
+              <div className="mansa-tab-list mb-5 flex flex-wrap items-center gap-2 border-b border-white/[0.08] pb-4">
                 {(
                   [
                     ["all", "Tous"],
@@ -249,7 +249,8 @@ export const ClientCoursesView: React.FC<ClientCoursesViewProps> = ({
                     key={value}
                     type="button"
                     onClick={() => setFilter(value)}
-                    className={`rounded-lg px-3 py-2 text-xs font-bold transition ${filter === value ? "bg-[#00C805] text-[#06351f]" : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"}`}
+                    aria-pressed={filter === value}
+                    className={`mansa-tab-trigger px-3 py-2 text-xs font-bold transition ${filter === value ? "" : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"}`}
                   >
                     {label}
                   </button>

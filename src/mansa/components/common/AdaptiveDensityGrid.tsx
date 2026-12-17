@@ -38,7 +38,7 @@ export function AdaptiveDensityGrid({ children, count, lang }: AdaptiveDensityGr
         </p>
         <div className="adaptive-density__controls">
           <span className="adaptive-density__label">{labels.density}</span>
-          <div className="adaptive-density__switch" role="group" aria-label={labels.density}>
+          <div className="adaptive-density__switch mansa-tab-list" role="group" aria-label={labels.density}>
             {densityOptions.map(({ id, label, Icon }) => (
               <button
                 key={id}
@@ -47,7 +47,7 @@ export function AdaptiveDensityGrid({ children, count, lang }: AdaptiveDensityGr
                 aria-label={label[lang]}
                 title={label[lang]}
                 onClick={() => setDensity(id)}
-                className={`adaptive-density__option${density === id ? " is-active" : ""}`}
+                className="adaptive-density__option mansa-tab-trigger"
               >
                 <Icon aria-hidden="true" className="size-3.5" />
                 <span>{label[lang]}</span>
