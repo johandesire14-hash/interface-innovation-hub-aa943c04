@@ -3142,13 +3142,13 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
             {/* 3. NAVIGATION INTERNE : BARRE D'ONGLETS HORIZONTALE */}
             {/* Comprenant "Accueil", "Produits" et "Avis" */}
             <div className="mt-6 sm:mt-8 px-4 sm:px-8 lg:px-10 bg-[#0a0b0d] overflow-x-auto no-scrollbar">
-              <nav role="tablist" className="mansa-tab-list flex items-center gap-6 sm:gap-8 min-w-max">
+              <nav role="tablist" className="mansa-tab-list" aria-label="Navigation de l’entreprise">
                 {/* Onglet Accueil (actif par défaut) */}
                 <button
                   role="tab"
                   aria-selected={companyTab === "accueil"}
                   onClick={() => setCompanyTab("accueil")}
-                  className={`mansa-tab-trigger py-3.5 text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${companyTab === "accueil" ? "font-bold" : ""}`}
+                  className={`mansa-tab-trigger text-sm font-semibold transition-all cursor-pointer ${companyTab === "accueil" ? "font-bold" : ""}`}
                 >
                   <Home className="size-4" />
                   <span>Accueil</span>
@@ -3159,7 +3159,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                   role="tab"
                   aria-selected={companyTab === "produits"}
                   onClick={() => setCompanyTab("produits")}
-                  className={`mansa-tab-trigger py-3.5 text-sm transition-all cursor-pointer flex items-center gap-2 ${companyTab === "produits" ? "font-bold" : ""}`}
+                  className={`mansa-tab-trigger text-sm transition-all cursor-pointer ${companyTab === "produits" ? "font-bold" : ""}`}
                 >
                   <FileText className="size-4" />
                   <span>Produits</span>
@@ -3173,7 +3173,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                   role="tab"
                   aria-selected={companyTab === "avis"}
                   onClick={() => setCompanyTab("avis")}
-                  className={`mansa-tab-trigger py-3.5 text-sm transition-all cursor-pointer flex items-center gap-2 ${companyTab === "avis" ? "font-bold" : ""}`}
+                  className={`mansa-tab-trigger text-sm transition-all cursor-pointer ${companyTab === "avis" ? "font-bold" : ""}`}
                 >
                   <Star className="size-4 text-amber-400 fill-amber-400/20" />
                   <span>Avis</span>

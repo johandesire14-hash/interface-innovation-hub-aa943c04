@@ -525,7 +525,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
           {isModal && onClose && <button type="button" onClick={onClose} aria-label="Fermer" className="rounded-full p-2 text-zinc-400 hover:bg-white/10 hover:text-white"><X className="size-5" /></button>}
         </div>
         <div className="mx-7 border-t border-white/10" />
-        <nav className="mansa-tab-list min-h-0 flex-1 overflow-y-auto px-7 py-2">
+        <nav className="mansa-tab-list mansa-tab-list--navigation min-h-0 flex-1 overflow-y-auto px-7 py-2">
           {[
             { id: "notifications" as AccountSettingsTab, label: "Notifications", icon: Bell },
             { id: "resolution" as AccountSettingsTab, label: "Centre de résolution", icon: AlertCircle },
@@ -572,7 +572,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
           </div>
 
           {/* Navigation links */}
-          <nav className="mansa-tab-list mt-2">
+          <nav className="mansa-tab-list mansa-tab-list--navigation mt-2">
             <div className="space-y-0.5">
               {filteredNavItems
                 .filter((item) => item.id !== "resolution")

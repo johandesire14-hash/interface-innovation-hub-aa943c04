@@ -110,7 +110,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         </div>
 
         {/* Tab switch between Login & Signup */}
-        <div className="flex rounded-xl bg-[#1b1f23] p-1 border border-white/10">
+        <div className="mansa-tab-list">
           <button
             type="button"
             onClick={() => {
@@ -118,9 +118,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               setLocalError(null);
               setSuccessMessage(null);
             }}
-            className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+            aria-pressed={mode === "login"}
+            className={`mansa-tab-trigger flex-1 py-2 text-xs font-semibold transition-all cursor-pointer ${
               mode === "login"
-                ? "bg-[#00C805] text-black font-bold shadow-sm"
+                ? "font-bold"
                 : "text-[#9ba3aa] hover:text-[#f2f4f5]"
             }`}
           >
@@ -133,9 +134,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               setLocalError(null);
               setSuccessMessage(null);
             }}
-            className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+            aria-pressed={mode === "signup"}
+            className={`mansa-tab-trigger flex-1 py-2 text-xs font-semibold transition-all cursor-pointer ${
               mode === "signup"
-                ? "bg-[#00C805] text-black font-bold shadow-sm"
+                ? "font-bold"
                 : "text-[#9ba3aa] hover:text-[#f2f4f5]"
             }`}
           >
