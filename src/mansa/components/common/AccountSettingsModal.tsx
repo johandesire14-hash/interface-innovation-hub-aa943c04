@@ -587,7 +587,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
 
                       className={`mansa-tab-trigger w-full flex items-center gap-3 px-3 py-2 text-xs font-medium transition-colors cursor-pointer text-left ${
                         isActive
-                          ? "font-semibold shadow-sm"
+                          ? "font-semibold"
                           : "text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04]"
                       }`}
                     >
@@ -607,7 +607,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
 
                   className={`mansa-tab-trigger flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 py-1 text-[9px] font-medium leading-tight transition-colors cursor-pointer ${
                     activeTab === "resolution"
-                      ? "font-semibold shadow-sm"
+                      ? "font-semibold"
                       : "text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04]"
                   }`}
                 >

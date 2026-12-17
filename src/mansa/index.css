@@ -189,24 +189,32 @@
   box-shadow: none;
 }
 
-.mansa-tab-trigger[aria-selected="true"],
-.mansa-tab-trigger[aria-pressed="true"],
-.mansa-tab-trigger[data-state="active"] {
+.mansa-tab-list:not(.mansa-tab-list--navigation) .mansa-tab-trigger[aria-selected="true"],
+.mansa-tab-list:not(.mansa-tab-list--navigation) .mansa-tab-trigger[aria-pressed="true"],
+.mansa-tab-list:not(.mansa-tab-list--navigation) .mansa-tab-trigger[data-state="active"] {
   border-radius: 9999px !important;
   background-color: #00C805 !important;
   color: #080A09 !important;
 }
 
-/* Settings sidebars are menus, not horizontal tab/filter selectors. */
+/* Vertical settings navigation is a menu, not a horizontal tab/filter selector. */
 .mansa-tab-list--navigation {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 0.75rem !important;
-  background-color: #1b1f23;
-  color: #aab2b9;
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  max-width: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit;
 }
 
 .mansa-tab-list--navigation .mansa-tab-trigger {
   border-radius: 0.5rem !important;
+  background-color: transparent !important;
+  color: inherit;
+  box-shadow: none !important;
 }
 
 @keyframes loader-slide {
