@@ -766,7 +766,7 @@ html:not(.dark) .mansa-palette {
 }
 
 .afhub-site-header .ui-btn-ghost {
-  color: var(--wider-muted) !important;
+  color: #B8C0C8 !important;
 }
 
 @media (max-width: 767px) {

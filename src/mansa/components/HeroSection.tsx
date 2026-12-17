@@ -16,12 +16,12 @@ const slides = [
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenLogin }) => (
-  <section className="afhub-home-hero relative flex min-h-[calc(100svh-108px)] flex-col items-center overflow-hidden bg-background px-5 pb-0 pt-16 text-center text-foreground sm:px-10 sm:pt-24">
+  <section className="afhub-home-hero relative flex min-h-[calc(100svh-108px)] flex-col items-center overflow-hidden bg-background px-5 pb-[calc(4rem_+_env(safe-area-inset-bottom,0px))] pt-16 text-center text-[#F5F7F8] sm:px-10 sm:pb-0 sm:pt-24">
     <div className="afhub-home-hero-content relative z-10 mx-auto flex w-full max-w-[980px] flex-col items-center">
-      <h1 className="afhub-home-title afhub-display max-w-4xl text-[3.65rem] leading-[0.9] sm:text-7xl md:text-[6.8rem]">
+      <h1 className="afhub-home-title afhub-display max-w-4xl text-[3.65rem] leading-[0.9] text-[#F5F7F8] sm:text-7xl md:text-[6.8rem]">
         Transformez votre audience en revenus récurrents.
       </h1>
-      <p className="mt-6 max-w-[620px] text-base leading-relaxed text-muted-foreground sm:text-lg">
+      <p className="mt-6 max-w-[620px] text-base leading-relaxed text-[#D0D6DC] sm:text-lg">
         Cours, ebooks, communautés VIP Telegram et Discord, paiements Mobile Money.
       </p>
       <div className="afhub-home-actions mt-8 flex flex-wrap items-center justify-center gap-3">

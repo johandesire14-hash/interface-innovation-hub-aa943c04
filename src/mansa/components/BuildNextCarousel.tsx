@@ -48,7 +48,7 @@ export const BuildNextCarousel: React.FC<BuildNextCarouselProps> = ({
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-4 text-xs font-semibold text-primary">Nos solutions</p>
-          <h2 className="afhub-display max-w-xl text-5xl leading-[0.96] sm:text-7xl">
+          <h2 className="afhub-display max-w-xl text-5xl leading-[0.96] text-[#F5F7F8] sm:text-7xl">
             Vendez ce que vous savez faire.
           </h2>
         </div>
@@ -72,11 +72,11 @@ export const BuildNextCarousel: React.FC<BuildNextCarouselProps> = ({
                 <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Icon className="size-5" />
                 </span>
-                <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
+                <span className="font-mono text-xs text-[#B8C0C8]">0{index + 1}</span>
               </span>
               <span className="mt-10 block">
-                <span className="block text-2xl font-semibold tracking-tight">{cat.title}</span>
-                <span className="mt-3 block text-sm leading-relaxed text-muted-foreground">
+                <span className="block text-2xl font-semibold tracking-tight text-[#E5E9EC]">{cat.title}</span>
+                <span className="mt-3 block text-sm leading-relaxed text-[#D0D6DC]">
                   {cat.subtitle}
                 </span>
               </span>

@@ -22,7 +22,7 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="afhub-site-header sticky top-0 z-40 w-full border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-8">
         <a href="#home" aria-label="afhub Accueil" className="shrink-0 rounded-full">
-          <AfhubLogo size="md" textColor="text-foreground" />
+          <AfhubLogo size="md" textColor="text-[#F5F7F8]" />
         </a>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">

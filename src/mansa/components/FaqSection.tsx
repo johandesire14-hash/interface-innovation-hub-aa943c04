@@ -39,7 +39,7 @@ export const FaqSection: React.FC<{ lang?: "fr" | "en"; onOpenStudio?: () => voi
       <div className="mx-auto grid max-w-[1120px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
           <p className="mb-4 text-xs font-semibold text-primary">Questions fréquentes</p>
-          <h2 className="afhub-display text-5xl leading-[0.96] sm:text-6xl">
+          <h2 className="afhub-display text-5xl leading-[0.96] text-[#F5F7F8] sm:text-6xl">
             Vos questions, nos réponses.
           </h2>
           <button
@@ -63,7 +63,7 @@ export const FaqSection: React.FC<{ lang?: "fr" | "en"; onOpenStudio?: () => voi
                   className="flex w-full items-center justify-between gap-4 py-5 text-left"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-sm font-semibold sm:text-base">{faq.question}</span>
+                  <span className="text-sm font-semibold text-[#E5E9EC] sm:text-base">{faq.question}</span>
                   <ChevronDown
                     className={`size-4 shrink-0 text-primary transition-transform ${isOpen ? "rotate-180" : ""}`}
                   />
@@ -76,7 +76,7 @@ export const FaqSection: React.FC<{ lang?: "fr" | "en"; onOpenStudio?: () => voi
                       exit={{ height: 0, opacity: 0 }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-5 pr-8 text-sm leading-relaxed text-muted-foreground">
+                      <p className="pb-5 pr-8 text-sm leading-relaxed text-[#D0D6DC]">
                         {faq.answer}
                       </p>
                     </motion.div>
