@@ -3942,10 +3942,10 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                   onBack={() => setIsAffiliateSharePageOpen(false)}
                 />
               )}
-              <div className="mx-auto my-2 w-full max-w-5xl rounded-2xl border border-white/15 bg-[#0b0c0e] text-white shadow-2xl sm:my-4">
+              <div className="mx-auto my-2 w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-[#0b0c0e] text-white shadow-2xl sm:my-4">
                 <div className="flex items-center justify-between border-b border-white/10 bg-[#141619] px-4 py-3.5">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="size-9 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5">
+                    <div className="size-9 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
                       {offer.companyLogo ? (
                         <img
                           src={offer.companyLogo}
@@ -4007,7 +4007,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                             Ajouter une image
                           </div>
                         )}
-                        <div className="absolute left-3 top-3 rounded-lg border border-white/10 bg-black/70 px-2.5 py-1 text-[10px] font-bold text-[#00C805]">
+                        <div className="absolute left-3 top-3 rounded-2xl border border-white/10 bg-black/70 px-2.5 py-1 text-[10px] font-bold text-[#00C805]">
                           Accès instantané 24/7
                         </div>
                       </div>
@@ -4016,7 +4016,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                       <h3 className="text-sm font-bold uppercase tracking-wider text-white">
                         À propos de cette offre
                       </h3>
-                      <div className="whitespace-pre-wrap rounded-xl border border-white/10 bg-[#141619] p-4 text-xs leading-relaxed text-zinc-300">
+                      <div className="whitespace-pre-wrap rounded-2xl border border-white/10 bg-[#141619] p-4 text-xs leading-relaxed text-zinc-300">
                         {offer.description || "Description détaillée de l'offre."}
                       </div>
                     </div>
@@ -4030,7 +4030,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                           return (
                             <div
                               key={index}
-                              className="space-y-2 rounded-xl border border-white/10 bg-[#141619] p-4"
+                              className="space-y-2 rounded-2xl border border-white/10 bg-[#141619] p-4"
                             >
                               <button
                                 type="button"
@@ -4054,7 +4054,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
                   <div className="order-1 space-y-4 lg:order-none lg:col-span-5">
                     <div className="space-y-4 rounded-2xl border border-white/15 bg-[#141619] p-4 shadow-2xl">
-                      <div className="relative aspect-[16/7] overflow-hidden rounded-xl border border-white/10 bg-[#141619]">
+                      <div className="relative aspect-[16/7] overflow-hidden rounded-2xl border border-white/10 bg-[#141619]">
                         {offer.bannerUrl || offer.imageUrl ? (
                           <img
                             src={offer.bannerUrl || offer.imageUrl}
@@ -4116,7 +4116,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                       {TEMPORARY_FREE_ACCESS_ENABLED && !canManageCompany && (
                         <div
                           role="status"
-                          className="rounded-xl border border-[#00C805]/30 bg-[#00C805]/10 p-3 text-sm text-[#00C805]"
+                          className="rounded-2xl border border-[#00C805]/30 bg-[#00C805]/10 p-3 text-sm text-[#00C805]"
                         >
                           Accès gratuit temporaire activé — aucun paiement requis.
                         </div>
@@ -4129,7 +4129,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                           );
                           setSelectedProductDetailOffer(null);
                         }}
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#00C805] py-4 text-base font-black text-[#080A09] shadow-xl hover:bg-[#00C805]/90"
+                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#00C805] py-4 text-base font-black text-[#080A09] shadow-xl hover:bg-[#00C805]/90"
                       >
                         <span>
                           {TEMPORARY_FREE_ACCESS_ENABLED && !canManageCompany
@@ -4139,7 +4139,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                         <ArrowRight className="size-4" />
                       </button>
                       {!(TEMPORARY_FREE_ACCESS_ENABLED && !canManageCompany) && (
-                        <div className="space-y-2 rounded-xl border border-white/10 bg-[#141619] p-4 text-xs text-zinc-300">
+                        <div className="space-y-2 rounded-2xl border border-white/10 bg-[#141619] p-4 text-xs text-zinc-300">
                           <div className="flex items-center gap-2">
                             <ShieldCheck className="size-4 shrink-0 text-[#00C805]" />
                             <span>Paiement sécurisé par carte & Mobile Money</span>
