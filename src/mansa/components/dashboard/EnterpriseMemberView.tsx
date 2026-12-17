@@ -3163,9 +3163,6 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                 >
                   <FileText className="size-4" />
                   <span>Produits</span>
-                  <span className="px-1.5 py-0.5 text-[11px] font-mono">
-                    {enterpriseOffers.length}
-                  </span>
                 </button>
 
                 {/* Onglet Avis */}
@@ -3177,11 +3174,6 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                 >
                   <Star className="size-4 text-amber-400 fill-amber-400/20" />
                   <span>Avis</span>
-                  {currentSub.reviewsCount ? (
-                    <span className="text-[11px] font-medium">
-                      ({currentSub.reviewsCount})
-                    </span>
-                  ) : null}
                 </button>
               </nav>
             </div>

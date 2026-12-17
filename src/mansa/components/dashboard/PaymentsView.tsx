@@ -522,7 +522,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
           }`}
         >
           <ArrowDownLeft className="size-3.5" />
-          <span>Historique des Ventes ({transactions.length})</span>
+          <span>Historique des Ventes</span>
         </button>
 
         <button
@@ -535,7 +535,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
           }`}
         >
           <ArrowUpRight className="size-3.5" />
-          <span>Gestion des Retraits ({withdrawals.length})</span>
+          <span>Gestion des Retraits</span>
         </button>
 
         <button
@@ -549,9 +549,6 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
         >
           <CreditCard className="size-3.5" />
           <span>Moyens de Retrait & KYC</span>
-          {payoutMethods.length === 0 && (
-            <span className="size-2 rounded-full bg-amber-400 animate-ping"></span>
-          )}
         </button>
       </div>
 

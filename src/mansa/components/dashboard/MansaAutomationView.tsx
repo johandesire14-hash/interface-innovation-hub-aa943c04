@@ -394,7 +394,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
           }`}
         >
           <Users className="size-3.5" />
-          <span>Abonnements & Expirations ({subscriptions.length})</span>
+          <span>Abonnements & Expirations</span>
         </button>
 
         <button
@@ -416,7 +416,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
           }`}
         >
           <Terminal className="size-3.5" />
-          <span>Logs & Événements ({logs.length})</span>
+          <span>Logs & Événements</span>
         </button>
 
         <button

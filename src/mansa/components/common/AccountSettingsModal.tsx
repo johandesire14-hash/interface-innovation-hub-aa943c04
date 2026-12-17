@@ -512,8 +512,8 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
     >
       {/* MOBILE SETTINGS SHEET (< md) */}
       <div className={`${mobileMenuOpen ? "flex" : "hidden"} md:hidden min-h-0 flex-1 flex-col bg-[#111216] select-none`}>
-        <div className="flex justify-center pt-3"><span className="h-1.5 w-16 rounded-full bg-white/15" aria-hidden="true" /></div>
-        <div className="flex items-center justify-between px-7 pb-4 pt-5">
+        <div className="flex shrink-0 justify-center pt-3"><span className="h-1.5 w-16 rounded-full bg-white/15" aria-hidden="true" /></div>
+        <div className="flex shrink-0 items-center justify-between px-7 pb-4 pt-5">
           <div className="flex items-center gap-3">
 
             <div>
@@ -524,7 +524,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
           </div>
           {isModal && onClose && <button type="button" onClick={onClose} aria-label="Fermer" className="rounded-full p-2 text-zinc-400 hover:bg-white/10 hover:text-white"><X className="size-5" /></button>}
         </div>
-        <div className="mx-7 border-t border-white/10" />
+        <div className="mx-7 shrink-0 border-t border-white/10" />
         <nav className="mansa-tab-list mansa-tab-list--navigation min-h-0 flex-1 overflow-y-auto px-7 py-2">
           {[
             { id: "notifications" as AccountSettingsTab, label: "Notifications", icon: Bell },
@@ -545,8 +545,8 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
             {appTheme === "dark" ? <Moon className="size-6 text-zinc-200" strokeWidth={1.8} /> : <Sun className="size-6 text-zinc-200" strokeWidth={1.8} />}<span>Apparence</span>
           </button>
         </nav>
-        <div className="mx-7 border-t border-white/10" />
-        <div className="px-7 pb-6 pt-2"><button type="button" onClick={onLogout} disabled={!onLogout} className="flex min-h-14 w-full items-center gap-4 text-left text-[17px] text-white transition-colors hover:text-red-300 disabled:opacity-50"><LogOut className="size-6 text-zinc-200" strokeWidth={1.8} /><span>{lang === "fr" ? "Se déconnecter" : "Log out"}</span></button></div>
+        <div className="mx-7 shrink-0 border-t border-white/10" />
+        <div className="shrink-0 px-7 pb-6 pt-2"><button type="button" onClick={onLogout} disabled={!onLogout} className="flex min-h-14 w-full items-center gap-4 text-left text-[17px] text-white transition-colors hover:text-red-300 disabled:opacity-50"><LogOut className="size-6 text-zinc-200" strokeWidth={1.8} /><span>{lang === "fr" ? "Se déconnecter" : "Log out"}</span></button></div>
       </div>
 
       {/* DESKTOP LEFT SIDEBAR (>= md) */}

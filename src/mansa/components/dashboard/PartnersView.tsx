@@ -267,7 +267,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
             activeTab === "all" ? "font-bold" : "hover:text-white"
           }`}
         >
-          Tous les accords ({deals.length})
+          Tous les accords
         </button>
         <button
           onClick={() => setActiveTab("active")}
@@ -276,7 +276,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
             activeTab === "active" ? "font-bold" : "hover:text-white"
           }`}
         >
-          Actifs ({deals.filter((d) => d.status === "active").length})
+          Actifs
         </button>
         <button
           onClick={() => setActiveTab("opportunities")}
@@ -285,7 +285,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
             activeTab === "opportunities" ? "font-bold" : "hover:text-white"
           }`}
         >
-          En négociation ({deals.filter((d) => d.status !== "active").length})
+          En négociation
         </button>
       </div>
 
