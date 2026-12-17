@@ -3927,7 +3927,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                   },
                 ];
           return (
-            <div className="fixed inset-0 z-40 overflow-y-auto bg-black/85 p-2 backdrop-blur-md sm:p-4">
+            <div className="fixed inset-0 z-40 overflow-y-auto bg-[#0b0c0e]/95 p-4 backdrop-blur-md">
               {isAffiliateSharePageOpen && (
                 <ProductAffiliateSharePage
                   productName={offer.title}
@@ -3942,8 +3942,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                   onBack={() => setIsAffiliateSharePageOpen(false)}
                 />
               )}
-              <div className="mx-auto my-2 w-full max-w-5xl rounded-3xl border border-white/15 bg-[#0e1015] text-white shadow-2xl sm:my-6">
-                <div className="flex items-center justify-between border-b border-white/10 bg-[#14161d] px-4 py-3.5 sm:px-6">
+              <div className="mx-auto my-2 w-full max-w-5xl rounded-2xl border border-white/15 bg-[#0b0c0e] text-white shadow-2xl sm:my-4">
+                <div className="flex items-center justify-between border-b border-white/10 bg-[#141619] px-4 py-3.5">
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="size-9 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5">
                       {offer.companyLogo ? (
@@ -3992,9 +3992,9 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 p-4 sm:p-8 lg:grid-cols-12 lg:gap-8">
-                  <div className="order-2 space-y-6 lg:order-none lg:col-span-7">
-                    <div className="relative hidden overflow-hidden rounded-2xl border border-white/10 bg-[#151720] sm:block">
+                <div className="grid grid-cols-1 gap-4 p-4 lg:grid-cols-12 lg:gap-4">
+                  <div className="order-2 space-y-4 lg:order-none lg:col-span-7">
+                    <div className="relative hidden overflow-hidden rounded-2xl border border-white/10 bg-[#141619] sm:block">
                       <div className="relative h-56 w-full sm:h-72">
                         {offer.imageUrl ? (
                           <img
@@ -4012,15 +4012,15 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                         </div>
                       </div>
                     </div>
-                    <div className="space-y-3">
+                    <div className="space-y-4">
                       <h3 className="text-sm font-bold uppercase tracking-wider text-white">
                         À propos de cette offre
                       </h3>
-                      <div className="whitespace-pre-wrap rounded-2xl border border-white/10 bg-[#14161f] p-5 text-xs leading-relaxed text-zinc-300">
+                      <div className="whitespace-pre-wrap rounded-xl border border-white/10 bg-[#141619] p-4 text-xs leading-relaxed text-zinc-300">
                         {offer.description || "Description détaillée de l'offre."}
                       </div>
                     </div>
-                    <div className="space-y-3">
+                    <div className="space-y-4">
                       <h3 className="text-sm font-bold uppercase tracking-wider text-white">
                         Questions fréquemment posées
                       </h3>
@@ -4030,7 +4030,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                           return (
                             <div
                               key={index}
-                              className="space-y-2 rounded-2xl border border-white/10 bg-[#14161f] p-4"
+                              className="space-y-2 rounded-xl border border-white/10 bg-[#141619] p-4"
                             >
                               <button
                                 type="button"
@@ -4052,9 +4052,9 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="order-1 space-y-5 lg:order-none lg:col-span-5">
-                    <div className="space-y-5 rounded-3xl border border-white/15 bg-[#14161f] p-4 shadow-2xl sm:p-6">
-                      <div className="relative aspect-[16/7] overflow-hidden rounded-2xl border border-white/10 bg-[#0d0e12]">
+                  <div className="order-1 space-y-4 lg:order-none lg:col-span-5">
+                    <div className="space-y-4 rounded-2xl border border-white/15 bg-[#141619] p-4 shadow-2xl">
+                      <div className="relative aspect-[16/7] overflow-hidden rounded-xl border border-white/10 bg-[#141619]">
                         {offer.bannerUrl || offer.imageUrl ? (
                           <img
                             src={offer.bannerUrl || offer.imageUrl}
@@ -4086,45 +4086,31 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                           )}
                         </div>
                       </div>
-                      {!isCompanyOwner && Number(offer.affiliateCommissionRate || 0) > 0 && (
-                        <section className="space-y-2 rounded-xl border border-[#00C805]/20 bg-[#00C805]/5 p-3">
-                          <p className="text-xs leading-relaxed text-zinc-300">
-                            Deviens affilié et gagne l’argent sur ta commission.
-                          </p>
-                          {affiliateLinkUrl && (
-                            <a
-                              href={affiliateLinkUrl}
-                              className="block break-all text-xs text-[#00C805] underline"
-                            >
-                              {affiliateLinkUrl}
-                            </a>
-                          )}
-                          {affiliateLinkError && (
-                            <p className="text-xs text-rose-300" role="alert">
-                              {affiliateLinkError}
-                            </p>
-                          )}
-                        </section>
-                      )}
                       {offer.pricingType === "paid" &&
                         !(TEMPORARY_FREE_ACCESS_ENABLED && !canManageCompany) && (
                           <div className="space-y-2">
                             <label className="block text-[11px] font-bold text-zinc-300">
                               Choisissez votre formule :
                             </label>
-                            {plans.map((plan) => (
-                              <button
-                                type="button"
-                                key={plan.id}
-                                onClick={() => setSelectedProductPlanId(plan.id)}
-                                className={`flex w-full items-center justify-between rounded-2xl border p-3.5 text-left text-xs font-semibold ${selectedProductPlanId === plan.id ? "border-[#00C805] bg-[#00C805]/10 text-white" : "border-white/10 bg-[#1b1e2a] text-zinc-300"}`}
-                              >
-                                <span>{plan.name}</span>
-                                <span className="font-mono font-bold text-white">
-                                  {plan.price} {getCurrencySymbol(offer.currency)}
-                                </span>
-                              </button>
-                            ))}
+                            <div className="mansa-tab-list mansa-offer-plan-selector w-full" role="group" aria-label="Formule de l’offre">
+                              {plans.map((plan) => (
+                                <button
+                                  type="button"
+                                  key={plan.id}
+                                  aria-pressed={selectedProductPlanId === plan.id}
+                                  onClick={() => setSelectedProductPlanId(plan.id)}
+                                  className="mansa-tab-trigger flex-1 text-xs font-semibold"
+                                >
+                                  <span className="truncate">
+                                    {plan.billing === "yearly"
+                                      ? "Annuel"
+                                      : plan.billing === "one_time"
+                                        ? "Paiement unique"
+                                        : "Mensuel"}
+                                  </span>
+                                </button>
+                              ))}
+                            </div>
                           </div>
                         )}
                       {TEMPORARY_FREE_ACCESS_ENABLED && !canManageCompany && (
@@ -4143,7 +4129,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                           );
                           setSelectedProductDetailOffer(null);
                         }}
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--ui-action-primary)] py-4 text-base font-black text-black shadow-xl hover:bg-[var(--ui-action-primary-hover)]"
+                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#00C805] py-4 text-base font-black text-[#080A09] shadow-xl hover:bg-[#00C805]/90"
                       >
                         <span>
                           {TEMPORARY_FREE_ACCESS_ENABLED && !canManageCompany
@@ -4153,7 +4139,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                         <ArrowRight className="size-4" />
                       </button>
                       {!(TEMPORARY_FREE_ACCESS_ENABLED && !canManageCompany) && (
-                        <div className="space-y-2 border-t border-white/5 pt-2 text-xs text-zinc-300">
+                        <div className="space-y-2 rounded-xl border border-white/10 bg-[#141619] p-4 text-xs text-zinc-300">
                           <div className="flex items-center gap-2">
                             <ShieldCheck className="size-4 shrink-0 text-[#00C805]" />
                             <span>Paiement sécurisé par carte & Mobile Money</span>
