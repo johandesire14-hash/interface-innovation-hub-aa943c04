@@ -532,16 +532,16 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
             { id: "commandes" as AccountSettingsTab, label: "Mon activité", icon: Bookmark },
             { id: "profil" as AccountSettingsTab, label: "Paramètres du profil", icon: User },
           ].map(({ id, label, icon: Icon }) => (
-            <button key={id} type="button" onClick={() => { setActiveTab(id); setMobileMenuOpen(false); }} className="flex min-h-14 w-full items-center gap-4 text-left text-[17px] text-white transition-colors hover:text-emerald-300">
+            <button key={id} type="button" onClick={() => { setActiveTab(id); setMobileMenuOpen(false); }} className="flex min-h-14 w-full items-center gap-4 text-left text-[17px] text-white transition-colors hover:text-[#00C805]">
               <Icon className="size-6 shrink-0 text-zinc-200" strokeWidth={1.8} /><span>{label}</span>
             </button>
           ))}
           <div className="my-2 border-t border-white/10" />
           {navItems.filter((item) => ["invitations", "comptes_connectes", "securite", "paiements", "portefeuille", "verifications"].includes(item.id)).map((item) => {
             const Icon = item.icon;
-            return <button key={item.id} type="button" onClick={() => { setActiveTab(item.id); setMobileMenuOpen(false); }} className="flex min-h-14 w-full items-center gap-4 text-left text-[17px] text-white transition-colors hover:text-emerald-300"><Icon className="size-6 shrink-0 text-zinc-200" strokeWidth={1.8} /><span>{item.fullLabel || item.label}</span></button>;
+            return <button key={item.id} type="button" onClick={() => { setActiveTab(item.id); setMobileMenuOpen(false); }} className="flex min-h-14 w-full items-center gap-4 text-left text-[17px] text-white transition-colors hover:text-[#00C805]"><Icon className="size-6 shrink-0 text-zinc-200" strokeWidth={1.8} /><span>{item.fullLabel || item.label}</span></button>;
           })}
-          <button type="button" onClick={() => setAppTheme(appTheme === "dark" ? "light" : "dark")} className="flex min-h-14 w-full items-center gap-4 text-left text-[17px] text-white transition-colors hover:text-emerald-300">
+          <button type="button" onClick={() => setAppTheme(appTheme === "dark" ? "light" : "dark")} className="flex min-h-14 w-full items-center gap-4 text-left text-[17px] text-white transition-colors hover:text-[#00C805]">
             {appTheme === "dark" ? <Moon className="size-6 text-zinc-200" strokeWidth={1.8} /> : <Sun className="size-6 text-zinc-200" strokeWidth={1.8} />}<span>Apparence</span>
           </button>
         </nav>
@@ -665,12 +665,12 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
               title="Copier le lien public de votre profil"
             >
               {copiedLink ? (
-                <Check className="size-4 text-[#00D26A]" />
+                <Check className="size-4 text-[#00C805]" />
               ) : (
                 <Link2 className="size-4" />
               )}
               {copiedLink && (
-                <span className="absolute -bottom-7 right-0 text-[10px] bg-zinc-900 border border-white/10 text-emerald-400 px-2 py-0.5 rounded shadow-lg whitespace-nowrap">
+                <span className="absolute -bottom-7 right-0 text-[10px] bg-zinc-900 border border-white/10 text-[#00C805] px-2 py-0.5 rounded shadow-lg whitespace-nowrap">
                   Lien copié !
                 </span>
               )}
@@ -714,7 +714,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
 
               {/* Notifications / Alerts */}
               {saveSuccess && (
-                <div className="flex items-center gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-xs font-semibold text-emerald-400 animate-in fade-in">
+                <div className="flex items-center gap-2 rounded-xl bg-[#00C805]/10 border border-[#00C805]/30 p-3 text-xs font-semibold text-[#00C805] animate-in fade-in">
                   <CheckCircle2 className="size-4 shrink-0" />
                   <span>Votre profil a été enregistré avec succès</span>
                 </div>
@@ -1074,7 +1074,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
           {activeTab === "paiements" && (
             <div className="space-y-4">
               {accountPaymentSaveSuccess && (
-                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs font-semibold text-emerald-400">
+                <div className="rounded-xl border border-[#00C805]/30 bg-[#00C805]/10 p-3 text-xs font-semibold text-[#00C805]">
                   Les méthodes de paiement du compte ont été enregistrées.
                 </div>
               )}
@@ -1149,7 +1149,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                                   phone: "",
                                 }))
                               }
-                              className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                              className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00C805]"
                             >
                               {accountPaymentCountries.map((country) => (
                                 <option key={country.dialCode} value={country.dialCode}>
@@ -1163,7 +1163,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                               Numéro {selectedAccountPaymentMethod.name}
                             </label>
                             <div
-                              className={`flex items-center rounded-lg border bg-[#101114] ${accountPaymentValidation.isValid ? "border-emerald-500/70" : "border-white/10"}`}
+                              className={`flex items-center rounded-lg border bg-[#101114] ${accountPaymentValidation.isValid ? "border-[#00C805]/70" : "border-white/10"}`}
                             >
                               <span className="border-r border-white/10 px-3 py-2.5 font-mono text-zinc-400">
                                 {accountPaymentConfigDraft.dialCode}
@@ -1212,7 +1212,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                                 }))
                               }
                               placeholder="Nom associé au compte"
-                              className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                              className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00C805]"
                             />
                           </div>
                         </>
@@ -1254,7 +1254,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                                   bankAccountHolder: event.target.value,
                                 }))
                               }
-                              className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                              className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00C805]"
                             />
                           </div>
                           <div>
@@ -1270,7 +1270,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                                   bankIbanRib: event.target.value,
                                 }))
                               }
-                              className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 font-mono text-white outline-none focus:border-[#00D26A]"
+                              className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 font-mono text-white outline-none focus:border-[#00C805]"
                             />
                           </div>
                         </>
@@ -1295,7 +1295,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                                   identityAuthorized: event.target.checked,
                                 }))
                               }
-                              className="accent-[#00D26A]"
+                              className="accent-[#00C805]"
                             />
                             J’autorise la vérification de mon identité
                           </label>
@@ -1323,7 +1323,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                               !accountPaymentConfigDraft.identityAuthorized)
                           }
                           onClick={handleConfirmAccountPaymentMethod}
-                          className="rounded-xl bg-[#00D26A] px-4 py-2.5 text-xs font-bold text-black transition-colors hover:bg-[#10E47A] disabled:cursor-not-allowed disabled:opacity-40"
+                          className="rounded-xl bg-[#00C805] px-4 py-2.5 text-xs font-bold text-black transition-colors hover:bg-[#00A804] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           Continuer la vérification
                         </button>

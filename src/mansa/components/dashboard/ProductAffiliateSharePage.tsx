@@ -197,7 +197,7 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
           {productImage ? (
             <img src={productImage} alt={productName} className="size-full object-contain" />
           ) : (
-            <div className="flex size-36 items-center justify-center rounded-full bg-white/[0.04] text-emerald-300">
+            <div className="flex size-36 items-center justify-center rounded-full bg-white/[0.04] text-[#00C805]">
               <Gift className="size-20" strokeWidth={1.2} />
             </div>
           )}
@@ -239,7 +239,7 @@ export const ProductAffiliateSharePage: React.FC<ProductAffiliateSharePageProps>
                   href={`https://wa.me/?text=${encodedMessage}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex size-14 items-center justify-center rounded-full bg-white/[0.06] text-emerald-400 hover:bg-white/10"
+                  className="flex size-14 items-center justify-center rounded-full bg-white/[0.06] text-[#00C805] hover:bg-white/10"
                 >
                   <WhatsAppIcon />
                 </a>

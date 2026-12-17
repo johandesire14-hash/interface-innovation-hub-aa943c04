@@ -221,21 +221,21 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                 className="size-16 rounded-xl object-cover"
               />
             ) : (
-              <div className="flex size-16 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-300">
+              <div className="flex size-16 items-center justify-center rounded-xl bg-[#00C805]/10 text-[#00C805]">
                 <Link2 className="size-7" />
               </div>
             )}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#00C805]">
                 Conditions avant création du lien
               </p>
               <h1 className="mt-1 text-xl font-bold">{selectedProduct.name}</h1>
               <p className="mt-1 text-sm text-zinc-400">{selectedProduct.category}</p>
             </div>
           </div>
-          <div className="rounded-xl border border-emerald-400/25 bg-emerald-400/[0.07] p-4">
+          <div className="rounded-xl border border-[#00C805]/25 bg-[#00C805]/[0.07] p-4">
             <p className="text-sm text-zinc-300">Taux exact fixé par le créateur pour ce produit</p>
-            <p className="mt-1 text-3xl font-bold text-emerald-300" data-testid="accepted-rate">
+            <p className="mt-1 text-3xl font-bold text-[#00C805]" data-testid="accepted-rate">
               {percentLabel(selectedProduct.affiliateCommissionRate)}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-zinc-400">
@@ -275,7 +275,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
               type="checkbox"
               checked={accepted}
               onChange={(event) => setAccepted(event.target.checked)}
-              className="mt-0.5 size-4 accent-emerald-500"
+              className="mt-0.5 size-4 accent-[#00C805]"
             />
             <span>
               J’ai lu et j’accepte les conditions d’utilisation et d’attribution ci-dessus pour
@@ -296,7 +296,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
               type="button"
               onClick={() => void acceptAndCreateLink()}
               disabled={!accepted || creating}
-              className="rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-45"
+              className="rounded-xl bg-[#00C805] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#00C805] disabled:cursor-not-allowed disabled:opacity-45"
             >
               {creating ? "Création du lien…" : "J’accepte les conditions et génère mon lien"}
             </button>
@@ -310,10 +310,10 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
           </div>
           {createdLink && (
             <div
-              className="mt-6 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.06] p-4"
+              className="mt-6 rounded-xl border border-[#00C805]/25 bg-[#00C805]/[0.06] p-4"
               role="status"
             >
-              <div className="flex items-center gap-2 font-semibold text-emerald-200">
+              <div className="flex items-center gap-2 font-semibold text-[#00C805]">
                 <ShieldCheck className="size-5" /> Lien de parrainage créé
               </div>
               <p className="mt-2 text-xs leading-relaxed text-zinc-300">
@@ -330,7 +330,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                 <button
                   type="button"
                   onClick={() => void copyUrl(publicAffiliateUrl(createdLink.code))}
-                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#00C805] px-4 py-2 text-sm font-semibold text-white"
                 >
                   {copiedUrl === publicAffiliateUrl(createdLink.code) ? (
                     <Check className="size-4" />
@@ -373,7 +373,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
           <button
             type="button"
             onClick={() => setShowInvitationHistory(true)}
-            className="inline-flex items-center gap-2 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-400/10"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#00C805]/20 bg-[#00C805]/[0.06] px-3 py-2 text-xs font-semibold text-[#00C805] hover:bg-[#00C805]/10"
           >
             <History className="size-3.5" /> Historique des invitations
           </button>
@@ -416,7 +416,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
         ) : !loadError && products.length === 0 ? (
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
             <div className="mx-auto max-w-lg text-center">
-              <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-400/10 text-emerald-300">
+              <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-[#00C805]/10 text-[#00C805]">
                 <Link2 className="size-5" />
               </div>
               <h3 className="mt-3 font-semibold text-zinc-100">
@@ -464,7 +464,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                         <h3 className="font-semibold text-white">{product.name}</h3>
                         <p className="text-xs text-zinc-500">{product.category}</p>
                       </div>
-                      <span className="rounded-full bg-emerald-400/10 px-2.5 py-1 text-xs font-bold text-emerald-300">
+                      <span className="rounded-full bg-[#00C805]/10 px-2.5 py-1 text-xs font-bold text-[#00C805]">
                         {percentLabel(product.affiliateCommissionRate)}
                       </span>
                     </div>
@@ -480,14 +480,14 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                       <div className="mt-2 flex flex-wrap items-center gap-2">
                         <a
                           href={publicAffiliateUrl(existingLink.code)}
-                          className="min-w-0 flex-1 break-all text-xs text-emerald-300 underline"
+                          className="min-w-0 flex-1 break-all text-xs text-[#00C805] underline"
                         >
                           {publicAffiliateUrl(existingLink.code)}
                         </a>
                         <button
                           type="button"
                           onClick={() => void shareUrl(existingLink)}
-                          className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-emerald-600 px-4 text-xs font-semibold text-white hover:bg-emerald-500"
+                          className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#00C805] px-4 text-xs font-semibold text-white hover:bg-[#00C805]"
                         >
                           <Share2 className="size-3.5" /> Partager
                         </button>
@@ -503,7 +503,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                       <button
                         type="button"
                         onClick={() => beginPromotion(product)}
-                        className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+                        className="rounded-lg bg-[#00C805] px-3 py-2 text-xs font-bold text-white hover:bg-[#00C805]"
                       >
                         {existingLink ? "Conditions et lien existant" : "Promouvoir ce produit"}
                       </button>
@@ -543,7 +543,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                   <div className="min-w-0">
                     <p className="font-semibold">{link.productName}</p>
                     <p className="mt-1 font-mono text-xs text-zinc-400">{url}</p>
-                    <p className="mt-1 text-xs text-emerald-300">
+                    <p className="mt-1 text-xs text-[#00C805]">
                       Commission acceptée : {percentLabel(link.commissionRate)} · {myPerformance.find((row) => row.link.id === link.id)?.sales ?? 0} achat(s) confirmé(s)
                     </p>
                   </div>
@@ -559,7 +559,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                     <button
                       type="button"
                       onClick={() => void shareUrl(link)}
-                      className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#00C805] px-3 py-2 text-xs font-semibold text-white hover:bg-[#00C805]"
                     >
                       <Share2 className="size-3.5" /> Partager
                     </button>
@@ -589,7 +589,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
           <section className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-[#15171d] shadow-2xl sm:rounded-2xl">
             <header className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-5 py-4">
               <div className="flex items-center gap-3">
-                <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300">
+                <div className="flex size-9 items-center justify-center rounded-xl bg-[#00C805]/10 text-[#00C805]">
                   <History className="size-5" />
                 </div>
                 <div>
@@ -647,7 +647,7 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
                           </div>
                         </div>
                         <div className="text-right text-xs">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/10 px-2 py-1 font-semibold text-emerald-200">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#00C805]/10 px-2 py-1 font-semibold text-[#00C805]">
                             <StatusIcon className="size-3" /> {statusLabel}
                           </span>
                           <p className="mt-1 text-zinc-500">{invitationDate(invitation.createdAt)}</p>

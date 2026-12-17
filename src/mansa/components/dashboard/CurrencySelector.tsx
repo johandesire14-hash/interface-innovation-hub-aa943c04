@@ -98,7 +98,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
           onClick={() => setIsOpen(!isOpen)}
           className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shrink-0 min-h-[36px] ${
             isOpen
-              ? "border-[#00D26A] bg-[#00D26A]/10 text-[#00D26A]"
+              ? "border-[#00C805] bg-[#00C805]/10 text-[#00C805]"
               : "border-white/10 bg-[#121318] text-zinc-200 hover:border-white/20 hover:bg-[#181a22]"
           }`}
           title="Changer votre pays ou devise d'affichage"
@@ -116,7 +116,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
           onClick={() => setIsOpen(!isOpen)}
           className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer shrink-0 ${
             isOpen
-              ? "border-[#00D26A] bg-[#00D26A]/10 text-[#00D26A]"
+              ? "border-[#00C805] bg-[#00C805]/10 text-[#00C805]"
               : "border-white/10 bg-[#121318] text-zinc-200 hover:bg-[#181a22] hover:border-white/20"
           }`}
         >
@@ -145,11 +145,11 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
           {/* Header */}
           <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-white">
-              <Globe className="size-3.5 text-[#00D26A]" />
+              <Globe className="size-3.5 text-[#00C805]" />
               <span>Pays & Devise de paiement</span>
             </div>
             <span className="text-[10px] font-mono text-zinc-400 flex items-center gap-1">
-              <Sparkles className="size-2.5 text-[#00D26A]" />
+              <Sparkles className="size-2.5 text-[#00C805]" />
               Taux en direct
             </span>
           </div>
@@ -162,7 +162,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
               placeholder="Écrivez votre pays (Sénégal, Congo, Bénin...) ou devise..."
-              className="w-full rounded-xl border border-white/10 bg-[#1a1c24] pl-8 pr-3 py-2 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00D26A] transition-all"
+              className="w-full rounded-xl border border-white/10 bg-[#1a1c24] pl-8 pr-3 py-2 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00C805] transition-all"
               autoFocus
             />
             {searchFilter && (
@@ -181,16 +181,16 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
             type="button"
             onClick={handleAutoDetectLocation}
             disabled={isLocating}
-            className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-[#00D26A]/15 hover:border-[#00D26A]/40 text-xs font-semibold text-zinc-300 hover:text-[#00D26A] transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-[#00C805]/15 hover:border-[#00C805]/40 text-xs font-semibold text-zinc-300 hover:text-[#00C805] transition-all cursor-pointer"
           >
             {isLocating ? (
               <>
-                <Loader2 className="size-3.5 animate-spin text-[#00D26A]" />
+                <Loader2 className="size-3.5 animate-spin text-[#00C805]" />
                 <span>Détection de votre pays en cours...</span>
               </>
             ) : (
               <>
-                <MapPin className="size-3.5 text-[#00D26A]" />
+                <MapPin className="size-3.5 text-[#00C805]" />
                 <span>Détecter automatiquement mon pays & devise</span>
               </>
             )}
@@ -212,7 +212,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
                       onClick={() => handleSelectCountry(qc)}
                       className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-medium border transition-all cursor-pointer ${
                         isCurrent
-                          ? "bg-[#00D26A]/20 border-[#00D26A] text-white shadow-xs"
+                          ? "bg-[#00C805]/20 border-[#00C805] text-white shadow-xs"
                           : "bg-white/[0.04] border-white/5 text-zinc-300 hover:bg-white/10 hover:border-white/15"
                       }`}
                     >
@@ -245,7 +245,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
                   onClick={() => handleSelectCountry(country)}
                   className={`w-full flex items-center justify-between p-2 sm:p-2.5 rounded-xl text-left transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-[#00D26A]/15 border border-[#00D26A]/40 text-white"
+                      ? "bg-[#00C805]/15 border border-[#00C805]/40 text-white"
                       : "hover:bg-white/5 border border-transparent text-zinc-300"
                   }`}
                 >
@@ -256,7 +256,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
                         <span className="font-bold text-xs text-white">
                           {country.nameFr}
                         </span>
-                        <span className="font-mono text-[11px] font-semibold text-[#00D26A] bg-[#00D26A]/10 px-1.5 py-0.2 rounded border border-[#00D26A]/20">
+                        <span className="font-mono text-[11px] font-semibold text-[#00C805] bg-[#00C805]/10 px-1.5 py-0.2 rounded border border-[#00C805]/20">
                           {country.currencyCode} ({country.symbol})
                         </span>
                       </div>
@@ -273,7 +273,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
                       </span>
                     )}
                     {isSelected && (
-                      <div className="flex size-4 items-center justify-center rounded-full bg-[#00D26A] text-black shrink-0">
+                      <div className="flex size-4 items-center justify-center rounded-full bg-[#00C805] text-black shrink-0">
                         <Check className="size-2.5 stroke-[3]" />
                       </div>
                     )}
@@ -297,7 +297,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
           {/* Quick Notice Footer */}
           <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-zinc-400 font-mono">
             <span>Afrique & International</span>
-            <span className="text-[#00D26A] font-semibold">Taux instantanés</span>
+            <span className="text-[#00C805] font-semibold">Taux instantanés</span>
           </div>
         </div>
       )}

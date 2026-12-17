@@ -336,7 +336,7 @@ export const DiscoverCreatorsView: React.FC<DiscoverCreatorsViewProps> = ({
               placeholder="Rechercher par nom d'entreprise, créateur ou mot-clé..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#16181f] border border-white/10 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00D26A] transition-all"
+              className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#16181f] border border-white/10 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00C805] transition-all"
             />
           </div>
 
@@ -388,7 +388,7 @@ export const DiscoverCreatorsView: React.FC<DiscoverCreatorsViewProps> = ({
               <div className="p-4 flex flex-1 flex-col gap-2">
                 {/* 2. NOM DE L'ENTREPRISE À GAUCHE, ÉTOILE + NOTE À DROITE */}
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-sm font-bold text-white group-hover:text-[#00D26A] transition-colors truncate">
+                  <h3 className="text-sm font-bold text-white group-hover:text-[#00C805] transition-colors truncate">
                     {enterprise.companyName}
                   </h3>
                   <div className="flex shrink-0 items-center gap-1 text-[11px] font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-lg">
@@ -398,7 +398,7 @@ export const DiscoverCreatorsView: React.FC<DiscoverCreatorsViewProps> = ({
                 </div>
 
                 {/* 3. PAR : le nom du créateur (EXPLICIT USER REQUIREMENT) */}
-                <p className="text-[11px] font-medium text-emerald-400 truncate">
+                <p className="text-[11px] font-medium text-[#00C805] truncate">
                   par :{" "}
                   <span className="text-zinc-300 font-semibold">{enterprise.creatorName}</span>
                 </p>
@@ -443,14 +443,14 @@ export const DiscoverCreatorsView: React.FC<DiscoverCreatorsViewProps> = ({
                   className="group rounded-2xl border border-white/10 bg-[#12141c] p-4 text-left transition-colors hover:border-white/20"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#00C805]/20 bg-[#00C805]/10 text-[#00C805]">
                       <ShoppingBag className="size-4" />
                     </div>
                     <span className="rounded-lg border border-white/10 bg-white/[0.03] px-2 py-1 text-[10px] text-zinc-400">
                       {product.category || "Produit digital"}
                     </span>
                   </div>
-                  <h3 className="mt-3 truncate text-sm font-bold text-white group-hover:text-emerald-300">
+                  <h3 className="mt-3 truncate text-sm font-bold text-white group-hover:text-[#00C805]">
                     {product.name}
                   </h3>
                   <p className="mt-1 line-clamp-2 min-h-8 text-xs leading-relaxed text-zinc-400">
@@ -461,7 +461,7 @@ export const DiscoverCreatorsView: React.FC<DiscoverCreatorsViewProps> = ({
                       {product.companyName || enterprise?.companyName}
                     </span>
                   </div>
-                  <div className="mt-3 flex items-center gap-1 text-xs font-bold text-zinc-300 group-hover:text-emerald-300">
+                  <div className="mt-3 flex items-center gap-1 text-xs font-bold text-zinc-300 group-hover:text-[#00C805]">
                     Visiter l’entreprise <ArrowRight className="size-3.5" />
                   </div>
                 </button>

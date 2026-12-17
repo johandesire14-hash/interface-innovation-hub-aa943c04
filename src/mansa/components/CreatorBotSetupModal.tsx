@@ -255,7 +255,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
             >
               <Send className="size-4 text-[#229ED9]" />
               <span>Telegram (Canal & Groupe)</span>
-              {telegramEnabled && <span className="size-1.5 rounded-full bg-emerald-400" />}
+              {telegramEnabled && <span className="size-1.5 rounded-full bg-[#00C805]" />}
             </button>
 
             <button
@@ -269,7 +269,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
             >
               <Bot className="size-4 text-[#5865F2]" />
               <span>Discord (Serveur & Rôles)</span>
-              {discordEnabled && <span className="size-1.5 rounded-full bg-emerald-400" />}
+              {discordEnabled && <span className="size-1.5 rounded-full bg-[#00C805]" />}
             </button>
           </div>
         )}
@@ -278,7 +278,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
         <div className="p-6 overflow-y-auto space-y-5 flex-1 text-xs">
           
           {verifiedToast && (
-            <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-2 animate-in fade-in">
+            <div className="p-3 rounded-xl bg-[#00C805]/15 border border-[#00C805]/30 text-[#00C805] text-xs font-semibold flex items-center gap-2 animate-in fade-in">
               <CheckCircle2 className="size-4 shrink-0" />
               <span>{verifiedToast}</span>
             </div>
@@ -383,12 +383,12 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
                     </div>
 
                     {/* Étape 3 */}
-                    <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                      <span className="size-5 rounded-full bg-emerald-500 text-black font-bold flex items-center justify-center text-[10px] shrink-0 mt-0.5">
+                    <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#00C805]/10 border border-[#00C805]/20">
+                      <span className="size-5 rounded-full bg-[#00C805] text-black font-bold flex items-center justify-center text-[10px] shrink-0 mt-0.5">
                         3
                       </span>
                       <div className="flex-1">
-                        <div className="font-semibold text-emerald-300 text-[11px]">
+                        <div className="font-semibold text-[#00C805] text-[11px]">
                           Le bot vous répond et valide la connexion en direct !
                         </div>
                         <span className="text-[10px] text-zinc-400 block mt-0.5">
@@ -482,7 +482,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
                         </span>
                         <span className="font-bold text-white">Invitez le Bot Mansa sur votre serveur Discord</span>
                       </div>
-                      <span className="text-[10px] text-emerald-400 font-mono">1 clic</span>
+                      <span className="text-[10px] text-[#00C805] font-mono">1 clic</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <a
@@ -500,7 +500,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
                         onClick={handleCopyDiscordInvite}
                         className="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs font-semibold cursor-pointer"
                       >
-                        {copiedDiscordLink ? <Check className="size-4 text-emerald-400" /> : <Copy className="size-4" />}
+                        {copiedDiscordLink ? <Check className="size-4 text-[#00C805]" /> : <Copy className="size-4" />}
                       </button>
                     </div>
                   </div>
@@ -554,7 +554,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
         {/* Footer actions */}
         <div className="p-4 border-t border-white/10 bg-[#12141a] flex items-center justify-between">
           <div className="text-[11px] text-zinc-400 flex items-center gap-1.5">
-            <ShieldCheck className="size-4 text-emerald-400" />
+            <ShieldCheck className="size-4 text-[#00C805]" />
             <span>Sécurisé avec validation KPAY Mobile Money automatique</span>
           </div>
 

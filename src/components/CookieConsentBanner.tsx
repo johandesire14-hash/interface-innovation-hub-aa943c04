@@ -41,7 +41,7 @@ export function CookieConsentBanner() {
         <button type="button" onClick={() => saveConsent("refused")} className="rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-zinc-300 transition-colors hover:bg-white/5 hover:text-white">
           Refuser
         </button>
-        <button type="button" onClick={() => saveConsent("accepted")} className="rounded-lg bg-[#00D26A] px-3 py-2 text-xs font-bold text-black transition-colors hover:bg-[#10E47A]">
+        <button type="button" onClick={() => saveConsent("accepted")} className="rounded-lg bg-[#00C805] px-3 py-2 text-xs font-bold text-black transition-colors hover:bg-[#00A804]">
           Accepter
         </button>
       </div>

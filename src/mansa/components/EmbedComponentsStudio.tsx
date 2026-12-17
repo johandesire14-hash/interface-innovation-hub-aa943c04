@@ -174,7 +174,7 @@ export async function validateLicense(key: string) {
                   className="flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-mono text-zinc-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   {copiedCode ? (
-                    <Check className="size-3 text-emerald-400" />
+                    <Check className="size-3 text-[#00C805]" />
                   ) : (
                     <Copy className="size-3" />
                   )}
@@ -276,7 +276,7 @@ export async function validateLicense(key: string) {
             {activeTab === "chat" && (
               <div className="rounded-xl border border-white/10 bg-[#16181f] p-4 space-y-3">
                 <div className="flex items-center gap-2 border-b border-white/10 pb-2.5">
-                  <span className="size-2 rounded-full bg-emerald-400" />
+                  <span className="size-2 rounded-full bg-[#00C805]" />
                   <span className="text-xs font-bold text-white">#general-alpha-signals</span>
                 </div>
                 <div className="space-y-2 text-xs">
@@ -303,7 +303,7 @@ export async function validateLicense(key: string) {
                   MANSA-PRO-9842-8711-XF89
                 </div>
                 <div className="text-[11px] text-zinc-400 flex items-center gap-1.5">
-                  <ShieldCheck className="size-3.5 text-emerald-400" />
+                  <ShieldCheck className="size-3.5 text-[#00C805]" />
                   Verrouillé sur HWID #A8F2-990B
                 </div>
               </div>

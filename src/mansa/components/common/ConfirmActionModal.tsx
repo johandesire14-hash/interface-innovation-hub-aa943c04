@@ -129,7 +129,7 @@ export const ConfirmActionModal: React.FC<ConfirmActionModalProps> = ({
               ? "bg-gradient-to-r from-red-600 via-rose-500 to-amber-500"
               : variant === "warning"
               ? "bg-gradient-to-r from-amber-500 to-yellow-400"
-              : "bg-gradient-to-r from-[#00D26A] to-emerald-400"
+              : "bg-gradient-to-r from-[#00C805] to-[#00C805]"
           }`}
         />
 

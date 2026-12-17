@@ -448,7 +448,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             onClick={() => setActiveTab("account")}
             className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "account"
-                ? "bg-[#00D26A] text-black shadow-md"
+                ? "bg-[#00C805] text-black shadow-md"
                 : "text-zinc-400 hover:text-white"
             }`}
           >
@@ -461,7 +461,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             onClick={() => setActiveTab("store")}
             className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "store"
-                ? "bg-[#00D26A] text-black shadow-md"
+                ? "bg-[#00C805] text-black shadow-md"
                 : "text-zinc-400 hover:text-white"
             }`}
           >
@@ -490,14 +490,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div className="space-y-4">
           <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 sm:p-6">
             <div className="flex items-center gap-2 pb-4 border-b border-white/5">
-              <Building2 className="size-4 text-[#00D26A]" />
+              <Building2 className="size-4 text-[#00C805]" />
               <h2 className="text-sm font-bold text-white">Paramètres de l'entreprise</h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
               <button
                 type="button"
                 onClick={() => setCompanySettingsSection("general")}
-                className="group flex items-center justify-between rounded-xl border border-white/10 bg-[#14161b] p-4 text-left transition-all hover:border-[#00D26A]/60 hover:bg-[#00D26A]/5"
+                className="group flex items-center justify-between rounded-xl border border-white/10 bg-[#14161b] p-4 text-left transition-all hover:border-[#00C805]/60 hover:bg-[#00C805]/5"
               >
                 <span>
                   <span className="block text-sm font-bold text-white">Général</span>
@@ -505,14 +505,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     Identité, vitrine, logo et bannière
                   </span>
                 </span>
-                <span className="text-lg text-zinc-500 transition-transform group-hover:translate-x-1 group-hover:text-[#00D26A]">
+                <span className="text-lg text-zinc-500 transition-transform group-hover:translate-x-1 group-hover:text-[#00C805]">
                   ›
                 </span>
               </button>
               <button
                 type="button"
                 onClick={() => setCompanySettingsSection("payment")}
-                className="group flex items-center justify-between rounded-xl border border-white/10 bg-[#14161b] p-4 text-left transition-all hover:border-[#00D26A]/60 hover:bg-[#00D26A]/5"
+                className="group flex items-center justify-between rounded-xl border border-white/10 bg-[#14161b] p-4 text-left transition-all hover:border-[#00C805]/60 hover:bg-[#00C805]/5"
               >
                 <span>
                   <span className="block text-sm font-bold text-white">Paiement</span>
@@ -520,7 +520,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     Versements, Mobile Money et coordonnées bancaires
                   </span>
                 </span>
-                <span className="text-lg text-zinc-500 transition-transform group-hover:translate-x-1 group-hover:text-[#00D26A]">
+                <span className="text-lg text-zinc-500 transition-transform group-hover:translate-x-1 group-hover:text-[#00C805]">
                   ›
                 </span>
               </button>
@@ -531,13 +531,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <form onSubmit={handleSave} className="space-y-6">
           {isLoadingProfile && (
             <div className="flex items-center gap-2 text-xs text-zinc-400 p-2">
-              <Loader2 className="size-3.5 animate-spin text-[#00D26A]" />
+              <Loader2 className="size-3.5 animate-spin text-[#00C805]" />
               <span>Chargement des paramètres...</span>
             </div>
           )}
 
           {savedSuccess && (
-            <div className="flex items-center gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3.5 text-xs font-semibold text-emerald-400 shadow-md animate-in fade-in">
+            <div className="flex items-center gap-2 rounded-xl bg-[#00C805]/10 border border-[#00C805]/30 p-3.5 text-xs font-semibold text-[#00C805] shadow-md animate-in fade-in">
               <CheckCircle2 className="size-4 shrink-0" />
               <span>Les paramètres de votre entreprise ont été enregistrés avec succès !</span>
             </div>
@@ -559,7 +559,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               ← Paramètres
             </button>
             <span className="text-xs text-zinc-600">/</span>
-            <span className="text-xs font-semibold text-[#00D26A]">
+            <span className="text-xs font-semibold text-[#00C805]">
               {companySettingsSection === "general" ? "Général" : "Paiement"}
             </span>
           </div>
@@ -569,7 +569,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <>
               <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-6 space-y-4">
                 <div className="flex items-center gap-2 pb-3 border-b border-white/5">
-                  <Building2 className="size-4 text-[#00D26A]" />
+                  <Building2 className="size-4 text-[#00C805]" />
                   <h3 className="text-sm font-bold text-white">
                     Identité de l'Entreprise & Vitrine
                   </h3>
@@ -585,7 +585,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       value={storeName}
                       onChange={(e) => setStoreName(e.target.value)}
                       placeholder="Nom de l'entreprise"
-                      className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                      className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#00C805]"
                       required
                     />
                   </div>
@@ -598,7 +598,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       type="email"
                       value={supportEmail}
                       onChange={(e) => setSupportEmail(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                      className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#00C805]"
                       required
                     />
                   </div>
@@ -611,7 +611,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       type="text"
                       value={storeTagline}
                       onChange={(e) => setStoreTagline(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                      className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#00C805]"
                     />
                   </div>
                 </div>
@@ -621,7 +621,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-6 space-y-6">
                 <div className="flex items-center justify-between pb-3 border-b border-white/5 flex-wrap gap-2">
                   <div className="flex items-center gap-2">
-                    <Camera className="size-4 text-[#00D26A]" />
+                    <Camera className="size-4 text-[#00C805]" />
                     <h3 className="text-sm font-bold text-white">
                       Bannière & Photo de Profil de l'Entreprise
                     </h3>
@@ -651,7 +651,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                             className="size-full object-cover mansa-avatar-image"
                           />
                         ) : null}
-                        <span className="absolute bottom-1 right-1 size-2.5 rounded-full bg-emerald-400 ring-2 ring-black" />
+                        <span className="absolute bottom-1 right-1 size-2.5 rounded-full bg-[#00C805] ring-2 ring-black" />
                       </div>}
                       <div className="text-white drop-shadow-md pb-0.5">
                         <h4 className="text-sm font-bold tracking-tight">
@@ -673,7 +673,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="p-4 rounded-xl bg-[#14151a] border border-white/5 space-y-3">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <div className="flex items-center gap-2">
-                      <ImageIcon className="size-4 text-emerald-400" />
+                      <ImageIcon className="size-4 text-[#00C805]" />
                       <span className="text-xs font-bold text-white">
                         Bannière de l'entreprise (1800 x 600 recommandé)
                       </span>
@@ -728,7 +728,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                           onClick={() => setCompanyBanner(preset.url)}
                           className={`relative h-12 rounded-lg overflow-hidden border transition-all text-left p-1.5 cursor-pointer ${
                             companyBanner === preset.url
-                              ? "border-[#00D26A] ring-1 ring-[#00D26A]"
+                              ? "border-[#00C805] ring-1 ring-[#00C805]"
                               : "border-white/10 hover:border-white/30"
                           }`}
                         >
@@ -751,7 +751,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="p-4 rounded-xl bg-[#14151a] border border-white/5 space-y-3">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <div className="flex items-center gap-2">
-                      <User className="size-4 text-emerald-400" />
+                      <User className="size-4 text-[#00C805]" />
                       <span className="text-xs font-bold text-white">
                         Photo de profil / Logo de l'entreprise
                       </span>
@@ -802,7 +802,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                           onClick={() => setCompanyLogo(preset.url)}
                           className={`flex items-center gap-2 p-1.5 rounded-lg border transition-all text-left cursor-pointer bg-[#0d0e12] ${
                             companyLogo === preset.url
-                              ? "border-[#00D26A] bg-[#00D26A]/10"
+                              ? "border-[#00C805] bg-[#00C805]/10"
                               : "border-white/10 hover:border-white/30"
                           }`}
                         >
@@ -890,7 +890,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                             setPaymentConfigDialCode(event.target.value);
                             setPaymentConfigPhone("");
                           }}
-                          className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                          className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00C805]"
                         >
                           {paymentConfigCountries.map((country) => (
                             <option key={country.dialCode} value={country.dialCode}>
@@ -904,7 +904,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                           Numéro {selectedPaymentMethod.name}
                         </label>
                         <div
-                          className={`flex items-center rounded-lg border bg-[#101114] ${paymentConfigValidation.isValid ? "border-emerald-500/70" : "border-white/10"}`}
+                          className={`flex items-center rounded-lg border bg-[#101114] ${paymentConfigValidation.isValid ? "border-[#00C805]/70" : "border-white/10"}`}
                         >
                           <span className="border-r border-white/10 px-3 py-2.5 font-mono text-zinc-400">
                             {paymentConfigDialCode}
@@ -932,7 +932,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                           </p>
                         )}
                         {paymentConfigValidation.isValid && paymentConfigPhone && (
-                          <p className="mt-1 text-[10px] text-emerald-300">Numéro valide.</p>
+                          <p className="mt-1 text-[10px] text-[#00C805]">Numéro valide.</p>
                         )}
                       </div>
                       <div>
@@ -944,7 +944,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                           value={paymentConfigName}
                           onChange={(event) => setPaymentConfigName(event.target.value)}
                           placeholder="Nom associé au compte"
-                          className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                          className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00C805]"
                         />
                       </div>
                     </>
@@ -976,7 +976,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                           type="text"
                           value={bankAccountHolder}
                           onChange={(event) => setBankAccountHolder(event.target.value)}
-                          className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                          className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00C805]"
                         />
                       </div>
                       <div>
@@ -985,7 +985,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                           type="text"
                           value={bankIbanRib}
                           onChange={(event) => setBankIbanRib(event.target.value)}
-                          className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 font-mono text-white outline-none focus:border-[#00D26A]"
+                          className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 font-mono text-white outline-none focus:border-[#00C805]"
                         />
                       </div>
                     </>
@@ -999,7 +999,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         d’accepter les paiements.
                       </p>
                       <label className="flex items-center gap-2">
-                        <input type="checkbox" className="accent-[#00D26A]" /> J’autorise la
+                        <input type="checkbox" className="accent-[#00C805]" /> J’autorise la
                         vérification de mon identité
                       </label>
                     </div>
@@ -1035,7 +1035,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         }));
                         setPaymentConfigMethod(null);
                       }}
-                      className="rounded-xl bg-[#00D26A] px-4 py-2.5 text-xs font-bold text-black transition-colors hover:bg-[#10E47A] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="rounded-xl bg-[#00C805] px-4 py-2.5 text-xs font-bold text-black transition-colors hover:bg-[#00A804] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       Continuer la vérification
                     </button>
@@ -1074,7 +1074,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         setWaveDialCode(event.target.value);
                         setWavePhoneNumber("");
                       }}
-                      className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                      className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00C805]"
                     >
                       {waveCountryOptions.map((country) => (
                         <option key={country.dialCode} value={country.dialCode}>
@@ -1087,7 +1087,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <div>
                     <label className="mb-1 block font-semibold text-zinc-300">Numéro Wave</label>
                     <div
-                      className={`flex items-center rounded-lg border bg-[#101114] ${waveValidation.isValid ? "border-emerald-500/70" : "border-white/10"}`}
+                      className={`flex items-center rounded-lg border bg-[#101114] ${waveValidation.isValid ? "border-[#00C805]/70" : "border-white/10"}`}
                     >
                       <span className="border-r border-white/10 px-3 py-2.5 font-mono text-zinc-400">
                         {waveDialCode}
@@ -1113,7 +1113,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       </p>
                     )}
                     {waveValidation.isValid && (
-                      <p className="mt-1 text-[10px] text-emerald-300">Numéro Wave valide.</p>
+                      <p className="mt-1 text-[10px] text-[#00C805]">Numéro Wave valide.</p>
                     )}
                   </div>
 
@@ -1126,17 +1126,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       value={waveAccountName}
                       onChange={(event) => setWaveAccountName(event.target.value)}
                       placeholder="Nom associé au compte Wave"
-                      className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                      className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00C805]"
                     />
                   </div>
 
                   <div className="space-y-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-zinc-300">
                     <label className="flex items-center gap-2">
-                      <input type="checkbox" defaultChecked className="accent-[#00D26A]" />
+                      <input type="checkbox" defaultChecked className="accent-[#00C805]" />
                       Recevoir les paiements de mes clients
                     </label>
                     <label className="flex items-center gap-2">
-                      <input type="checkbox" defaultChecked className="accent-[#00D26A]" />
+                      <input type="checkbox" defaultChecked className="accent-[#00C805]" />
                       Recevoir mes versements
                     </label>
                   </div>
@@ -1158,7 +1158,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         setWaveVerificationStatus("pending");
                         setIsWaveConfigOpen(false);
                       }}
-                      className="rounded-xl bg-[#00D26A] px-4 py-2.5 text-xs font-bold text-black transition-colors hover:bg-[#10E47A] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="rounded-xl bg-[#00C805] px-4 py-2.5 text-xs font-bold text-black transition-colors hover:bg-[#00A804] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       Continuer la vérification
                     </button>
@@ -1183,7 +1183,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <button
                 type="submit"
                 disabled={isSaving}
-                className="flex items-center gap-2 rounded-xl bg-[#00D26A] hover:bg-[#10E47A] disabled:opacity-50 disabled:cursor-not-allowed text-black px-6 py-2.5 text-xs font-bold transition-all shadow-md cursor-pointer"
+                className="flex items-center gap-2 rounded-xl bg-[#00C805] hover:bg-[#00A804] disabled:opacity-50 disabled:cursor-not-allowed text-black px-6 py-2.5 text-xs font-bold transition-all shadow-md cursor-pointer"
               >
                 {isSaving ? (
                   <>

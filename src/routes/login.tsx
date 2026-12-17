@@ -38,7 +38,7 @@ function AuthLoader({ error, onRetry }: { error?: string; onRetry?: () => void }
             <button
               type="button"
               onClick={onRetry}
-              className="rounded-lg bg-[#3ddc84] px-4 py-2 text-xs font-bold text-black"
+              className="rounded-lg bg-[#00C805] px-4 py-2 text-xs font-bold text-black"
             >
               Réessayer
             </button>
@@ -54,7 +54,7 @@ function AuthLoader({ error, onRetry }: { error?: string; onRetry?: () => void }
       ) : (
         <>
           <div className="size-12 rounded-2xl bg-[#15181b] border border-white/10 flex items-center justify-center">
-            <div className="size-5 rounded-full border-2 border-[#3ddc84] border-t-transparent animate-spin" />
+            <div className="size-5 rounded-full border-2 border-[#00C805] border-t-transparent animate-spin" />
           </div>
           <p className="text-xs font-mono text-[#9ba3aa]">Mansa · Initialisation sécurisée...</p>
         </>

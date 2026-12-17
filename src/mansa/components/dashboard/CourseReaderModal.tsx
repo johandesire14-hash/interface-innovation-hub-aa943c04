@@ -292,7 +292,7 @@ export const CourseReaderModal: React.FC<CourseReaderModalProps> = ({
             <button
               type="button"
               onClick={() => markLessonCompleted(singleVideoLessonId)}
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-3 text-sm font-semibold text-emerald-200 hover:bg-emerald-400/15"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#00C805]/25 bg-[#00C805]/10 px-4 py-3 text-sm font-semibold text-[#00C805] hover:bg-[#00C805]/15"
             >
               <CheckCircle2 className="size-4" />
               {completedLessonIds.includes(singleVideoLessonId)

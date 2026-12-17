@@ -421,12 +421,12 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
       case "Fichiers":
       case "Fichiers & Documents":
       case "Téléchargement instantané":
-        return <FileText className={`${sizeClass} text-emerald-400 shrink-0`} />;
+        return <FileText className={`${sizeClass} text-[#00C805] shrink-0`} />;
       case "Cours & formations":
       case "Formation":
         return <GraduationCap className={`${sizeClass} text-indigo-400 shrink-0`} />;
       default:
-        return <CheckCircle2 className={`${sizeClass} text-[#3DDC84] shrink-0`} />;
+        return <CheckCircle2 className={`${sizeClass} text-[#00C805] shrink-0`} />;
     }
   };
 
@@ -803,7 +803,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
   const currencyConfig = SUPPORTED_CURRENCIES[currentCurrency] || SUPPORTED_CURRENCIES.USD;
 
   return (
-    <div className="mansa-viewport mansa-safe-bottom fixed inset-0 z-50 flex flex-col bg-[#0b0c0e] text-[#eeeeee] font-sans antialiased overflow-hidden selection:bg-[#00D26A]/30 selection:text-[#00D26A]">
+    <div className="mansa-viewport mansa-safe-bottom fixed inset-0 z-50 flex flex-col bg-[#0b0c0e] text-[#eeeeee] font-sans antialiased overflow-hidden selection:bg-[#00C805]/30 selection:text-[#00C805]">
       {/* 1. TOP HEADER BAR */}
       <header className="flex h-14 w-full shrink-0 items-center justify-between border-b border-white/[0.08] bg-[#0f1013] px-4 sm:px-6">
         {/* Left: Close & Back */}
@@ -833,7 +833,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
             }`}
           >
             <Monitor
-              className={`size-3.5 ${viewMode === "desktop" ? "text-[#00D26A]" : "text-zinc-400"}`}
+              className={`size-3.5 ${viewMode === "desktop" ? "text-[#00C805]" : "text-zinc-400"}`}
             />
             <span>Bureau</span>
           </button>
@@ -849,7 +849,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
             }`}
           >
             <Smartphone
-              className={`size-3.5 ${viewMode === "mobile" ? "text-[#00D26A]" : "text-zinc-400"}`}
+              className={`size-3.5 ${viewMode === "mobile" ? "text-[#00C805]" : "text-zinc-400"}`}
             />
             <span>Mobile</span>
           </button>
@@ -865,7 +865,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
             }`}
           >
             <Users
-              className={`size-3.5 ${viewMode === "member" ? "text-[#00D26A]" : "text-zinc-400"}`}
+              className={`size-3.5 ${viewMode === "member" ? "text-[#00C805]" : "text-zinc-400"}`}
             />
             <span>Vue membre</span>
           </button>
@@ -920,7 +920,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                 <div className="flex items-center justify-between">
                   <label className="text-[11px] font-semibold text-zinc-300">
                     {lang === "fr" ? "Nom de l'offre" : "Offer name"}{" "}
-                    <span className="text-[#00D26A]">*</span>
+                    <span className="text-[#00C805]">*</span>
                   </label>
                   <span className="text-[10px] text-zinc-500 font-mono">
                     {productName.length} / 80
@@ -939,7 +939,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                       ? "ex. Accès Club VIP Scalping, Formation Pro..."
                       : "e.g. VIP Scalping Club Access..."
                   }
-                  className="w-full rounded-xl border border-white/10 bg-[#16181f] px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00D26A] transition-colors"
+                  className="w-full rounded-xl border border-white/10 bg-[#16181f] px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00C805] transition-colors"
                   required
                   aria-invalid={Boolean(productNameError)}
                   aria-describedby={productNameError ? "product-name-error" : undefined}
@@ -966,7 +966,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                   onChange={(e) => setProductDescription(e.target.value)}
                   rows={4}
                   placeholder="Expliquez ce qui est inclus dans cette offre..."
-                  className="w-full rounded-xl border border-white/10 bg-[#16181f] p-3 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00D26A] leading-relaxed resize-none"
+                  className="w-full rounded-xl border border-white/10 bg-[#16181f] p-3 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00C805] leading-relaxed resize-none"
                 />
               </div>
 
@@ -1027,7 +1027,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                       onClick={() => handleToggleApp(app)}
                       className={`text-xs p-2.5 rounded-xl border font-medium transition-all cursor-pointer flex items-center justify-between gap-2 text-left ${
                         isSelected
-                          ? "bg-[#3DDC84]/15 border-[#3DDC84] text-white"
+                          ? "bg-[#00C805]/15 border-[#00C805] text-white"
                           : "bg-[#151515] border-white/10 text-zinc-400 hover:border-white/20 hover:text-zinc-200"
                       }`}
                     >
@@ -1038,7 +1038,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                       <div
                         className={`size-4 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                           isSelected
-                            ? "bg-[#3DDC84] border-[#3DDC84] text-black"
+                            ? "bg-[#00C805] border-[#00C805] text-black"
                             : "border-zinc-600 bg-black/40 text-transparent"
                         }`}
                       >
@@ -1066,7 +1066,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                   onClick={() => setPricingType("free")}
                   className={`flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer ${
                     pricingType === "free"
-                      ? "border-[#3DDC84] bg-[#3DDC84]/15 text-white"
+                      ? "border-[#00C805] bg-[#00C805]/15 text-white"
                       : "border-white/10 bg-[#151515] text-zinc-400 hover:border-white/20"
                   }`}
                 >
@@ -1076,7 +1076,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                   </span>
                   <span
                     className={`size-4 rounded-full border flex items-center justify-center ${
-                      pricingType === "free" ? "border-[#3DDC84] bg-[#3DDC84]" : "border-zinc-600"
+                      pricingType === "free" ? "border-[#00C805] bg-[#00C805]" : "border-zinc-600"
                     }`}
                   >
                     {pricingType === "free" && (
@@ -1090,7 +1090,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                   onClick={() => setPricingType("paid")}
                   className={`flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer ${
                     pricingType === "paid"
-                      ? "border-[#3DDC84] bg-[#3DDC84]/15 text-white"
+                      ? "border-[#00C805] bg-[#00C805]/15 text-white"
                       : "border-white/10 bg-[#151515] text-zinc-400 hover:border-white/20"
                   }`}
                 >
@@ -1100,7 +1100,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                   </span>
                   <span
                     className={`size-4 rounded-full border flex items-center justify-center ${
-                      pricingType === "paid" ? "border-[#3DDC84] bg-[#3DDC84]" : "border-zinc-600"
+                      pricingType === "paid" ? "border-[#00C805] bg-[#00C805]" : "border-zinc-600"
                     }`}
                   >
                     {pricingType === "paid" && (
@@ -1115,7 +1115,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                 <div className="space-y-3 p-3.5 rounded-xl bg-[#151515] border border-white/10">
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                     {/* Fixed attached prefix to prevent overlapping characters like FCF20 */}
-                    <div className="flex items-center rounded-xl border border-white/10 bg-[#2A2929] focus-within:border-[#3DDC84] overflow-hidden flex-1 transition-colors">
+                    <div className="flex items-center rounded-xl border border-white/10 bg-[#2A2929] focus-within:border-[#00C805] overflow-hidden flex-1 transition-colors">
                       <span className="px-3.5 py-2.5 text-xs font-mono font-bold text-[#B6B5B0] bg-white/[0.04] border-r border-white/10 select-none whitespace-nowrap flex items-center justify-center shrink-0">
                         {currencyConfig.symbol}
                       </span>
@@ -1132,7 +1132,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                     <select
                       value={billingCycle}
                       onChange={(e) => setBillingCycle(e.target.value as any)}
-                      className="rounded-xl border border-white/10 bg-[#2A2929] px-3.5 py-2.5 text-xs font-semibold text-white outline-none focus:border-[#3DDC84] cursor-pointer hover:border-white/20 transition-colors shrink-0"
+                      className="rounded-xl border border-white/10 bg-[#2A2929] px-3.5 py-2.5 text-xs font-semibold text-white outline-none focus:border-[#00C805] cursor-pointer hover:border-white/20 transition-colors shrink-0"
                     >
                       <option value="monthly">par mois</option>
                       <option value="yearly">par an</option>
@@ -1150,7 +1150,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                     onClick={() => setSelectedPlanId(opt.id)}
                     className={`flex items-center justify-between p-3 rounded-xl border text-xs cursor-pointer transition-all ${
                       selectedPlanId === opt.id
-                        ? "border-[#3DDC84] bg-[#3DDC84]/10 text-white"
+                        ? "border-[#00C805] bg-[#00C805]/10 text-white"
                         : "border-white/10 bg-[#151515] text-zinc-300 hover:border-white/20"
                     }`}
                   >
@@ -1169,9 +1169,9 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsAddingPricingOption(true)}
-                    className="w-full py-2.5 rounded-xl border border-dashed border-white/15 bg-white/5 hover:bg-white/10 hover:border-[#3DDC84]/40 text-xs font-semibold text-zinc-300 hover:text-white transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 rounded-xl border border-dashed border-white/15 bg-white/5 hover:bg-white/10 hover:border-[#00C805]/40 text-xs font-semibold text-zinc-300 hover:text-white transition-all cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <Plus className="size-3.5 text-[#3DDC84]" />
+                    <Plus className="size-3.5 text-[#00C805]" />
                     <span>+ Nouvelle option de tarification</span>
                   </button>
                 ) : (
@@ -1184,10 +1184,10 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                       value={newOptionName}
                       onChange={(e) => setNewOptionName(e.target.value)}
                       placeholder="Nom de l'option (ex: Accès Annuel VIP)"
-                      className="w-full rounded-xl border border-white/10 bg-[#2A2929] px-3 py-2 text-xs text-white outline-none focus:border-[#3DDC84]"
+                      className="w-full rounded-xl border border-white/10 bg-[#2A2929] px-3 py-2 text-xs text-white outline-none focus:border-[#00C805]"
                     />
                     <div className="flex flex-col sm:flex-row gap-2">
-                      <div className="flex items-center rounded-xl border border-white/10 bg-[#2A2929] focus-within:border-[#3DDC84] overflow-hidden flex-1">
+                      <div className="flex items-center rounded-xl border border-white/10 bg-[#2A2929] focus-within:border-[#00C805] overflow-hidden flex-1">
                         <span className="px-3 py-2 text-xs font-mono font-bold text-[#B6B5B0] bg-white/[0.04] border-r border-white/10 select-none whitespace-nowrap">
                           {currencyConfig.symbol}
                         </span>
@@ -1203,7 +1203,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                       <select
                         value={newOptionBilling}
                         onChange={(e) => setNewOptionBilling(e.target.value as any)}
-                        className="rounded-xl border border-white/10 bg-[#2A2929] px-3 py-2 text-xs text-white outline-none cursor-pointer focus:border-[#3DDC84] shrink-0"
+                        className="rounded-xl border border-white/10 bg-[#2A2929] px-3 py-2 text-xs text-white outline-none cursor-pointer focus:border-[#00C805] shrink-0"
                       >
                         <option value="monthly">par mois</option>
                         <option value="yearly">par an</option>
@@ -1241,7 +1241,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddingFaq(true)}
-                  className="text-xs text-[#00D26A] font-semibold hover:underline cursor-pointer flex items-center gap-1"
+                  className="text-xs text-[#00C805] font-semibold hover:underline cursor-pointer flex items-center gap-1"
                 >
                   <Plus className="size-3" />
                   <span>Ajouter</span>
@@ -1270,14 +1270,14 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                 {isAddingFaq && (
                   <form
                     onSubmit={handleAddFaq}
-                    className="p-3 rounded-xl bg-[#181a22] border border-[#00D26A]/40 space-y-2.5"
+                    className="p-3 rounded-xl bg-[#181a22] border border-[#00C805]/40 space-y-2.5"
                   >
                     <input
                       type="text"
                       value={newFaqQ}
                       onChange={(e) => setNewFaqQ(e.target.value)}
                       placeholder="Question (ex: Comment recevoir mes accès ?)"
-                      className="w-full rounded-lg border border-white/10 bg-[#101116] px-3 py-2 text-xs text-white outline-none focus:border-[#00D26A]"
+                      className="w-full rounded-lg border border-white/10 bg-[#101116] px-3 py-2 text-xs text-white outline-none focus:border-[#00C805]"
                       autoFocus
                     />
                     <textarea
@@ -1285,7 +1285,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                       onChange={(e) => setNewFaqA(e.target.value)}
                       rows={2}
                       placeholder="Réponse détaillée..."
-                      className="w-full rounded-lg border border-white/10 bg-[#101116] px-3 py-2 text-xs text-white outline-none focus:border-[#00D26A]"
+                      className="w-full rounded-lg border border-white/10 bg-[#101116] px-3 py-2 text-xs text-white outline-none focus:border-[#00C805]"
                     />
                     <div className="flex justify-end gap-2">
                       <button
@@ -1337,7 +1337,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                       type="text"
                       value={ctaButtonText}
                       onChange={(e) => setCtaButtonText(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-[#16181f] px-3 py-2 text-xs text-white outline-none focus:border-[#00D26A]"
+                      className="w-full rounded-xl border border-white/10 bg-[#16181f] px-3 py-2 text-xs text-white outline-none focus:border-[#00C805]"
                     />
                   </div>
 
@@ -1349,7 +1349,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                       type="button"
                       onClick={() => setIsListedOnDiscover(!isListedOnDiscover)}
                       className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
-                        isListedOnDiscover ? "bg-[#00D26A]" : "bg-[#252830]"
+                        isListedOnDiscover ? "bg-[#00C805]" : "bg-[#252830]"
                       }`}
                     >
                       <span
@@ -1383,7 +1383,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                               Number.isFinite(next) ? Math.min(100, Math.max(0, next)) : 0,
                             );
                           }}
-                          className="w-16 rounded-lg border border-white/10 bg-[#16181f] px-2 py-1.5 text-right text-xs font-bold text-white outline-none focus:border-[#00D26A]"
+                          className="w-16 rounded-lg border border-white/10 bg-[#16181f] px-2 py-1.5 text-right text-xs font-bold text-white outline-none focus:border-[#00C805]"
                           aria-label="Taux de commission en pourcentage"
                         />
                         <span className="text-xs text-zinc-400">%</span>
@@ -1393,7 +1393,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                       type="button"
                       onClick={() => setEnableAffiliate(!enableAffiliate)}
                       className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
-                        enableAffiliate ? "bg-[#00D26A]" : "bg-[#252830]"
+                        enableAffiliate ? "bg-[#00C805]" : "bg-[#252830]"
                       }`}
                     >
                       <span
@@ -1428,7 +1428,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                 className={`flex flex-1 items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition-all cursor-pointer ${viewMode === "desktop" ? "bg-[#252830] text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200"}`}
               >
                 <Monitor
-                  className={`size-3.5 ${viewMode === "desktop" ? "text-[#00D26A]" : "text-zinc-400"}`}
+                  className={`size-3.5 ${viewMode === "desktop" ? "text-[#00C805]" : "text-zinc-400"}`}
                 />
                 <span>Bureau</span>
               </button>
@@ -1439,7 +1439,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                 className={`flex flex-1 items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition-all cursor-pointer ${viewMode === "mobile" ? "bg-[#252830] text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200"}`}
               >
                 <Smartphone
-                  className={`size-3.5 ${viewMode === "mobile" ? "text-[#00D26A]" : "text-zinc-400"}`}
+                  className={`size-3.5 ${viewMode === "mobile" ? "text-[#00C805]" : "text-zinc-400"}`}
                 />
                 <span>Mobile</span>
               </button>
@@ -1450,7 +1450,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                 className={`flex flex-1 items-center justify-center gap-1 rounded-lg px-2 py-2 font-semibold transition-all cursor-pointer ${viewMode === "member" ? "bg-[#252830] text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200"}`}
               >
                 <Users
-                  className={`size-3.5 ${viewMode === "member" ? "text-[#00D26A]" : "text-zinc-400"}`}
+                  className={`size-3.5 ${viewMode === "member" ? "text-[#00C805]" : "text-zinc-400"}`}
                 />
                 <span>Membre</span>
               </button>
@@ -1492,7 +1492,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                 className={`bg-[#14161d] border-b border-white/10 ${viewMode === "mobile" ? "px-4 py-3 gap-y-2" : "px-6 py-3.5"} flex flex-wrap items-center justify-between`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="size-8 rounded-lg bg-[#00D26A]/20 text-[#00D26A] flex items-center justify-center font-bold text-sm border border-[#00D26A]/30">
+                  <div className="size-8 rounded-lg bg-[#00C805]/20 text-[#00C805] flex items-center justify-center font-bold text-sm border border-[#00C805]/30">
                     {productType === "ebook" ? "📖" : productType === "membership" ? "👑" : "📈"}
                   </div>
                   <div>
@@ -1552,7 +1552,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                           alt={productName}
                           className="size-full object-cover"
                         />
-                        <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-lg text-[10px] font-bold text-[#00D26A] flex items-center gap-1 border border-white/10">
+                        <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-lg text-[10px] font-bold text-[#00C805] flex items-center gap-1 border border-white/10">
                           <Zap className="size-3" />
                           <span>Accès instantané 24/7</span>
                         </div>
@@ -1569,7 +1569,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                     ) : (
                       <div className="flex flex-col items-center justify-center p-10 text-center space-y-3">
                         <div className="size-12 rounded-full bg-[#1e2028] flex items-center justify-center text-zinc-400">
-                          <ImageIcon className="size-6 text-[#00D26A]" />
+                          <ImageIcon className="size-6 text-[#00C805]" />
                         </div>
                         <div className="space-y-1">
                           <h4 className="text-sm font-bold text-white">
@@ -1603,7 +1603,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                     <div className="space-y-2.5 pt-1">
                       <div className="flex items-center justify-between">
                         <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-                          <Sparkles className="size-3.5 text-[#00D26A]" />
+                          <Sparkles className="size-3.5 text-[#00C805]" />
                           <span>Applications liées</span>
                         </h3>
                       </div>
@@ -1678,7 +1678,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                               className="flex items-center justify-between cursor-pointer text-xs font-bold text-white"
                             >
                               <span>{faq.q}</span>
-                              <span className="text-[#00D26A] font-bold">
+                              <span className="text-[#00C805] font-bold">
                                 {isExpanded ? "−" : "+"}
                               </span>
                             </div>
@@ -1772,7 +1772,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                           onClick={() => setSelectedPlanId(opt.id)}
                           className={`p-3.5 rounded-2xl border text-xs font-semibold cursor-pointer transition-all flex items-center justify-between ${
                             selectedPlanId === opt.id
-                              ? "border-[#00D26A] bg-[#00D26A]/10 text-white shadow-md"
+                              ? "border-[#00C805] bg-[#00C805]/10 text-white shadow-md"
                               : "border-white/10 bg-[#1b1e2a] text-zinc-300 hover:border-white/20"
                           }`}
                         >
@@ -1780,7 +1780,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                             <span
                               className={`size-3 rounded-full border flex items-center justify-center ${
                                 selectedPlanId === opt.id
-                                  ? "border-[#00D26A] bg-[#00D26A]"
+                                  ? "border-[#00C805] bg-[#00C805]"
                                   : "border-zinc-500"
                               }`}
                             >
@@ -1810,15 +1810,15 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                     {/* Security & Features Checklist */}
                     <div className="space-y-2 text-xs text-zinc-300 pt-2 border-t border-white/5">
                       <div className="flex items-center gap-2">
-                        <ShieldCheck className="size-4 text-[#00D26A] shrink-0" />
+                        <ShieldCheck className="size-4 text-[#00C805] shrink-0" />
                         <span>Paiement sécurisé par carte & Mobile Money</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Zap className="size-4 text-[#00D26A] shrink-0" />
+                        <Zap className="size-4 text-[#00C805] shrink-0" />
                         <span>Livraison automatique et accès immédiat</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Lock className="size-4 text-[#00D26A] shrink-0" />
+                        <Lock className="size-4 text-[#00C805] shrink-0" />
                         <span>Annulation en 1-clic sans engagement</span>
                       </div>
                     </div>
@@ -1852,7 +1852,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
                               className="flex cursor-pointer items-center justify-between text-xs font-bold text-white"
                             >
                               <span>{faq.q}</span>
-                              <span className="font-bold text-[#00D26A]">
+                              <span className="font-bold text-[#00C805]">
                                 {isExpanded ? "−" : "+"}
                               </span>
                             </div>

@@ -221,8 +221,8 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
 
       {/* SUCCESS TOAST */}
       {dealSuccessToast && (
-        <div className="rounded-xl bg-emerald-500/20 border border-emerald-500/30 p-3.5 text-xs text-emerald-300 flex items-center gap-2 animate-in fade-in shadow-md">
-          <CheckCircle2 className="size-4 text-emerald-400 shrink-0" />
+        <div className="rounded-xl bg-[#00C805]/20 border border-[#00C805]/30 p-3.5 text-xs text-[#00C805] flex items-center gap-2 animate-in fade-in shadow-md">
+          <CheckCircle2 className="size-4 text-[#00C805] shrink-0" />
           <span>{dealSuccessToast}</span>
         </div>
       )}
@@ -234,7 +234,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
           <div className="text-2xl font-bold font-mono text-white">
             {isLoadingDeals ? "..." : activeCount}
           </div>
-          <div className="text-[10px] text-emerald-400 font-medium">
+          <div className="text-[10px] text-[#00C805] font-medium">
             {activeCount > 0 ? `${activeCount} partenariats actifs` : "0 accord"}
           </div>
         </div>
@@ -346,7 +346,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
 
                 <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
                   {deal.status === "active" ? (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00C805]">
                       <CheckCircle2 className="size-3.5" />
                       Partenariat Actif
                     </span>

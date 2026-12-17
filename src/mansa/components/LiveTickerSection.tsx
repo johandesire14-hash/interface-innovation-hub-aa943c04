@@ -24,8 +24,8 @@ export const LiveTickerSection: React.FC<LiveTickerProps> = ({ onOpenAiBuilder, 
         {/* Ticker Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/[0.06]">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-[#00D26A] uppercase tracking-wider mb-1.5 font-bold">
-              <span className="size-2 rounded-full bg-[#00D26A] animate-pulse" />
+            <div className="flex items-center gap-2 text-xs font-mono text-[#00C805] uppercase tracking-wider mb-1.5 font-bold">
+              <span className="size-2 rounded-full bg-[#00C805] animate-pulse" />
               <span>Flux de transactions en direct</span>
             </div>
             <div className="flex items-baseline gap-3">
@@ -38,7 +38,7 @@ export const LiveTickerSection: React.FC<LiveTickerProps> = ({ onOpenAiBuilder, 
           <div className="flex items-center gap-3">
             <button
               onClick={() => onOpenAiBuilder && onOpenAiBuilder()}
-              className="ui-btn-primary px-5 py-2.5 text-xs font-bold cursor-pointer bg-[#00D26A] hover:bg-[#10E47A] text-black rounded-xl transition-all shadow-md flex items-center gap-1.5"
+              className="ui-btn-primary px-5 py-2.5 text-xs font-bold cursor-pointer bg-[#00C805] hover:bg-[#00A804] text-black rounded-xl transition-all shadow-md flex items-center gap-1.5"
             >
               <Sparkles className="size-3.5" />
               <span>Créer mon produit</span>
@@ -64,7 +64,7 @@ export const LiveTickerSection: React.FC<LiveTickerProps> = ({ onOpenAiBuilder, 
             {transactions.slice(0, 4).map((tx) => (
               <div
                 key={tx.id}
-                className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101114] p-4 transition-all duration-200 hover:border-[#00D26A]/40 hover:bg-[#13161c]"
+                className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101114] p-4 transition-all duration-200 hover:border-[#00C805]/40 hover:bg-[#13161c]"
               >
                 <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 mb-2">
                   <span>{tx.timestamp}</span>
@@ -81,7 +81,7 @@ export const LiveTickerSection: React.FC<LiveTickerProps> = ({ onOpenAiBuilder, 
 
                 {tx.paymentSource && (
                   <div className="text-[11px] text-zinc-400 font-mono mb-2">
-                    Via <span className="text-emerald-400 font-semibold">{tx.paymentSource}</span>
+                    Via <span className="text-[#00C805] font-semibold">{tx.paymentSource}</span>
                   </div>
                 )}
 
@@ -89,7 +89,7 @@ export const LiveTickerSection: React.FC<LiveTickerProps> = ({ onOpenAiBuilder, 
                   <span className="text-xs text-zinc-400">
                     Créateur : <strong className="text-zinc-200">{tx.creatorName}</strong>
                   </span>
-                  <span className="font-mono text-sm font-bold text-[#00D26A]">
+                  <span className="font-mono text-sm font-bold text-[#00C805]">
                     +{tx.amount}
                   </span>
                 </div>

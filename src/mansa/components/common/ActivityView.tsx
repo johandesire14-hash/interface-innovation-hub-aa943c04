@@ -70,7 +70,7 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ userKey, onOpenCompa
                     <button
                       type="button"
                       onClick={() => onOpenCompany?.(publicCompany)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/30 px-2.5 py-1.5 font-semibold text-emerald-300 hover:bg-emerald-400/10"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#00C805]/30 px-2.5 py-1.5 font-semibold text-[#00C805] hover:bg-[#00C805]/10"
                     >
                       Ouvrir la page publique <ExternalLink className="size-3" />
                     </button>

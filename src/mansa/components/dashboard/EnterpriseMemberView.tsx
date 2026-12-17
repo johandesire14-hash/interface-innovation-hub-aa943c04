@@ -2365,8 +2365,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
               <h2 className="text-xs font-bold text-white truncate tracking-tight">
                 {subscription.companyName}
               </h2>
-              <div className="flex items-center gap-1.5 text-[10px] text-emerald-400 font-medium">
-                <span className="size-1.5 rounded-full bg-emerald-400" />
+              <div className="flex items-center gap-1.5 text-[10px] text-[#00C805] font-medium">
+                <span className="size-1.5 rounded-full bg-[#00C805]" />
                 <span>en ligne</span>
               </div>
             </div>
@@ -2411,7 +2411,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                 <div className="mt-1 flex items-center gap-2 text-xs font-semibold text-white truncate">
                   {previewMode === "admin" && <Eye className="size-3.5 text-blue-400 shrink-0" />}
                   {previewMode === "public" && (
-                    <Users className="size-3.5 text-emerald-400 shrink-0" />
+                    <Users className="size-3.5 text-[#00C805] shrink-0" />
                   )}
                   {previewMode === "hidden" && (
                     <EyeOff className="size-3.5 text-zinc-400 shrink-0" />
@@ -2455,7 +2455,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                   }}
                   className={`w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-left transition-colors ${previewMode === "public" ? "bg-white/10 text-white" : "text-zinc-300 hover:bg-white/5"}`}
                 >
-                  <Users className="size-3.5 text-emerald-400" /> Public
+                  <Users className="size-3.5 text-[#00C805]" /> Public
                 </button>
                 <button
                   type="button"
@@ -2856,7 +2856,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         <div className="relative group flex items-center justify-center w-full px-2 pt-2 shrink-0">
           <button
             onClick={onOpenMarketplace}
-            className="size-11 rounded-2xl bg-white/5 hover:bg-white/10 hover:text-emerald-400 text-zinc-400 border border-dashed border-white/20 hover:border-emerald-400 flex items-center justify-center transition-all cursor-pointer"
+            className="size-11 rounded-2xl bg-white/5 hover:bg-white/10 hover:text-[#00C805] text-zinc-400 border border-dashed border-white/20 hover:border-[#00C805] flex items-center justify-center transition-all cursor-pointer"
             title="Découvrir d'autres entreprises"
           >
             <Plus className="size-5" />
@@ -2955,7 +2955,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                         className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/20 text-white text-xs font-semibold shadow-lg transition-all cursor-pointer active:scale-95"
                         title="Modifier la bannière et la photo de profil de l'entreprise"
                       >
-                        <Camera className="size-3.5 text-emerald-400" />
+                        <Camera className="size-3.5 text-[#00C805]" />
                         <span className="hidden sm:inline">Configurer la bannière & logo</span>
                         <span className="sm:hidden">Bannière</span>
                       </button>
@@ -2964,8 +2964,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
                   {/* Toast for profile link sharing */}
                   {copiedProfileShare && (
-                    <div className="absolute top-14 right-3 z-20 px-3.5 py-2 rounded-xl bg-[#14151a] border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-2 shadow-xl animate-in fade-in slide-in-from-top-2">
-                      <Check className="size-3.5 text-emerald-400" />
+                    <div className="absolute top-14 right-3 z-20 px-3.5 py-2 rounded-xl bg-[#14151a] border border-[#00C805]/30 text-[#00C805] text-xs font-semibold flex items-center gap-2 shadow-xl animate-in fade-in slide-in-from-top-2">
+                      <Check className="size-3.5 text-[#00C805]" />
                       <span>Lien copié !</span>
                     </div>
                   )}
@@ -3000,7 +3000,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                           {/* Hover overlay with Camera to edit - Uniquement pour le créateur propriétaire */}
                           {canManageCompany && (
                             <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1 select-none">
-                              <Camera className="size-6 text-emerald-400" />
+                              <Camera className="size-6 text-[#00C805]" />
                               <span className="text-[11px] font-bold text-center px-1">
                                 Modifier logo
                               </span>
@@ -3008,7 +3008,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                           )}
                           {/* Online status indicator */}
                           <span
-                            className="absolute bottom-2 sm:bottom-2.5 right-2 sm:right-2.5 size-3 sm:size-4 rounded-full bg-emerald-400 ring-4 ring-[#0a0b0d]"
+                            className="absolute bottom-2 sm:bottom-2.5 right-2 sm:right-2.5 size-3 sm:size-4 rounded-full bg-[#00C805] ring-4 ring-[#0a0b0d]"
                             title="Espace d'entreprise actif"
                           />
                         </div>
@@ -3021,7 +3021,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                       {!isCompanyOwner && !isEnterpriseJoined && (
                         <button
                           onClick={handleJoinEnterprise}
-                          className="px-4 py-2.5 rounded-xl bg-[#00D26A] hover:bg-[#00B85C] active:scale-[0.98] text-black text-xs font-bold tracking-wide transition-all cursor-pointer shadow-md shadow-emerald-500/20"
+                          className="px-4 py-2.5 rounded-xl bg-[#00C805] hover:bg-[#00C805] active:scale-[0.98] text-black text-xs font-bold tracking-wide transition-all cursor-pointer shadow-md shadow-[#00C805]/20"
                         >
                           Rejoindre
                         </button>
@@ -3361,7 +3361,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                               {post.metrics.map((m, mIdx) => (
                                 <div key={mIdx} className="space-y-0.5">
                                   <div className="text-[11px] text-zinc-400">{m.label}</div>
-                                  <div className="text-base sm:text-lg font-bold text-emerald-400 font-mono">
+                                  <div className="text-base sm:text-lg font-bold text-[#00C805] font-mono">
                                     {m.value}
                                   </div>
                                 </div>
@@ -3556,7 +3556,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                               </div>
                             </div>
                             <div className="border-t border-white/[0.06] bg-[#18191d] px-3 py-3">
-                              <span className="font-mono text-sm font-bold text-emerald-400 sm:text-base">
+                              <span className="font-mono text-sm font-bold text-[#00C805] sm:text-base">
                                 {priceOrStatus}
                               </span>
                             </div>
@@ -4021,7 +4021,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                             Ajouter une image
                           </div>
                         )}
-                        <div className="absolute left-3 top-3 rounded-lg border border-white/10 bg-black/70 px-2.5 py-1 text-[10px] font-bold text-emerald-400">
+                        <div className="absolute left-3 top-3 rounded-lg border border-white/10 bg-black/70 px-2.5 py-1 text-[10px] font-bold text-[#00C805]">
                           Accès instantané 24/7
                         </div>
                       </div>
@@ -4052,7 +4052,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                                 className="flex w-full items-center justify-between text-left text-xs font-bold text-white"
                               >
                                 <span>{faq.q}</span>
-                                <span className="text-emerald-400">{expanded ? "−" : "+"}</span>
+                                <span className="text-[#00C805]">{expanded ? "−" : "+"}</span>
                               </button>
                               {expanded && (
                                 <p className="border-t border-white/5 pt-2 text-xs leading-relaxed text-zinc-400">
@@ -4101,14 +4101,14 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                         </div>
                       </div>
                       {!isCompanyOwner && Number(offer.affiliateCommissionRate || 0) > 0 && (
-                        <section className="space-y-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3">
+                        <section className="space-y-2 rounded-xl border border-[#00C805]/20 bg-[#00C805]/5 p-3">
                           <p className="text-xs leading-relaxed text-zinc-300">
                             Deviens affilié et gagne l’argent sur ta commission.
                           </p>
                           {affiliateLinkUrl && (
                             <a
                               href={affiliateLinkUrl}
-                              className="block break-all text-xs text-emerald-300 underline"
+                              className="block break-all text-xs text-[#00C805] underline"
                             >
                               {affiliateLinkUrl}
                             </a>
@@ -4131,7 +4131,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                                 type="button"
                                 key={plan.id}
                                 onClick={() => setSelectedProductPlanId(plan.id)}
-                                className={`flex w-full items-center justify-between rounded-2xl border p-3.5 text-left text-xs font-semibold ${selectedProductPlanId === plan.id ? "border-emerald-400 bg-emerald-500/10 text-white" : "border-white/10 bg-[#1b1e2a] text-zinc-300"}`}
+                                className={`flex w-full items-center justify-between rounded-2xl border p-3.5 text-left text-xs font-semibold ${selectedProductPlanId === plan.id ? "border-[#00C805] bg-[#00C805]/10 text-white" : "border-white/10 bg-[#1b1e2a] text-zinc-300"}`}
                               >
                                 <span>{plan.name}</span>
                                 <span className="font-mono font-bold text-white">
@@ -4144,7 +4144,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                       {TEMPORARY_FREE_ACCESS_ENABLED && !canManageCompany && (
                         <div
                           role="status"
-                          className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-3 text-sm text-emerald-100"
+                          className="rounded-xl border border-[#00C805]/30 bg-[#00C805]/10 p-3 text-sm text-[#00C805]"
                         >
                           Accès gratuit temporaire activé — aucun paiement requis.
                         </div>
@@ -4169,15 +4169,15 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                       {!(TEMPORARY_FREE_ACCESS_ENABLED && !canManageCompany) && (
                         <div className="space-y-2 border-t border-white/5 pt-2 text-xs text-zinc-300">
                           <div className="flex items-center gap-2">
-                            <ShieldCheck className="size-4 shrink-0 text-emerald-400" />
+                            <ShieldCheck className="size-4 shrink-0 text-[#00C805]" />
                             <span>Paiement sécurisé par carte & Mobile Money</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Zap className="size-4 shrink-0 text-emerald-400" />
+                            <Zap className="size-4 shrink-0 text-[#00C805]" />
                             <span>Livraison automatique et accès immédiat</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Lock className="size-4 shrink-0 text-emerald-400" />
+                            <Lock className="size-4 shrink-0 text-[#00C805]" />
                             <span>Annulation en 1-clic sans engagement</span>
                           </div>
                         </div>
@@ -4341,8 +4341,8 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       {/* Notification Toasts pour Téléchargement E-book & Accès Formation */}
       {ebookDownloadToast && (
         <div className="fixed bottom-6 right-6 z-50 animate-in fade-in slide-in-from-bottom-3 duration-200 pointer-events-none">
-          <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 border border-emerald-500/40 text-emerald-300 shadow-2xl shadow-black/80">
-            <BookOpen className="size-4 text-emerald-400" />
+          <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 border border-[#00C805]/40 text-[#00C805] shadow-2xl shadow-black/80">
+            <BookOpen className="size-4 text-[#00C805]" />
             <span className="text-sm font-semibold">{ebookDownloadToast}</span>
           </div>
         </div>

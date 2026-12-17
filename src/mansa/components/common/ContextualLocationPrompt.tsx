@@ -98,9 +98,9 @@ export const ContextualLocationPrompt: React.FC<ContextualLocationPromptProps> =
           title={lang === "fr" ? "Calibrer ma localisation" : "Calibrate location"}
         >
           {isLoading ? (
-            <Loader2 className="size-3.5 text-emerald-400 animate-spin" />
+            <Loader2 className="size-3.5 text-[#00C805] animate-spin" />
           ) : (
-            <MapPin className="size-3.5 text-emerald-400" />
+            <MapPin className="size-3.5 text-[#00C805]" />
           )}
           <span>
             {detectedCountry
@@ -120,13 +120,13 @@ export const ContextualLocationPrompt: React.FC<ContextualLocationPromptProps> =
       <button
         onClick={handleRequestLocation}
         disabled={isLoading}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-semibold transition-all cursor-pointer ${className}`}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#00C805]/30 bg-[#00C805]/10 hover:bg-[#00C805]/20 text-[#00C805] text-xs font-semibold transition-all cursor-pointer ${className}`}
         title={lang === "fr" ? "Détecter ma position géographique" : "Detect user location"}
       >
         {isLoading ? (
-          <Loader2 className="size-3.5 text-emerald-400 animate-spin" />
+          <Loader2 className="size-3.5 text-[#00C805] animate-spin" />
         ) : (
-          <Compass className="size-3.5 text-emerald-400" />
+          <Compass className="size-3.5 text-[#00C805]" />
         )}
         <span>
           {isLoading
@@ -145,11 +145,11 @@ export const ContextualLocationPrompt: React.FC<ContextualLocationPromptProps> =
 
   return (
     <div
-      className={`rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-[#0e1713] to-[#0c0d10] p-4 text-white shadow-lg transition-all animate-in fade-in duration-200 ${className}`}
+      className={`rounded-2xl border border-[#00C805]/30 bg-gradient-to-r from-[#00C805]/40 via-[#0e1713] to-[#0c0d10] p-4 text-white shadow-lg transition-all animate-in fade-in duration-200 ${className}`}
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className="size-9 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5">
+          <div className="size-9 rounded-xl bg-[#00C805]/20 text-[#00C805] border border-[#00C805]/30 flex items-center justify-center shrink-0 mt-0.5">
             {isLoading ? (
               <Loader2 className="size-4 animate-spin" />
             ) : detectedCountry ? (
@@ -166,7 +166,7 @@ export const ContextualLocationPrompt: React.FC<ContextualLocationPromptProps> =
             </h4>
             <p className="text-xs text-zinc-300 mt-0.5 max-w-xl leading-relaxed">
               {feedbackMsg ? (
-                <span className="text-emerald-300 font-semibold">{feedbackMsg}</span>
+                <span className="text-[#00C805] font-semibold">{feedbackMsg}</span>
               ) : lang === "fr" ? (
                 "Autorisez la localisation pour adapter automatiquement vos devises (FCFA, GNF, CDF, EUR, USD) et vos opérateurs Mobile Money (Wave, Orange, MTN, Moov)."
               ) : (
@@ -182,7 +182,7 @@ export const ContextualLocationPrompt: React.FC<ContextualLocationPromptProps> =
               <button
                 onClick={handleRequestLocation}
                 disabled={isLoading}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#00D26A] hover:bg-[#00b85c] active:scale-95 text-black font-bold text-xs transition-all cursor-pointer shadow-md disabled:opacity-50"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#00C805] hover:bg-[#00C805] active:scale-95 text-black font-bold text-xs transition-all cursor-pointer shadow-md disabled:opacity-50"
               >
                 {isLoading ? (
                   <>
@@ -208,7 +208,7 @@ export const ContextualLocationPrompt: React.FC<ContextualLocationPromptProps> =
           )}
 
           {feedbackMsg && (
-            <div className="flex items-center gap-1 text-xs text-emerald-400 font-bold px-2 py-1 bg-emerald-500/10 rounded-lg">
+            <div className="flex items-center gap-1 text-xs text-[#00C805] font-bold px-2 py-1 bg-[#00C805]/10 rounded-lg">
               <Check className="size-3.5" />
               <span>{lang === "fr" ? "Configuré" : "Configured"}</span>
             </div>

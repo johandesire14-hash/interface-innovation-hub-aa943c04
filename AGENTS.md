@@ -26,11 +26,22 @@ Les règles ci-dessous décrivent des ressources appartenant au projet. Utilisez
 - **Mobile UX and typography:** Follow the mobile usability and typographic recommendations supplied by the user. Preserve readable type hierarchy and spacing on small screens; make controls and forms touch-friendly; prevent horizontal overflow; allow long labels and filenames to remain legible; and ensure tabs or dense content can be navigated on narrow viewports. Keep keyboard behavior appropriate for the input (including numeric OTP fields) and support expected keyboard submission for messaging forms.
 - **Preview:** Keep the project's Vite preview hostname explicitly allowed in `vite.config.ts` when that hostname is in use, and verify the preview URL returns a successful HTTP response after starting the development server.
 - **Delivery:** For requested GitHub updates, push the intended changes to `origin/main` and verify that the local `HEAD` and `origin/main` resolve to the same commit. Do not include unrelated generated or temporary files in the change.
+- **Design system:** Keep the vivid green reference centralized in `src/mansa/index.css` (`--ui-action-primary: #00C805` and its hover variant). If the visual direction changes, update the shared design tokens and migrate existing hard-coded green values and utility classes across the interface so the site remains visually consistent.
 
 ## UI copy
 - Never add permanent helper text, explanatory paragraphs, hints, or reassurance copy to the site unless the user explicitly approves the proposed text and its placement. Implement the requested change first; present any suggested helper copy separately afterward and wait for approval before adding it. Preserve errors, validation feedback, action confirmations, legal terms, labels, product-authored descriptions, and actionable empty states unless the user asks to change them.
 - Never add decorative icons to page or section headers unless the user explicitly requests them. Use header icons only when they convey necessary meaning or when explicitly approved; do not add them for visual embellishment.
 - Never render "you can't / not allowed / reserved to / only X can" restriction text. Hide or omit the action for users it doesn't apply to; keep permission checks silent in logic and services. Why: the owner finds such messages confusing and unwanted. Genuine failure messages ("couldn't load, retry") are fine.
+
+## Visual design
+- **Zero decorative wrapping:** Never add a frame, pill, colored background, border, ring, shadow, or container around data or labels that can be displayed as plain text, including statuses, tags, mentions, values, and references.
+- Do not add colored dots, badges, or decorative icons solely for visual embellishment or to fill space.
+- Do not add fake device or operating-system chrome such as status bars, clocks, batteries, or home indicators unless explicitly requested.
+- Prefer plain text, typography, alignment, and spacing over wrapping or decorating each piece of information.
+- Apply this rule permanently to every screen and component in future work.
+- **Single design source:** Use only the visual rules and variables/classes already defined for Mansa: `#00C805` is the only active green, the interface uses a dark foundation, and no blue or other improvised accent may be introduced for tabs, buttons, or active states.
+- Do not reinvent an existing component's style (tabs, primary buttons, inputs, links, headings, or tables); reuse its exact behavior and appearance consistently across all pages.
+- Before modifying or creating a screen, check its consistency against existing pages. Never introduce a new color, border, pill, or component variant unless it is explicitly requested and then applied consistently wherever that component appears.
 
 ## Communication with the user
 - Assume the user has no technical or programming background. Explain diagnoses, changes, risks, and next steps in clear everyday language; avoid unexplained technical terms and code-level detail unless the user asks for it.

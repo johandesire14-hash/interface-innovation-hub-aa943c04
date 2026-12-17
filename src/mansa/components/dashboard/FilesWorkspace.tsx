@@ -501,7 +501,7 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
             />
           </label>
           {selectedFile && (
-            <div className="flex items-center justify-between rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3 py-3 text-xs text-emerald-300">
+            <div className="flex items-center justify-between rounded-xl border border-[#00C805]/20 bg-[#00C805]/10 px-3 py-3 text-xs text-[#00C805]">
               <span className="truncate">{selectedFile.name}</span>
               <span className="ml-3 shrink-0 text-[10px]">{formatSize(selectedFile.size)}</span>
             </div>
@@ -573,7 +573,7 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
             </label>
           )}
           {editMode === "replace" && selectedFile && (
-            <p className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3 py-3 text-xs text-emerald-300">
+            <p className="rounded-xl border border-[#00C805]/20 bg-[#00C805]/10 px-3 py-3 text-xs text-[#00C805]">
               {selectedFile.name} · {formatSize(selectedFile.size)}
             </p>
           )}

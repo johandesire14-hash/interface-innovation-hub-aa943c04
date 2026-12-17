@@ -233,7 +233,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="size-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div className="size-9 rounded-xl bg-[#00C805]/15 border border-[#00C805]/30 flex items-center justify-center text-[#00C805]">
               <Camera className="size-5" />
             </div>
             <div>
@@ -277,7 +277,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
                     className="size-full object-cover mansa-avatar-image"
                   />
                 ) : null}
-                <span className="absolute bottom-1 right-1 size-2.5 rounded-full bg-emerald-400 ring-2 ring-black" />
+                <span className="absolute bottom-1 right-1 size-2.5 rounded-full bg-[#00C805] ring-2 ring-black" />
               </div>}
               <div className="text-white drop-shadow-md pb-0.5">
                 <h4 className="text-sm font-bold tracking-tight">{name || company.name}</h4>
@@ -306,7 +306,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#00C805]"
                 required
               />
             </div>
@@ -318,7 +318,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
                 type="text"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#00D26A]"
+                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#00C805]"
               />
             </div>
           </div>
@@ -326,7 +326,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
           {/* Liens sociaux visibles dans l'accueil de la communauté */}
           <div className="p-4 rounded-2xl bg-[#14151a] border border-white/5 space-y-3">
             <div className="flex items-center gap-2">
-              <ExternalLink className="size-4 text-emerald-400" />
+              <ExternalLink className="size-4 text-[#00C805]" />
               <span className="text-xs font-bold text-white">Liens sociaux de la communauté</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -345,7 +345,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
                   value={socialLinks[key] || ""}
                   onChange={(e) => setSocialLinks((prev) => ({ ...prev, [key]: e.target.value }))}
                   placeholder={`${label} · https://...`}
-                  className="w-full rounded-xl border border-white/10 bg-[#0d0e12] p-2.5 text-xs font-mono text-zinc-200 outline-none focus:border-[#00D26A]"
+                  className="w-full rounded-xl border border-white/10 bg-[#0d0e12] p-2.5 text-xs font-mono text-zinc-200 outline-none focus:border-[#00C805]"
                 />
               ))}
             </div>
@@ -355,7 +355,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
           <div className="p-4 rounded-2xl bg-[#14151a] border border-white/5 space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
-                <ImageIcon className="size-4 text-emerald-400" />
+                <ImageIcon className="size-4 text-[#00C805]" />
                 <span className="text-xs font-bold text-white">Bannière de l'entreprise</span>
               </div>
               <div>
@@ -387,7 +387,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
                 setSaveError(null);
               }}
               placeholder="https://..."
-              className="w-full rounded-xl border border-white/10 bg-[#0d0e12] p-2.5 text-xs font-mono text-zinc-200 outline-none focus:border-[#00D26A]"
+              className="w-full rounded-xl border border-white/10 bg-[#0d0e12] p-2.5 text-xs font-mono text-zinc-200 outline-none focus:border-[#00C805]"
             />
 
             {/* Presets */}
@@ -404,7 +404,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
                   }}
                   className={`relative h-11 rounded-lg overflow-hidden border transition-all text-left p-1 cursor-pointer ${
                     companyBanner === preset.url
-                      ? "border-[#00D26A] ring-1 ring-[#00D26A]"
+                      ? "border-[#00C805] ring-1 ring-[#00C805]"
                       : "border-white/10 hover:border-white/30"
                   }`}
                 >
@@ -426,7 +426,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
           <div className="p-4 rounded-2xl bg-[#14151a] border border-white/5 space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
-                <User className="size-4 text-emerald-400" />
+                <User className="size-4 text-[#00C805]" />
                 <span className="text-xs font-bold text-white">
                   Photo de profil / Logo de l'entreprise
                 </span>
@@ -460,7 +460,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
                 setSaveError(null);
               }}
               placeholder="https://..."
-              className="w-full rounded-xl border border-white/10 bg-[#0d0e12] p-2.5 text-xs font-mono text-zinc-200 outline-none focus:border-[#00D26A]"
+              className="w-full rounded-xl border border-white/10 bg-[#0d0e12] p-2.5 text-xs font-mono text-zinc-200 outline-none focus:border-[#00C805]"
             />
 
             {/* Presets */}
@@ -477,7 +477,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
                   }}
                   className={`flex items-center gap-2 p-1.5 rounded-lg border transition-all text-left cursor-pointer bg-[#0d0e12] ${
                     companyLogo === preset.url
-                      ? "border-[#00D26A] bg-[#00D26A]/10"
+                      ? "border-[#00C805] bg-[#00C805]/10"
                       : "border-white/10 hover:border-white/30"
                   }`}
                 >
@@ -507,7 +507,7 @@ export const EnterpriseBrandingModal: React.FC<EnterpriseBrandingModalProps> = (
             <button
               type="submit"
               disabled={isSaving}
-              className="px-5 py-2.5 rounded-xl bg-[#00D26A] hover:bg-[#00c060] text-black text-xs font-bold transition-all shadow-lg shadow-[#00D26A]/20 cursor-pointer flex items-center gap-1.5"
+              className="px-5 py-2.5 rounded-xl bg-[#00C805] hover:bg-[#00C805] text-black text-xs font-bold transition-all shadow-lg shadow-[#00C805]/20 cursor-pointer flex items-center gap-1.5"
             >
               {isSaving ? (
                 <span>Téléversement et sauvegarde…</span>

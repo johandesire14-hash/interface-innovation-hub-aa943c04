@@ -70,7 +70,7 @@ export function AffiliateLandingContent({
   return (
     <main className="min-h-screen bg-[#101116] px-4 py-12 text-white">
       <div className="mx-auto max-w-2xl">
-        <div className="mb-8 flex items-center gap-3 text-emerald-300">
+        <div className="mb-8 flex items-center gap-3 text-[#00C805]">
           <Link2 className="size-5" />
           <span className="text-sm font-semibold">Lien affilié Mansa</span>
         </div>
@@ -109,7 +109,7 @@ export function AffiliateLandingContent({
               />
             )}
             <div className="p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#00C805]">
                 Produit présenté
               </p>
               <h1 className="mt-2 text-2xl font-bold">{result.product.name}</h1>
@@ -123,14 +123,14 @@ export function AffiliateLandingContent({
                 </p>
               )}
               <section
-                className="mt-6 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.07] p-4"
+                className="mt-6 rounded-xl border border-[#00C805]/25 bg-[#00C805]/[0.07] p-4"
                 aria-label="Conditions d’affiliation"
               >
                 <h2 className="text-sm font-semibold text-zinc-200">
                   Commission fixée par le créateur
                 </h2>
                 <p
-                  className="mt-1 text-3xl font-bold text-emerald-300"
+                  className="mt-1 text-3xl font-bold text-[#00C805]"
                   data-testid="public-commission-rate"
                 >
                   {result.commissionRate} %

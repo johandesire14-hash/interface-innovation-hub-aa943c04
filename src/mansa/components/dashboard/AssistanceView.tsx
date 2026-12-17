@@ -168,7 +168,7 @@ export const AssistanceView: React.FC<AssistanceViewProps> = ({
         </button>
       </div>
       {feedback && (
-        <div className="flex items-center gap-2 text-xs text-emerald-300">
+        <div className="flex items-center gap-2 text-xs text-[#00C805]">
           <CheckCircle2 className="size-3.5" />
           {feedback}
         </div>

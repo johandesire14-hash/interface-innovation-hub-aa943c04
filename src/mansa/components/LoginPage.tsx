@@ -82,7 +82,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   };
 
   return (
-    <div className="mansa-login relative min-h-screen w-full bg-[#0d0f10] text-[#f2f4f5] flex flex-col items-center justify-center px-4 py-12 selection:bg-[#3ddc84]/30 selection:text-[#3ddc84]">
+    <div className="mansa-login relative min-h-screen w-full bg-[#0d0f10] text-[#f2f4f5] flex flex-col items-center justify-center px-4 py-12 selection:bg-[#00C805]/30 selection:text-[#00C805]">
       {/* Back button */}
       <button
         onClick={onBackToLanding}
@@ -120,7 +120,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             }}
             className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
               mode === "login"
-                ? "bg-[#3ddc84] text-black font-bold shadow-sm"
+                ? "bg-[#00C805] text-black font-bold shadow-sm"
                 : "text-[#9ba3aa] hover:text-[#f2f4f5]"
             }`}
           >
@@ -135,7 +135,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             }}
             className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
               mode === "signup"
-                ? "bg-[#3ddc84] text-black font-bold shadow-sm"
+                ? "bg-[#00C805] text-black font-bold shadow-sm"
                 : "text-[#9ba3aa] hover:text-[#f2f4f5]"
             }`}
           >
@@ -158,7 +158,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
           {/* Success notice */}
           {successMessage && (
-            <div className="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs leading-relaxed">
+            <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#00C805]/10 border border-[#00C805]/20 text-[#00C805] text-xs leading-relaxed">
               <span>{successMessage}</span>
             </div>
           )}
@@ -177,7 +177,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Johan Desire"
-                    className="w-full rounded-xl border border-white/10 bg-[#1b1f23] pl-10 pr-4 py-2.5 text-xs text-[#f2f4f5] placeholder-[#9ba3aa] focus:border-[#3ddc84] outline-none transition-all"
+                    className="w-full rounded-xl border border-white/10 bg-[#1b1f23] pl-10 pr-4 py-2.5 text-xs text-[#f2f4f5] placeholder-[#9ba3aa] focus:border-[#00C805] outline-none transition-all"
                   />
                 </div>
               </div>
@@ -194,7 +194,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nom@exemple.com"
-                  className="w-full rounded-xl border border-white/10 bg-[#1b1f23] pl-10 pr-4 py-2.5 text-xs text-[#f2f4f5] placeholder-[#9ba3aa] focus:border-[#3ddc84] outline-none transition-all"
+                  className="w-full rounded-xl border border-white/10 bg-[#1b1f23] pl-10 pr-4 py-2.5 text-xs text-[#f2f4f5] placeholder-[#9ba3aa] focus:border-[#00C805] outline-none transition-all"
                   required
                 />
               </div>
@@ -209,7 +209,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   <button
                     type="button"
                     onClick={handleResetPassword}
-                    className="text-[10px] text-[#9ba3aa] hover:text-[#3ddc84] cursor-pointer"
+                    className="text-[10px] text-[#9ba3aa] hover:text-[#00C805] cursor-pointer"
                   >
                     Mot de passe oublié ?
                   </button>
@@ -222,7 +222,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-xl border border-white/10 bg-[#1b1f23] pl-10 pr-11 py-2.5 text-xs text-[#f2f4f5] placeholder-[#9ba3aa] focus:border-[#3ddc84] outline-none transition-all"
+                  className="w-full rounded-xl border border-white/10 bg-[#1b1f23] pl-10 pr-11 py-2.5 text-xs text-[#f2f4f5] placeholder-[#9ba3aa] focus:border-[#00C805] outline-none transition-all"
                   required
                 />
                 <button

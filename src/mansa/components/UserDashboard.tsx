@@ -316,7 +316,7 @@ class CreatorAppsErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={this.props.onRetry}
-              className="rounded-lg bg-[#00D26A] px-4 py-2 text-xs font-semibold text-black"
+              className="rounded-lg bg-[#00C805] px-4 py-2 text-xs font-semibold text-black"
             >
               Réessayer
             </button>
@@ -590,7 +590,7 @@ export const CreatorCoursesWorkspace: React.FC<{
       <div className="min-h-full space-y-5 rounded-2xl border border-white/10 bg-[#0c0d0e] p-5">
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#43E890]">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#00C805]">
               Cours & Formations
             </div>
             <h1 className="mt-1 text-xl font-bold text-white">
@@ -622,7 +622,7 @@ export const CreatorCoursesWorkspace: React.FC<{
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
                 placeholder="Ex. Formation Trading débutant"
-                className="w-full rounded-xl border border-white/10 bg-[#161822] px-3 py-3 text-sm text-white outline-none focus:border-[#00D26A]"
+                className="w-full rounded-xl border border-white/10 bg-[#161822] px-3 py-3 text-sm text-white outline-none focus:border-[#00C805]"
               />
             </label>
             <label className="block space-y-2">
@@ -632,7 +632,7 @@ export const CreatorCoursesWorkspace: React.FC<{
                 onChange={(event) => setDescription(event.target.value)}
                 rows={3}
                 placeholder="Présentez le contenu et les objectifs du cours"
-                className="w-full resize-none rounded-xl border border-white/10 bg-[#161822] px-3 py-3 text-sm text-white outline-none focus:border-[#00D26A]"
+                className="w-full resize-none rounded-xl border border-white/10 bg-[#161822] px-3 py-3 text-sm text-white outline-none focus:border-[#00C805]"
               />
             </label>
             <div className="flex justify-end border-t border-white/10 pt-4">
@@ -640,7 +640,7 @@ export const CreatorCoursesWorkspace: React.FC<{
                 type="button"
                 onClick={() => setCourseCreationStep("chapters")}
                 disabled={!title.trim() || isSaving}
-                className="rounded-xl bg-[#00D26A] px-5 py-2.5 text-xs font-bold text-black disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-xl bg-[#00C805] px-5 py-2.5 text-xs font-bold text-black disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Valider et continuer
               </button>
@@ -656,7 +656,7 @@ export const CreatorCoursesWorkspace: React.FC<{
                 {chapters.map((chapter, index) => (
                   <div
                     key={chapter.id}
-                    className={`flex items-center gap-2 rounded-lg px-2 py-2 ${activeChapterId === chapter.id ? "bg-[#00D26A]/10" : ""}`}
+                    className={`flex items-center gap-2 rounded-lg px-2 py-2 ${activeChapterId === chapter.id ? "bg-[#00C805]/10" : ""}`}
                   >
                     <button
                       type="button"
@@ -698,7 +698,7 @@ export const CreatorCoursesWorkspace: React.FC<{
                   setChapters((current) => [...current, chapter]);
                   setActiveChapterId(chapter.id);
                 }}
-                className="mt-3 w-full rounded-lg border border-dashed border-white/20 px-3 py-3 text-xs text-zinc-400 hover:border-[#00D26A]/50 hover:text-white"
+                className="mt-3 w-full rounded-lg border border-dashed border-white/20 px-3 py-3 text-xs text-zinc-400 hover:border-[#00C805]/50 hover:text-white"
               >
                 + Ajouter un nouveau chapitre
               </button>
@@ -715,7 +715,7 @@ export const CreatorCoursesWorkspace: React.FC<{
                         updateChapter(activeChapter.id, { title: event.target.value })
                       }
                       placeholder="Titre du chapitre"
-                      className="w-full rounded-xl border border-white/10 bg-[#161822] px-3 py-3 text-sm text-white outline-none focus:border-[#00D26A]"
+                      className="w-full rounded-xl border border-white/10 bg-[#161822] px-3 py-3 text-sm text-white outline-none focus:border-[#00C805]"
                     />
                   </label>
                   <label className="block space-y-2">
@@ -727,7 +727,7 @@ export const CreatorCoursesWorkspace: React.FC<{
                       }
                       rows={7}
                       placeholder="Rédigez le contenu de ce chapitre"
-                      className="w-full resize-y rounded-xl border border-white/10 bg-[#161822] px-3 py-3 text-sm text-white outline-none focus:border-[#00D26A]"
+                      className="w-full resize-y rounded-xl border border-white/10 bg-[#161822] px-3 py-3 text-sm text-white outline-none focus:border-[#00C805]"
                     />
                   </label>
                   <label className="block space-y-2">
@@ -741,7 +741,7 @@ export const CreatorCoursesWorkspace: React.FC<{
                         updateChapter(activeChapter.id, { youtubeUrl: event.target.value })
                       }
                       placeholder="https://www.youtube.com/watch?v=…"
-                      className="w-full rounded-xl border border-white/10 bg-[#161822] px-3 py-3 text-sm text-white outline-none focus:border-[#00D26A]"
+                      className="w-full rounded-xl border border-white/10 bg-[#161822] px-3 py-3 text-sm text-white outline-none focus:border-[#00C805]"
                     />
                   </label>
                   <div className="space-y-2">
@@ -765,7 +765,7 @@ export const CreatorCoursesWorkspace: React.FC<{
                           setSaveError(null);
                         }
                       }}
-                      className="block w-full text-xs text-zinc-400 file:mr-3 file:rounded-lg file:border-0 file:bg-[#00D26A] file:px-3 file:py-2 file:text-xs file:font-semibold file:text-black"
+                      className="block w-full text-xs text-zinc-400 file:mr-3 file:rounded-lg file:border-0 file:bg-[#00C805] file:px-3 file:py-2 file:text-xs file:font-semibold file:text-black"
                     />
                     {activeVideoFile ? (
                       <p className="text-xs text-[#8DF5BC]">
@@ -773,7 +773,7 @@ export const CreatorCoursesWorkspace: React.FC<{
                         sauvegarde.
                       </p>
                     ) : activeChapter.videoStorageKey ? (
-                      <p className="text-xs text-[#43E890]">
+                      <p className="text-xs text-[#00C805]">
                         Vidéo enregistrée sur cet appareil :{" "}
                         {activeChapter.videoFileName || "fichier vidéo"}
                       </p>
@@ -806,7 +806,7 @@ export const CreatorCoursesWorkspace: React.FC<{
                   type="button"
                   onClick={saveCourse}
                   disabled={!title.trim() || isSaving}
-                  className="rounded-xl bg-[#00D26A] px-5 py-2.5 text-xs font-bold text-black disabled:opacity-40"
+                  className="rounded-xl bg-[#00C805] px-5 py-2.5 text-xs font-bold text-black disabled:opacity-40"
                 >
                   {isSaving ? "Enregistrement…" : "Enregistrer le cours"}
                 </button>
@@ -836,7 +836,7 @@ export const CreatorCoursesWorkspace: React.FC<{
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-[10px] font-semibold uppercase tracking-wider text-[#43E890]">
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-[#00C805]">
             Application Cours & Formations
           </div>
           <h1 className="mt-1 text-2xl font-bold text-white">Cours & Formations</h1>
@@ -852,7 +852,7 @@ export const CreatorCoursesWorkspace: React.FC<{
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <button
               onClick={startNewCourse}
-              className="flex min-h-44 flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-[#0c0d0e] text-zinc-400 hover:border-[#00B85E]/60 hover:text-white"
+              className="flex min-h-44 flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-[#0c0d0e] text-zinc-400 hover:border-[#00C805]/60 hover:text-white"
             >
               <span className="mb-3 flex size-12 items-center justify-center rounded-full border border-white/15 text-3xl">
                 +
@@ -865,7 +865,7 @@ export const CreatorCoursesWorkspace: React.FC<{
             if (!productCourses.length) return null;
             return (
               <section key={product.id} className="space-y-2">
-                <span className="inline-flex rounded-lg border border-[#00B85E]/20 bg-[#00B85E]/10 px-3 py-1.5 text-[11px] font-semibold text-[#8DF5BC]">
+                <span className="inline-flex rounded-lg border border-[#00C805]/20 bg-[#00C805]/10 px-3 py-1.5 text-[11px] font-semibold text-[#8DF5BC]">
                   Lié à {product.title || product.name}
                 </span>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -873,9 +873,9 @@ export const CreatorCoursesWorkspace: React.FC<{
                     <button
                       key={course.id}
                       onClick={() => editCourse(course)}
-                      className="min-h-44 rounded-xl border border-white/10 bg-[#121316] p-4 text-left hover:border-[#00B85E]/50"
+                      className="min-h-44 rounded-xl border border-white/10 bg-[#121316] p-4 text-left hover:border-[#00C805]/50"
                     >
-                      <div className="flex size-10 items-center justify-center rounded-lg bg-[#00B85E]/15 text-[#8DF5BC]">
+                      <div className="flex size-10 items-center justify-center rounded-lg bg-[#00C805]/15 text-[#8DF5BC]">
                         <GraduationCap className="size-5" />
                       </div>
                       <div className="mt-5 text-sm font-bold text-white">{course.title}</div>
@@ -2056,7 +2056,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
       {paymentSuccessVisible && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-[#0f1012] px-6 text-center">
           <div role="status" aria-live="polite" className="max-w-md">
-            <CheckCircle2 className="mx-auto mb-5 size-14 text-emerald-400" aria-hidden="true" />
+            <CheckCircle2 className="mx-auto mb-5 size-14 text-[#00C805]" aria-hidden="true" />
             <h1 className="text-2xl font-semibold text-white">Paiement réussi</h1>
             <p className="mt-3 text-sm text-zinc-300">
               Votre paiement a été confirmé. Continuez vers l’espace membre de la communauté.
@@ -2068,7 +2068,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 setActiveNav("communaute");
                 setPaymentSuccessVisible(false);
               }}
-              className="mt-7 w-full rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-black hover:bg-emerald-400"
+              className="mt-7 w-full rounded-xl bg-[#00C805] px-4 py-3 text-sm font-bold text-black hover:bg-[#00C805]"
             >
               Continuer
             </button>
@@ -2346,7 +2346,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                   }}
                   className={`relative flex size-9 shrink-0 items-center justify-center rounded-xl overflow-hidden transition-all cursor-pointer ${
                     activeWorkspaceId === "personnel"
-                      ? "bg-[#16171b] border-2 border-white text-white shadow-sm ring-1 ring-[#00D26A]"
+                      ? "bg-[#16171b] border-2 border-white text-white shadow-sm ring-1 ring-[#00C805]"
                       : "bg-[#16171b] border border-white/10 text-zinc-400 hover:text-white"
                   }`}
                   title={lang === "fr" ? "Espace Personnel" : "Personal Workspace"}
@@ -2372,7 +2372,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                       }}
                       className={`relative flex size-9 shrink-0 items-center justify-center rounded-xl overflow-hidden transition-all cursor-pointer ${
                         isActive
-                          ? "border-2 border-white/90 shadow-sm ring-1 ring-[#00D26A]"
+                          ? "border-2 border-white/90 shadow-sm ring-1 ring-[#00C805]"
                           : "border border-white/10 hover:border-white/30"
                       }`}
                       title={`Mon Entreprise : ${comp.name}`}
@@ -2391,7 +2391,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 {/* Add Company (+) button -> Opens Company Onboarding Modal */}
                 <button
                   onClick={() => setIsCompanyOnboardingOpen(true)}
-                  className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-dashed border-white/20 bg-transparent text-zinc-400 hover:border-[#00D26A] hover:text-[#00D26A] hover:bg-[#00D26A]/5 transition-all cursor-pointer"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-dashed border-white/20 bg-transparent text-zinc-400 hover:border-[#00C805] hover:text-[#00C805] hover:bg-[#00C805]/5 transition-all cursor-pointer"
                   title={lang === "fr" ? "Créer une nouvelle entreprise" : "Create new enterprise"}
                 >
                   <Plus className="size-4" />
@@ -2450,7 +2450,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                       }`}
                     >
-                      <TrendingUp className="size-4 text-[#00D26A]" />
+                      <TrendingUp className="size-4 text-[#00C805]" />
                       <span>{lang === "fr" ? "Analytique" : "Analytics"}</span>
                     </button>
 
@@ -2468,7 +2468,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <UsersIcon className="size-4 text-[#00D26A]" />
+                        <UsersIcon className="size-4 text-[#00C805]" />
                         <span>{lang === "fr" ? "Communauté" : "Community"}</span>
                       </div>
                     </button>
@@ -2482,7 +2482,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                       }`}
                     >
-                      <MessageSquare className="size-4 text-[#00B85E]" />
+                      <MessageSquare className="size-4 text-[#00C805]" />
                       <span>{lang === "fr" ? "Messages" : "Messages"}</span>
                     </button>
 
@@ -2509,7 +2509,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <Share2 className="size-4 text-[#00B85E]" />
+                        <Share2 className="size-4 text-[#00C805]" />
                         <span
                           className={
                             activeNav === "affilies" ? "text-white" : "text-zinc-200 font-semibold"
@@ -2518,7 +2518,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           {lang === "fr" ? "Parrainage" : "Referrals"}
                         </span>
                       </div>
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#00D26A]/20 text-[#6699ff]">
+                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#00C805]/20 text-[#6699ff]">
                         Rejoindre
                       </span>
                     </button>
@@ -2548,7 +2548,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                       }`}
                     >
-                      <TrendingUp className="size-4 text-[#00D26A]" />
+                      <TrendingUp className="size-4 text-[#00C805]" />
                       <span>{lang === "fr" ? "Analytique" : "Analytics"}</span>
                     </button>
 
@@ -2557,7 +2557,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                       onClick={() => handleOpenCompanyCommunity()}
                       className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg transition-colors cursor-pointer text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                     >
-                      <UsersIcon className="size-4 text-[#00D26A]" />
+                      <UsersIcon className="size-4 text-[#00C805]" />
                       <span>{lang === "fr" ? "Communauté" : "Community"}</span>
                     </button>
 
@@ -2614,7 +2614,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                       }`}
                     >
-                      <Headphones className="size-4 text-[#00B85E]" />
+                      <Headphones className="size-4 text-[#00C805]" />
                       <span>{lang === "fr" ? "Assistance" : "Assistance"}</span>
                     </button>
 
@@ -2632,12 +2632,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                       onClick={() => switchTab("applications")}
                       className={`w-full flex items-center justify-between px-3 py-2 rounded-lg transition-all cursor-pointer ${
                         activeNav === "applications"
-                          ? "bg-[#00D26A]/20 border border-[#00D26A]/40 text-white font-bold shadow-sm"
+                          ? "bg-[#00C805]/20 border border-[#00C805]/40 text-white font-bold shadow-sm"
                           : "text-zinc-300 hover:bg-white/5 hover:text-white"
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <Plus className="size-4 text-[#00B85E]" />
+                        <Plus className="size-4 text-[#00C805]" />
                         <span className="font-semibold text-white">
                           {lang === "fr" ? "Ajouter application" : "Add Application"}
                         </span>
@@ -2717,12 +2717,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 onClick={() => switchTab("parametres_entreprise")}
                 className={`${!activeCompany ? "hidden" : ""} w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                   activeNav === "parametres_entreprise" || activeNav === "parametres_boutique"
-                    ? "bg-[#22252c] text-[#00D26A] font-bold"
+                    ? "bg-[#22252c] text-[#00C805] font-bold"
                     : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <Building2 className="size-4 text-[#00B85E]" />
+                  <Building2 className="size-4 text-[#00C805]" />
                   <span>{lang === "fr" ? "Paramètres Entreprise" : "Enterprise Settings"}</span>
                 </div>
               </button>
@@ -2732,12 +2732,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 onClick={() => switchTab("parametres_compte")}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                   activeNav === "parametres_compte"
-                    ? "bg-[#22252c] text-[#00D26A] font-bold"
+                    ? "bg-[#22252c] text-[#00C805] font-bold"
                     : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <User className="size-4 text-[#00B85E]" />
+                  <User className="size-4 text-[#00C805]" />
                   <span>{lang === "fr" ? "Paramètres Compte" : "Account Settings"}</span>
                 </div>
               </button>
@@ -2780,7 +2780,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                       }}
                       className={`relative flex size-9 shrink-0 items-center justify-center rounded-xl overflow-hidden transition-all cursor-pointer ${
                         activeWorkspaceId === "personnel"
-                          ? "bg-[#16171b] border-2 border-white text-white shadow-sm ring-1 ring-[#00D26A]"
+                          ? "bg-[#16171b] border-2 border-white text-white shadow-sm ring-1 ring-[#00C805]"
                           : "bg-[#16171b] border border-white/10 text-zinc-400 hover:text-white"
                       }`}
                       title={lang === "fr" ? "Espace Personnel" : "Personal Workspace"}
@@ -2807,7 +2807,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           }}
                           className={`relative flex size-9 shrink-0 items-center justify-center rounded-xl overflow-hidden transition-all cursor-pointer ${
                             isActive
-                              ? "border-2 border-white/90 shadow-sm ring-1 ring-[#00D26A]"
+                              ? "border-2 border-white/90 shadow-sm ring-1 ring-[#00C805]"
                               : "border border-white/10 hover:border-white/30"
                           }`}
                           title={`Mon Entreprise : ${comp.name}`}
@@ -2828,7 +2828,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                         setIsCompanyOnboardingOpen(true);
                         setIsMobileSidebarOpen(false);
                       }}
-                      className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-dashed border-white/20 bg-transparent text-zinc-400 hover:border-[#00D26A] hover:text-[#00D26A] transition-all cursor-pointer"
+                      className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-dashed border-white/20 bg-transparent text-zinc-400 hover:border-[#00C805] hover:text-[#00C805] transition-all cursor-pointer"
                       title={
                         lang === "fr" ? "Créer une nouvelle entreprise" : "Create new enterprise"
                       }
@@ -2880,7 +2880,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                               : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                           }`}
                         >
-                          <TrendingUp className="size-4 text-[#00D26A]" />
+                          <TrendingUp className="size-4 text-[#00C805]" />
                           <span>{lang === "fr" ? "Analytique" : "Analytics"}</span>
                         </button>
 
@@ -2898,7 +2898,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           }`}
                         >
                           <div className="flex items-center gap-2.5">
-                            <UsersIcon className="size-4 text-[#00D26A]" />
+                            <UsersIcon className="size-4 text-[#00C805]" />
                             <span>{lang === "fr" ? "Communauté" : "Community"}</span>
                           </div>
                         </button>
@@ -2912,7 +2912,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                               : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                           }`}
                         >
-                          <MessageSquare className="size-4 text-[#00B85E]" />
+                          <MessageSquare className="size-4 text-[#00C805]" />
                           <span>{lang === "fr" ? "Messages" : "Messages"}</span>
                         </button>
 
@@ -2939,7 +2939,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           }`}
                         >
                           <div className="flex items-center gap-2.5">
-                            <Share2 className="size-4 text-[#00B85E]" />
+                            <Share2 className="size-4 text-[#00C805]" />
                             <span
                               className={
                                 activeNav === "affilies"
@@ -2978,7 +2978,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                               : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                           }`}
                         >
-                          <TrendingUp className="size-4 text-[#00D26A]" />
+                          <TrendingUp className="size-4 text-[#00C805]" />
                           <span>{lang === "fr" ? "Analytique" : "Analytics"}</span>
                         </button>
 
@@ -2986,7 +2986,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           onClick={() => handleOpenCompanyCommunity()}
                           className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg transition-colors cursor-pointer min-h-[44px] text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                         >
-                          <UsersIcon className="size-4 text-[#00D26A]" />
+                          <UsersIcon className="size-4 text-[#00C805]" />
                           <span>{lang === "fr" ? "Communauté" : "Community"}</span>
                         </button>
 
@@ -3040,7 +3040,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                               : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                           }`}
                         >
-                          <Headphones className="size-4 text-[#00B85E]" />
+                          <Headphones className="size-4 text-[#00C805]" />
                           <span>{lang === "fr" ? "Assistance" : "Assistance"}</span>
                         </button>
 
@@ -3054,12 +3054,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           onClick={() => switchTab("applications")}
                           className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg transition-all cursor-pointer min-h-[44px] ${
                             activeNav === "applications"
-                              ? "bg-[#00D26A]/20 border border-[#00D26A]/40 text-white font-bold shadow-sm"
+                              ? "bg-[#00C805]/20 border border-[#00C805]/40 text-white font-bold shadow-sm"
                               : "text-zinc-300 hover:bg-white/5 hover:text-white"
                           }`}
                         >
                           <div className="flex items-center gap-2.5">
-                            <Plus className="size-4 text-[#00B85E]" />
+                            <Plus className="size-4 text-[#00C805]" />
                             <span className="font-semibold text-white">
                               {lang === "fr" ? "Ajouter application" : "Add Application"}
                             </span>
@@ -3139,12 +3139,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                     onClick={() => switchTab("parametres_entreprise")}
                     className={`${!activeCompany ? "hidden" : ""} w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-medium transition-colors cursor-pointer min-h-[44px] ${
                       activeNav === "parametres_entreprise" || activeNav === "parametres_boutique"
-                        ? "bg-[#22252c] text-[#00D26A] font-bold"
+                        ? "bg-[#22252c] text-[#00C805] font-bold"
                         : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <Building2 className="size-4 text-[#00B85E]" />
+                      <Building2 className="size-4 text-[#00C805]" />
                       <span>{lang === "fr" ? "Paramètres Entreprise" : "Enterprise Settings"}</span>
                     </div>
                   </button>
@@ -3153,12 +3153,12 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                     onClick={() => switchTab("parametres_compte")}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-medium transition-colors cursor-pointer min-h-[44px] ${
                       activeNav === "parametres_compte"
-                        ? "bg-[#22252c] text-[#00D26A] font-bold"
+                        ? "bg-[#22252c] text-[#00C805] font-bold"
                         : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <User className="size-4 text-[#00B85E]" />
+                      <User className="size-4 text-[#00C805]" />
                       <span>{lang === "fr" ? "Paramètres Compte" : "Account Settings"}</span>
                     </div>
                   </button>
@@ -3181,7 +3181,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             {/* VIEW: COMMUNAUTÉ (EMPTY STATE LORSQUE L'UTILISATEUR A QUITTÉ LES ENTREPRISES) */}
             {activeNav === "communaute" && !currentCommunitySub && (
               <div className="py-20 flex flex-col items-center justify-center text-center space-y-4 max-w-md mx-auto">
-                <div className="size-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#00B85E]">
+                <div className="size-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#00C805]">
                   <UsersIcon className="size-8" />
                 </div>
                 <div className="space-y-1">
@@ -3192,7 +3192,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 </div>
                 <button
                   onClick={() => switchTab("decouvrir")}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-[#00D26A] text-black text-xs font-bold transition-all cursor-pointer shadow-md"
+                  className="px-4 py-2 rounded-xl bg-[#00C805] hover:bg-[#00C805] text-black text-xs font-bold transition-all cursor-pointer shadow-md"
                 >
                   Explorer les entreprises
                 </button>
@@ -3283,7 +3283,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                               {/* Low-opacity data area; no decorative gradient. */}
                               <path
                                 d="M 0,140 Q 60,115 120,135 T 240,110 T 360,95 T 480,80 T 600,85 L 600,190 L 0,190 Z"
-                                fill="#3DDC84"
+                                fill="#00C805"
                                 fillOpacity="0.08"
                               />
 
@@ -3291,7 +3291,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                               <path
                                 d="M 0,140 Q 60,115 120,135 T 240,110 T 360,95 T 480,80 T 600,85"
                                 fill="none"
-                                stroke="#00D26A"
+                                stroke="#00C805"
                                 strokeWidth="2.5"
                                 strokeLinecap="round"
                               />
@@ -3358,7 +3358,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                             <h3 className="text-sm font-bold text-white">
                               {lang === "fr" ? "Pouls" : "Pulse"}
                             </h3>
-                            <span className="size-2 rounded-full bg-[#00D26A] animate-pulse" />
+                            <span className="size-2 rounded-full bg-[#00C805] animate-pulse" />
                           </div>
                           <span className="text-[10px] font-mono text-zinc-500">
                             Réseau en direct
@@ -3397,14 +3397,14 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                         {evt.type === "ad_spend" ? (
                                           <>
                                             <span>Campagne Ads : </span>
-                                            <strong className="text-[#00D26A] font-mono font-bold">
+                                            <strong className="text-[#00C805] font-mono font-bold">
                                               {evt.amount}
                                             </strong>
                                           </>
                                         ) : (
                                           <>
                                             <span>Vente : </span>
-                                            <strong className="text-[#00D26A] font-mono font-bold">
+                                            <strong className="text-[#00C805] font-mono font-bold">
                                               {evt.amount}
                                             </strong>
                                           </>
@@ -3416,7 +3416,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                     </div>
 
                                     <div className="text-[10px] font-mono text-zinc-400 mt-1 flex items-center gap-1.5 flex-wrap">
-                                      <span className="text-[#00B85E] font-semibold px-1.5 py-0.5 rounded bg-[#00D26A]/10 border border-[#00D26A]/20">
+                                      <span className="text-[#00C805] font-semibold px-1.5 py-0.5 rounded bg-[#00C805]/10 border border-[#00C805]/20">
                                         {evt.source}
                                       </span>
                                       <span className="text-zinc-500">·</span>
@@ -3468,7 +3468,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                     {/* Active product filters */}
                     <div className="flex flex-wrap items-center gap-2">
                       {selectedProductFilter !== "all" && (
-                        <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#00D26A]/40 bg-[#00D26A]/15 px-3 py-1 text-xs font-semibold text-[#6699ff]">
+                        <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#00C805]/40 bg-[#00C805]/15 px-3 py-1 text-xs font-semibold text-[#6699ff]">
                           <span>
                             {lang === "fr" ? "Visibilité : " : "Visibility: "}
                             {selectedProductFilter === "visible"
@@ -3495,7 +3495,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                         </div>
                       )}
                       {selectedProductAppFilter !== "all" && (
-                        <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#00D26A]/30 bg-[#00D26A]/10 px-3 py-1 text-xs font-semibold text-[#43E890]">
+                        <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#00C805]/30 bg-[#00C805]/10 px-3 py-1 text-xs font-semibold text-[#00C805]">
                           <span>{selectedProductAppFilter}</span>
                           <button
                             type="button"
@@ -3526,7 +3526,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           setEditingProduct(null);
                           setIsProductStudioOpen(true);
                         }}
-                        className="flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-[#00D26A] text-black px-4 py-2 text-xs font-bold transition-all shadow-md cursor-pointer"
+                        className="flex items-center gap-2 rounded-xl bg-[#00C805] hover:bg-[#00C805] text-black px-4 py-2 text-xs font-bold transition-all shadow-md cursor-pointer"
                       >
                         <Plus className="size-4" />
                         <span>Créer un produit</span>
@@ -3537,7 +3537,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                       <button
                         type="button"
                         onClick={() => setIsProductExportPreviewOpen(true)}
-                        className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-black transition-colors hover:bg-[#00D26A]"
+                        className="rounded-xl bg-[#00C805] px-3.5 py-2 text-xs font-bold text-black transition-colors hover:bg-[#00C805]"
                       >
                         Exporter
                       </button>
@@ -3573,7 +3573,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                   event.target.value as "all" | "visible" | "hidden",
                                 )
                               }
-                              className="rounded-lg border border-white/10 bg-[#0c0d0e] px-3 py-2 text-xs text-white outline-none focus:border-[#00B85E]"
+                              className="rounded-lg border border-white/10 bg-[#0c0d0e] px-3 py-2 text-xs text-white outline-none focus:border-[#00C805]"
                             >
                               <option value="all">{lang === "fr" ? "Tous" : "All"}</option>
                               <option value="visible">
@@ -3587,7 +3587,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                             <select
                               value={selectedProductAppFilter}
                               onChange={(event) => setSelectedProductAppFilter(event.target.value)}
-                              className="rounded-lg border border-white/10 bg-[#0c0d0e] px-3 py-2 text-xs text-white outline-none focus:border-[#00B85E]"
+                              className="rounded-lg border border-white/10 bg-[#0c0d0e] px-3 py-2 text-xs text-white outline-none focus:border-[#00C805]"
                             >
                               <option value="all">
                                 {lang === "fr" ? "Toutes les applications" : "All apps"}
@@ -3645,7 +3645,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           <tr>
                             <td colSpan={9} className="py-16 px-4 text-center">
                               <div className="flex flex-col items-center justify-center max-w-md mx-auto space-y-4">
-                                <div className="size-12 rounded-2xl bg-[#151515] border border-white/10 flex items-center justify-center text-[#3DDC84]">
+                                <div className="size-12 rounded-2xl bg-[#151515] border border-white/10 flex items-center justify-center text-[#00C805]">
                                   <Package className="size-6" />
                                 </div>
                                 <div className="space-y-1">
@@ -3727,7 +3727,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                   setSelectedProductFilter("all");
                                   setSelectedProductAppFilter("all");
                                 }}
-                                className="mt-2 text-xs font-semibold text-[#43E890] hover:text-white"
+                                className="mt-2 text-xs font-semibold text-[#00C805] hover:text-white"
                               >
                                 {lang === "fr" ? "Effacer les filtres" : "Clear filters"}
                               </button>
@@ -3778,7 +3778,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                             nextVisibility === "Visible" ? "active" : "paused",
                                         } as unknown as Parameters<typeof handleUpdateProject>[0]);
                                       }}
-                                      className={`ml-1 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${product.status === "active" ? "border border-amber-400/30 text-amber-300 hover:bg-amber-400/10" : "border border-[#00B85E]/30 text-[#43E890] hover:bg-[#00B85E]/10"}`}
+                                      className={`ml-1 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${product.status === "active" ? "border border-amber-400/30 text-amber-300 hover:bg-amber-400/10" : "border border-[#00C805]/30 text-[#00C805] hover:bg-[#00C805]/10"}`}
                                       title={
                                         product.status === "active"
                                           ? "Dépublier ce produit"
@@ -3795,7 +3795,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                         setTelegramLinkModalProduct(product);
                                         setIsTelegramLinkModalOpen(true);
                                       }}
-                                      className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#00D26A]/15 border border-[#00D26A]/30 text-[#43E890] text-[10px] font-semibold hover:bg-[#00D26A]/25 transition-all w-fit cursor-pointer group/tg"
+                                      className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#00C805]/15 border border-[#00C805]/30 text-[#00C805] text-[10px] font-semibold hover:bg-[#00C805]/25 transition-all w-fit cursor-pointer group/tg"
                                       title="Cliquer pour voir ou changer le canal Telegram lié"
                                     >
                                       <TelegramIcon className="size-3" />
@@ -3844,8 +3844,8 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
                               {/* Visibilité: Un créateur vend et publie librement même sans moyen de retrait configuré */}
                               <td className="py-4 px-4 whitespace-nowrap">
-                                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#00D26A]/15 border border-[#00D26A]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#00B85E]">
-                                  <span className="size-1.5 rounded-full bg-[#00B85E] animate-pulse"></span>
+                                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#00C805]/15 border border-[#00C805]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#00C805]">
+                                  <span className="size-1.5 rounded-full bg-[#00C805] animate-pulse"></span>
                                   <span>{product.visibility || "Actif & En vente"}</span>
                                 </span>
                               </td>
@@ -3911,7 +3911,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                               </td>
 
                               {/* Revenu total (dynamically converted to selected main currency) */}
-                              <td className="py-4 px-4 text-[#00B85E] font-mono font-semibold whitespace-nowrap">
+                              <td className="py-4 px-4 text-[#00C805] font-mono font-semibold whitespace-nowrap">
                                 {(() => {
                                   const origCurr = (product.currency as CurrencyCode) || "USD";
                                   const rawRev =
@@ -3958,7 +3958,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                     title="Copier le lien du produit"
                                   >
                                     {copyFeedbackId === product.id ? (
-                                      <Check className="size-4 text-[#00B85E]" />
+                                      <Check className="size-4 text-[#00C805]" />
                                     ) : (
                                       <Link className="size-4" />
                                     )}
@@ -3987,7 +3987,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                           }}
                                           className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-white cursor-pointer"
                                         >
-                                          <Sparkles className="size-3.5 text-[#00B85E]" />
+                                          <Sparkles className="size-3.5 text-[#00C805]" />
                                           <span>Modifier le produit</span>
                                         </button>
 
@@ -4138,7 +4138,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                             value={messageSearchQuery}
                             onChange={(event) => setMessageSearchQuery(event.target.value)}
                             placeholder="Rechercher…"
-                            className="w-full rounded-xl border border-white/10 bg-[#0c0d0e] py-2.5 pl-9 pr-3 text-xs text-white outline-none focus:border-[#00B85E]"
+                            className="w-full rounded-xl border border-white/10 bg-[#0c0d0e] py-2.5 pl-9 pr-3 text-xs text-white outline-none focus:border-[#00C805]"
                           />
                         </div>
                         <select
@@ -4234,7 +4234,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                       conversation.participantUsername || conversation.memberEmail,
                                   })
                                 }
-                                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#252830] text-xs font-bold text-white hover:ring-2 hover:ring-[#00B85E]/50"
+                                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#252830] text-xs font-bold text-white hover:ring-2 hover:ring-[#00C805]/50"
                                 aria-label="Ouvrir le profil"
                               >
                                 {conversation.memberName?.[0]?.toUpperCase() || "M"}
@@ -4281,11 +4281,11 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                       className={`flex ${mine ? "justify-end" : "justify-start"}`}
                                     >
                                       <div
-                                        className={`max-w-[82%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${mine ? "bg-[#00D26A] text-black" : "bg-white/[0.06] text-zinc-200"}`}
+                                        className={`max-w-[82%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${mine ? "bg-[#00C805] text-black" : "bg-white/[0.06] text-zinc-200"}`}
                                       >
                                         <div>{item.text}</div>
                                         <div
-                                          className={`mt-1 text-[10px] ${mine ? "text-emerald-950" : "text-zinc-500"}`}
+                                          className={`mt-1 text-[10px] ${mine ? "text-[#00C805]" : "text-zinc-500"}`}
                                         >
                                           {formatMessageTime(item.time)}
                                         </div>
@@ -4305,7 +4305,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                 rows={2}
                                 placeholder="Écrire un message…"
                                 enterKeyHint="send"
-                                className="min-w-0 flex-1 resize-none rounded-xl border border-white/10 bg-[#101114] p-3 text-xs text-white outline-none focus:border-[#00B85E]"
+                                className="min-w-0 flex-1 resize-none rounded-xl border border-white/10 bg-[#101114] p-3 text-xs text-white outline-none focus:border-[#00C805]"
                               />
                               <button
                                 type="submit"
@@ -4743,7 +4743,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#121316] shadow-2xl overflow-hidden cursor-default"
           >
             <div className="flex items-center gap-3 p-4 border-b border-white/10">
-              <Search className="size-4 text-[#00D26A]" />
+              <Search className="size-4 text-[#00C805]" />
               <input
                 type="text"
                 autoFocus
@@ -4781,7 +4781,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 className="p-2 rounded-lg hover:bg-white/5 hover:text-white cursor-pointer flex items-center justify-between"
               >
                 <span>📈 Analyse des Revenus (Recharts 30j)</span>
-                <span className="font-mono text-[10px] text-[#00D26A]">Analytics</span>
+                <span className="font-mono text-[10px] text-[#00C805]">Analytics</span>
               </div>
               <div
                 onClick={() => {
@@ -4791,10 +4791,10 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 className="p-2 rounded-lg hover:bg-white/5 hover:text-white cursor-pointer flex items-center justify-between"
               >
                 <span className="flex items-center gap-2">
-                  <Sparkles className="size-3.5 text-[#00D26A]" />
+                  <Sparkles className="size-3.5 text-[#00C805]" />
                   <span>Mes Projets & Entreprises IA</span>
                 </span>
-                <span className="font-mono text-[10px] text-[#00D26A] font-semibold">
+                <span className="font-mono text-[10px] text-[#00C805] font-semibold">
                   {projects.length} projets
                 </span>
               </div>
@@ -4806,7 +4806,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 className="p-2 rounded-lg hover:bg-white/5 hover:text-white cursor-pointer flex items-center justify-between"
               >
                 <span>Produits & Offres numériques</span>
-                <span className="font-mono text-[10px] text-[#00B85E]">
+                <span className="font-mono text-[10px] text-[#00C805]">
                   {contextProducts.length} actifs
                 </span>
               </div>
@@ -4838,7 +4838,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 className="p-2 rounded-lg hover:bg-white/5 hover:text-white cursor-pointer flex items-center justify-between"
               >
                 <span>Assistance (Chat avec les membres)</span>
-                <span className="font-mono text-[10px] text-[#00B85E]">Direct</span>
+                <span className="font-mono text-[10px] text-[#00C805]">Direct</span>
               </div>
               <div
                 onClick={() => {
@@ -4848,10 +4848,10 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 className="p-2 rounded-lg hover:bg-white/5 hover:text-white cursor-pointer flex items-center justify-between"
               >
                 <span className="flex items-center gap-2">
-                  <Plus className="size-3.5 text-[#00B85E]" />
+                  <Plus className="size-3.5 text-[#00C805]" />
                   <span>+ Ajouter une application (Telegram, Discord, Cours, Fichiers...)</span>
                 </span>
-                <span className="font-mono text-[10px] text-[#00B85E]">App Store</span>
+                <span className="font-mono text-[10px] text-[#00C805]">App Store</span>
               </div>
               <div
                 onClick={() => {
@@ -4864,7 +4864,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                   <TelegramIcon className="size-3.5" />
                   <span>Telegram : Canaux, Groupes & Bot de Vérification</span>
                 </span>
-                <span className="font-mono text-[10px] text-[#43E890]">Telegram App</span>
+                <span className="font-mono text-[10px] text-[#00C805]">Telegram App</span>
               </div>
               <div
                 onClick={() => {
@@ -4888,10 +4888,10 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 className="p-2 rounded-lg hover:bg-white/5 hover:text-white cursor-pointer flex items-center justify-between"
               >
                 <span className="flex items-center gap-2">
-                  <ShoppingBag className="size-3.5 text-[#00B85E]" />
+                  <ShoppingBag className="size-3.5 text-[#00C805]" />
                   <span>Activité</span>
                 </span>
-                <span className="font-mono text-[10px] text-[#00B85E]">
+                <span className="font-mono text-[10px] text-[#00C805]">
                   Entreprises et produits
                 </span>
               </div>
@@ -4905,7 +4905,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                   className="p-2 rounded-lg hover:bg-white/5 hover:text-white cursor-pointer flex items-center justify-between"
                 >
                   <span>Créer un nouveau produit</span>
-                  <span className="font-mono text-[10px] text-[#00B85E]">Studio Mansa</span>
+                  <span className="font-mono text-[10px] text-[#00C805]">Studio Mansa</span>
                 </div>
               )}
             </div>

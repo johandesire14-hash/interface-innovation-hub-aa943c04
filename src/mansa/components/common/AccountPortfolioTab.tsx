@@ -67,7 +67,7 @@ export const AccountPortfolioTab: React.FC<AccountPortfolioTabProps> = ({
     <>
       <div className="space-y-4 text-xs">
         <div className="rounded-xl border border-white/[0.08] bg-gradient-to-br from-[#14161b] to-[#1a1e28] p-5">
-          <div className="mb-3 flex items-center gap-2 text-emerald-400">
+          <div className="mb-3 flex items-center gap-2 text-[#00C805]">
             <Wallet className="size-4" />
             <span className="text-[11px] font-semibold text-zinc-400">
               Solde disponible au retrait
@@ -87,7 +87,7 @@ export const AccountPortfolioTab: React.FC<AccountPortfolioTabProps> = ({
             onClick={() => setIsWithdrawalOpen(true)}
             disabled={balance.availableBalance < minAmount}
             aria-pressed="false"
-            className="flex items-center gap-2 rounded-xl bg-[#00D26A] px-4 py-2 text-xs font-bold text-black transition-colors hover:bg-emerald-400 active:scale-95 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-400 disabled:opacity-100"
+            className="flex items-center gap-2 rounded-xl bg-[#00C805] px-4 py-2 text-xs font-bold text-black transition-colors hover:bg-[#00C805] active:scale-95 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-400 disabled:opacity-100"
           >
             <ArrowUpRight className="size-4" />
             Demander un retrait

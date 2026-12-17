@@ -115,7 +115,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: #00d26a;
+  background: #00C805;
   color: #000000;
   font-size: 0.8rem;
   font-weight: 800;
@@ -474,8 +474,8 @@ button:focus,
 
 /* Public palette. Each public component owns its foreground/background. */
 :root {
-  --wider-green: #00d26a;
-  --wider-green-deep: #007a43;
+  --wider-green: #00C805;
+  --wider-green-deep: #00C805;
   --wider-paper: #efede8;
   --wider-surface: #ffffff;
   --wider-ink: #171717;
@@ -945,16 +945,16 @@ html:not(.dark) .mansa-support-inbox [class*="bg-white/[0.03]"] {
 html:not(.dark) .mansa-support-inbox [class*="bg-blue-500"],
 html:not(.dark) .mansa-support-inbox [class*="bg-blue-500"][class*="text-white"],
 html:not(.dark) .mansa-palette:not(:has(.afhub-home)) .mansa-support-inbox [class*="bg-blue-500"] {
-  background: #00d26a !important;
+  background: #00C805 !important;
   color: #000000 !important;
 }
 
 html:not(.dark) .mansa-support-inbox [class*="text-blue-100"] {
-  color: #075b35 !important;
+  color: #00C805 !important;
 }
 
 html:not(.dark) .mansa-support-inbox [class*="text-blue-400"] {
-  color: #008f46 !important;
+  color: #00C805 !important;
 }
 
 @media (hover: hover) {
@@ -969,11 +969,11 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) .ui-btn-secondary,
 html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-emerald-"],
 html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-blue-"],
 html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-purple-"],
-html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#00D26A"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#00C805"],
 html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#00c805"],
 html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#0055ff"] {
-  background-color: #00d26a !important;
-  border-color: #00a653 !important;
+  background-color: #00C805 !important;
+  border-color: #00C805 !important;
   color: #000000 !important;
   box-shadow: 0 2px 8px rgba(0, 166, 83, 0.24) !important;
 }
@@ -984,11 +984,11 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#0055ff
   html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-emerald-"]:hover,
   html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-blue-"]:hover,
   html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-purple-"]:hover,
-  html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#00D26A"]:hover,
+  html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#00C805"]:hover,
   html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#00c805"]:hover,
   html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-[#0055ff"]:hover {
-    background-color: #00b85c !important;
-    border-color: #008f46 !important;
+    background-color: #00C805 !important;
+    border-color: #00C805 !important;
     color: #000000 !important;
   }
 }
@@ -1127,11 +1127,11 @@ html:not(.dark) .mansa-palette.mansa-light h3 + p {
   .mansa-dashboard .dashboard-panel {
     box-shadow: 0 2px 6px rgba(3, 10, 20, 0.28), 0 12px 28px rgba(3, 10, 20, 0.2) !important;
   }
-  .mansa-dashboard button[class~="bg-[#00D26A]"],
+  .mansa-dashboard button[class~="bg-[#00C805]"],
   .mansa-dashboard button[class*="bg-emerald-"],
   .mansa-dashboard .ui-btn-primary {
-    background-color: #2ab66e !important;
-    border-color: #2ab66e !important;
+    background-color: #00C805 !important;
+    border-color: #00C805 !important;
     color: #06351f !important;
     box-shadow: 0 2px 5px rgba(4, 20, 12, 0.24), 0 7px 16px rgba(4, 20, 12, 0.2) !important;
   }

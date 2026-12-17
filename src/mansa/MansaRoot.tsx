@@ -41,7 +41,7 @@ class RootErrorBoundary extends React.Component<Props, State> {
             </p>
             <button
               onClick={() => window.location.reload()}
-              className="px-5 py-2.5 rounded-xl bg-[#00D26A] text-black font-semibold text-sm hover:opacity-90 transition-opacity"
+              className="px-5 py-2.5 rounded-xl bg-[#00C805] text-black font-semibold text-sm hover:opacity-90 transition-opacity"
             >
               Recharger la page
             </button>

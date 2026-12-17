@@ -252,7 +252,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
       title: "Fichiers & Documents",
       description: "Templates, fichiers téléchargeables et guides immédiatement disponibles.",
       badge: "Fichiers",
-      icon: <FileText className="size-5 text-emerald-400" />,
+      icon: <FileText className="size-5 text-[#00C805]" />,
     };
   };
 
@@ -585,7 +585,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
     return (
       <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md">
         <div className="w-full max-w-[510px] rounded-2xl border border-white/10 bg-[#101012] p-6 text-center text-white shadow-2xl">
-          <CheckCircle2 className="mx-auto mb-4 size-12 text-emerald-400" />
+          <CheckCircle2 className="mx-auto mb-4 size-12 text-[#00C805]" />
           <h2 className="text-xl font-black">
             {isConfirmedPaidCustomerCheckout
               ? "Paiement réussi"
@@ -601,7 +601,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={handleFinalConfirm}
-                className="mt-6 w-full rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-black hover:bg-emerald-400"
+                className="mt-6 w-full rounded-xl bg-[#00C805] px-4 py-3 text-sm font-bold text-black hover:bg-[#00C805]"
               >
                 Continuer
               </button>
@@ -614,7 +614,7 @@ export const OfferCheckoutModal: React.FC<OfferCheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={handleFinalConfirm}
-                className="mt-6 w-full rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-black hover:bg-emerald-400"
+                className="mt-6 w-full rounded-xl bg-[#00C805] px-4 py-3 text-sm font-bold text-black hover:bg-[#00C805]"
               >
                 Accéder à l'entreprise
               </button>

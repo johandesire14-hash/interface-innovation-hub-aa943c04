@@ -426,7 +426,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-12 text-center text-zinc-500">
-                    <Users className="size-10 mx-auto mb-3 opacity-30 text-[#3DDC84]" />
+                    <Users className="size-10 mx-auto mb-3 opacity-30 text-[#00C805]" />
                     <p className="text-sm font-semibold text-white">
                       Aucun client ou membre pour l'instant
                     </p>
@@ -479,7 +479,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
                     <td className="py-3.5 px-3 whitespace-nowrap font-mono text-zinc-300">
                       {c.discordUsername ? (
                         <span className="inline-flex items-center gap-1 text-zinc-300">
-                          <span className="size-1.5 rounded-full bg-[#3DDC84]" />
+                          <span className="size-1.5 rounded-full bg-[#00C805]" />
                           {c.discordUsername}
                         </span>
                       ) : (
@@ -500,7 +500,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
                     {/* Status */}
                     <td className="py-3.5 px-3 whitespace-nowrap">
                       {c.status === "active" && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-[#3DDC84]/10 px-2 py-0.5 text-[10px] font-semibold text-[#3DDC84]">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-[#00C805]/10 px-2 py-0.5 text-[10px] font-semibold text-[#00C805]">
                           <CheckCircle2 className="size-3" />
                           <span>Actif</span>
                         </span>
@@ -740,7 +740,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
                 </section>
               )}
             </div>
-            {copiedField && <div className="mt-3 text-center text-xs text-emerald-300">Copié</div>}
+            {copiedField && <div className="mt-3 text-center text-xs text-[#00C805]">Copié</div>}
           </div>
         )}
       </ModalOverlay>
@@ -905,9 +905,9 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-950/95 px-4 py-3 text-sm font-semibold text-emerald-100 shadow-2xl shadow-black/40 animate-in fade-in slide-in-from-bottom-2"
+          className="fixed bottom-5 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-2 rounded-xl border border-[#00C805]/30 bg-[#00C805]/95 px-4 py-3 text-sm font-semibold text-[#00C805] shadow-2xl shadow-black/40 animate-in fade-in slide-in-from-bottom-2"
         >
-          <CheckCircle2 className="size-5 shrink-0 text-emerald-400" />
+          <CheckCircle2 className="size-5 shrink-0 text-[#00C805]" />
           Message envoyé avec succès.
         </div>
       )}

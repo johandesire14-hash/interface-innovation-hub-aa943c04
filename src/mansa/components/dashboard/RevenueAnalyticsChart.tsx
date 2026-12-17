@@ -635,7 +635,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
 
             {chartType === "breakdown" && (
               <div className="pt-2 border-t border-white/5 space-y-1 text-[10px]">
-                <div className="flex justify-between text-emerald-400">
+                <div className="flex justify-between text-[#00C805]">
                   <span>Accès Discord VIP :</span>
                   <span className="font-mono font-bold">{formatCurrency(currentItem.discordVip, activeCurrency)}</span>
                 </div>
@@ -781,7 +781,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
           <div className="text-base sm:text-xl lg:text-2xl font-extrabold text-white font-mono truncate" title={formatCurrency(metrics.aov, activeCurrency)}>
             <AnimatedNumber value={metrics.aov} currency={activeCurrency} />
           </div>
-          <div className="text-[10px] text-emerald-400 font-mono">
+          <div className="text-[10px] text-[#00C805] font-mono">
             +14% vs mois dernier
           </div>
         </div>
@@ -965,8 +965,8 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                 dataKey="convertedSaas"
                 stackId="1"
                 name="SaaS & Licences"
-                stroke="#238f59"
-                fill="#238f59"
+                stroke="#00C805"
+                fill="#00C805"
                 fillOpacity={0.75}
               />
               <Area
@@ -1149,7 +1149,7 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                 <Globe className="size-4 text-[#36bd78]" />
                 {lang === "fr" ? "Origine des Acheteurs & Revenus" : "Revenue by Country & Buyers"}
               </span>
-              <span className="text-[10px] font-mono text-emerald-400 font-semibold">
+              <span className="text-[10px] font-mono text-[#00C805] font-semibold">
                 {countryBreakdown.length > 0
                   ? `${countryBreakdown.length} ${
                       countryBreakdown.length > 1
@@ -1206,14 +1206,14 @@ export const RevenueAnalyticsChart: React.FC<RevenueAnalyticsChartProps> = ({
                         <span className="font-bold text-white">
                           {formatCurrency(c.amount, activeCurrency)}
                         </span>
-                        <span className="text-[10px] text-emerald-400 font-semibold">
+                        <span className="text-[10px] text-[#00C805] font-semibold">
                           ({c.percent}%)
                         </span>
                       </div>
                     </div>
                     <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-[#36bd78] to-emerald-400 rounded-full transition-all duration-500"
+                        className="h-full bg-gradient-to-r from-[#36bd78] to-[#00C805] rounded-full transition-all duration-500"
                         style={{ width: `${safeWidth}%` }}
                       />
                     </div>

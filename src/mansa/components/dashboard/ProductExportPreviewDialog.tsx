@@ -73,7 +73,7 @@ export function ProductExportPreviewDialog({
               onClick={() => setActiveSheetName(sheet.name)}
               className={`shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
                 activeSheet.name === sheet.name
-                  ? "bg-emerald-500/15 text-emerald-300"
+                  ? "bg-[#00C805]/15 text-[#00C805]"
                   : "text-zinc-400 hover:bg-white/[0.06] hover:text-white"
               }`}
             >
@@ -140,7 +140,7 @@ export function ProductExportPreviewDialog({
             type="button"
             onClick={handleDownload}
             disabled={isDownloading}
-            className="rounded-lg bg-emerald-500 px-4 py-2 text-xs font-bold text-black transition-colors hover:bg-emerald-400 disabled:cursor-wait disabled:opacity-60"
+            className="rounded-lg bg-[#00C805] px-4 py-2 text-xs font-bold text-black transition-colors hover:bg-[#00C805] disabled:cursor-wait disabled:opacity-60"
           >
             {isDownloading ? "Préparation…" : "Télécharger"}
           </button>

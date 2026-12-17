@@ -219,9 +219,9 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           {onOpenProductStudio && (
             <button
               onClick={onOpenProductStudio}
-              className="ui-btn-secondary px-4 py-2.5 text-xs font-bold cursor-pointer flex items-center gap-2 border border-white/15 hover:border-[#00D26A]/50"
+              className="ui-btn-secondary px-4 py-2.5 text-xs font-bold cursor-pointer flex items-center gap-2 border border-white/15 hover:border-[#00C805]/50"
             >
-              <Sliders className="size-4 text-[#00D26A]" />
+              <Sliders className="size-4 text-[#00C805]" />
               <span>Studio Produit</span>
             </button>
           )}
@@ -243,11 +243,11 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
         <div className="p-4 rounded-2xl border border-white/10 bg-[#121316] space-y-1">
           <div className="flex items-center justify-between text-zinc-400 text-xs">
             <span className="font-medium">Total des Projets</span>
-            <Box className="size-4 text-[#00D26A]" />
+            <Box className="size-4 text-[#00C805]" />
           </div>
           <div className="text-2xl font-black text-white font-mono">{totalProjects}</div>
           <div className="text-[11px] text-zinc-500 font-medium">
-            <span className="text-[#00D26A] font-bold">{activeProjectsCount} actifs</span> en production
+            <span className="text-[#00C805] font-bold">{activeProjectsCount} actifs</span> en production
           </div>
         </div>
 
@@ -255,12 +255,12 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
         <div className="p-4 rounded-2xl border border-white/10 bg-[#121316] space-y-1">
           <div className="flex items-center justify-between text-zinc-400 text-xs">
             <span className="font-medium">MRR Estimé</span>
-            <TrendingUp className="size-4 text-[#00D26A]" />
+            <TrendingUp className="size-4 text-[#00C805]" />
           </div>
           <div className="text-2xl font-black text-white font-mono">
             <AnimatedNumber value={totalEstimatedMRR} currency={activeCurrency} compact />
           </div>
-          <div className="text-[11px] text-[#00D26A] font-medium">
+          <div className="text-[11px] text-[#00C805] font-medium">
             +18.4% ce mois
           </div>
         </div>
@@ -308,7 +308,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                 ? "Rechercher par nom, thématique, audience..."
                 : "Search by name, category, audience..."
             }
-            className="w-full rounded-xl border border-white/10 bg-[#16181f] pl-10 pr-4 py-2 text-xs text-white placeholder-zinc-500 focus:border-[#00D26A] outline-none"
+            className="w-full rounded-xl border border-white/10 bg-[#16181f] pl-10 pr-4 py-2 text-xs text-white placeholder-zinc-500 focus:border-[#00C805] outline-none"
           />
         </div>
 
@@ -319,7 +319,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="rounded-xl border border-white/10 bg-[#16181f] px-3 py-2 text-xs text-zinc-300 outline-none focus:border-[#00D26A] cursor-pointer"
+            className="rounded-xl border border-white/10 bg-[#16181f] px-3 py-2 text-xs text-zinc-300 outline-none focus:border-[#00C805] cursor-pointer"
           >
             <option value="all">Toutes les catégories</option>
             <option value="community">Communautés VIP</option>
@@ -333,7 +333,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="rounded-xl border border-white/10 bg-[#16181f] px-3 py-2 text-xs text-zinc-300 outline-none focus:border-[#00D26A] cursor-pointer"
+            className="rounded-xl border border-white/10 bg-[#16181f] px-3 py-2 text-xs text-zinc-300 outline-none focus:border-[#00C805] cursor-pointer"
           >
             <option value="all">Tous les statuts</option>
             <option value="active">Actifs (En ligne)</option>
@@ -418,7 +418,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                   </div>
 
                   {/* Project Name & Tagline */}
-                  <h3 className="text-base font-bold text-white group-hover:text-[#00D26A] transition-colors line-clamp-1">
+                  <h3 className="text-base font-bold text-white group-hover:text-[#00C805] transition-colors line-clamp-1">
                     {proj.name}
                   </h3>
                   <p className="text-xs text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed font-light">
@@ -438,7 +438,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                     </div>
                     <div>
                       <div className="text-[10px] text-zinc-500 font-mono uppercase">MRR / Revenu</div>
-                      <div className="text-sm font-black text-[#00D26A] font-mono">{mrrFormatted}</div>
+                      <div className="text-sm font-black text-[#00C805] font-mono">{mrrFormatted}</div>
                     </div>
                   </div>
 
@@ -470,8 +470,8 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                   >
                     {isCopied ? (
                       <>
-                        <Check className="size-3.5 text-[#00D26A]" />
-                        <span className="text-[#00D26A] font-semibold text-[11px]">Copié !</span>
+                        <Check className="size-3.5 text-[#00C805]" />
+                        <span className="text-[#00C805] font-semibold text-[11px]">Copié !</span>
                       </>
                     ) : (
                       <>
@@ -497,7 +497,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                       {proj.status === "active" ? (
                         <PauseCircle className="size-4 text-amber-400" />
                       ) : (
-                        <PlayCircle className="size-4 text-[#00D26A]" />
+                        <PlayCircle className="size-4 text-[#00C805]" />
                       )}
                     </button>
 
@@ -555,14 +555,14 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                       {formatCurrency(proj.pricingAmount, activeCurrency)}
                     </td>
                     <td className="p-4 font-mono">{proj.membersCount}</td>
-                    <td className="p-4 font-mono font-bold text-[#00D26A]">
+                    <td className="p-4 font-mono font-bold text-[#00C805]">
                       {formatCurrency(proj.estimatedMonthlyRevenue, activeCurrency)}
                     </td>
                     <td className="p-4">
                       <span
                         className={`inline-flex items-center gap-1 text-xs font-semibold ${
                           proj.status === "active"
-                            ? "text-[#00D26A]"
+                            ? "text-[#00C805]"
                             : proj.status === "paused"
                             ? "text-amber-400"
                             : "text-zinc-400"
@@ -606,7 +606,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           <div className="w-full rounded-3xl border border-white/10 bg-[#121316] p-6 sm:p-8 shadow-2xl space-y-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
-                <span className="text-[10px] font-mono uppercase text-[#00D26A] font-bold">Édition Rapide</span>
+                <span className="text-[10px] font-mono uppercase text-[#00C805] font-bold">Édition Rapide</span>
                 <h3 className="text-lg font-bold text-white">{editingProject.name}</h3>
               </div>
               <button
@@ -624,7 +624,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                   type="text"
                   value={quickEditForm.name || ""}
                   onChange={(e) => setQuickEditForm({ ...quickEditForm, name: e.target.value })}
-                  className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3.5 py-2 text-xs text-white outline-none focus:border-[#00D26A]"
+                  className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3.5 py-2 text-xs text-white outline-none focus:border-[#00C805]"
                   required
                 />
               </div>
@@ -635,7 +635,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                   value={quickEditForm.tagline || ""}
                   onChange={(e) => setQuickEditForm({ ...quickEditForm, tagline: e.target.value })}
                   rows={2}
-                  className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3.5 py-2 text-xs text-white outline-none focus:border-[#00D26A]"
+                  className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3.5 py-2 text-xs text-white outline-none focus:border-[#00C805]"
                 />
               </div>
 
@@ -648,7 +648,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                     onChange={(e) =>
                       setQuickEditForm({ ...quickEditForm, pricingAmount: Number(e.target.value) })
                     }
-                    className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3.5 py-2 text-xs text-white outline-none focus:border-[#00D26A]"
+                    className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3.5 py-2 text-xs text-white outline-none focus:border-[#00C805]"
                   />
                 </div>
 
@@ -662,7 +662,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                         status: e.target.value as "active" | "draft" | "paused",
                       })
                     }
-                    className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3 py-2 text-xs text-white outline-none focus:border-[#00D26A] cursor-pointer"
+                    className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3 py-2 text-xs text-white outline-none focus:border-[#00C805] cursor-pointer"
                   >
                     <option value="active">Actif</option>
                     <option value="draft">Brouillon</option>
@@ -700,7 +700,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
         <div className="w-full rounded-3xl border border-white/10 bg-[#121316] p-6 sm:p-8 shadow-2xl space-y-6">
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
             <div>
-              <span className="text-[10px] font-mono uppercase text-[#00D26A] font-bold">Nouveau Projet</span>
+              <span className="text-[10px] font-mono uppercase text-[#00C805] font-bold">Nouveau Projet</span>
               <h3 className="text-lg font-bold text-white">Créer une offre ou communauté</h3>
             </div>
             <button
@@ -719,7 +719,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                 value={newProjectForm.name || ""}
                 onChange={(e) => setNewProjectForm({ ...newProjectForm, name: e.target.value })}
                 placeholder="ex. Club Privé Passion Design"
-                className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3.5 py-2 text-xs text-white outline-none focus:border-[#00D26A]"
+                className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3.5 py-2 text-xs text-white outline-none focus:border-[#00C805]"
                 required
               />
             </div>
@@ -731,7 +731,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                 onChange={(e) => setNewProjectForm({ ...newProjectForm, tagline: e.target.value })}
                 rows={2}
                 placeholder="Ce que vos membres vont recevoir..."
-                className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3.5 py-2 text-xs text-white outline-none focus:border-[#00D26A]"
+                className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3.5 py-2 text-xs text-white outline-none focus:border-[#00C805]"
               />
             </div>
 
@@ -741,7 +741,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                 <select
                   value={newProjectForm.category || "community"}
                   onChange={(e) => setNewProjectForm({ ...newProjectForm, category: e.target.value })}
-                  className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3 py-2 text-xs text-white outline-none focus:border-[#00D26A] cursor-pointer"
+                  className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3 py-2 text-xs text-white outline-none focus:border-[#00C805] cursor-pointer"
                 >
                   <option value="community">Communauté VIP</option>
                   <option value="software">Logiciel & SaaS</option>
@@ -760,7 +760,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                     setNewProjectForm({ ...newProjectForm, pricingAmount: Number(e.target.value) })
                   }
                   placeholder="29"
-                  className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3.5 py-2 text-xs text-white outline-none focus:border-[#00D26A]"
+                  className="w-full rounded-xl border border-white/10 bg-[#181a20] px-3.5 py-2 text-xs text-white outline-none focus:border-[#00C805]"
                 />
               </div>
             </div>

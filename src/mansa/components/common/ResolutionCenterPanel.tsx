@@ -346,7 +346,7 @@ export const ResolutionCenterPanel: React.FC<Props> = ({
         {feedback && (
           <p
             role="status"
-            className={`text-[11px] ${feedback.includes("uniquement") ? "text-amber-300" : "text-emerald-300"}`}
+            className={`text-[11px] ${feedback.includes("uniquement") ? "text-amber-300" : "text-[#00C805]"}`}
           >
             {feedback}
           </p>

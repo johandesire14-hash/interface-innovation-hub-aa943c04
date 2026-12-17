@@ -130,7 +130,7 @@ export const ManageMembershipModal: React.FC<ManageMembershipModalProps> = ({
 
         {/* Feedback message banner */}
         {feedbackNotice && (
-          <div className="px-6 py-3 bg-emerald-500/10 border-b border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2">
+          <div className="px-6 py-3 bg-[#00C805]/10 border-b border-[#00C805]/20 text-[#00C805] text-xs flex items-center gap-2">
             <CheckCircle2 className="size-4 shrink-0" />
             <span>{feedbackNotice}</span>
           </div>
@@ -161,7 +161,7 @@ export const ManageMembershipModal: React.FC<ManageMembershipModalProps> = ({
                       {subscription.priceDisplay || "Tarif mensuel"}
                     </p>
                   </div>
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 text-[11px] font-bold font-mono">
+                  <span className="px-2 py-0.5 rounded-md bg-[#00C805]/10 text-[#00C805] text-[11px] font-bold font-mono">
                     Statut : Actif
                   </span>
                 </div>
@@ -202,7 +202,7 @@ export const ManageMembershipModal: React.FC<ManageMembershipModalProps> = ({
                   <button
                     type="button"
                     onClick={() => { onClose(); onRenew(); }}
-                    className="w-full rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-black transition-colors hover:bg-emerald-400"
+                    className="w-full rounded-xl bg-[#00C805] px-4 py-2.5 text-xs font-bold text-black transition-colors hover:bg-[#00C805]"
                   >
                     Renouveler
                   </button>
@@ -248,7 +248,7 @@ export const ManageMembershipModal: React.FC<ManageMembershipModalProps> = ({
                 <div key={payment.id} className="flex items-center justify-between gap-3 rounded-lg bg-white/[0.03] px-3 py-2 text-xs">
                   <span className="text-zinc-300">{new Date(payment.createdAt).toLocaleDateString("fr-FR")}</span>
                   <span className="font-medium text-white">{payment.amount.toLocaleString("fr-FR")} {payment.currency}</span>
-                  <span className={payment.status === "success" ? "text-emerald-300" : payment.status === "failed" ? "text-rose-300" : "text-amber-300"}>
+                  <span className={payment.status === "success" ? "text-[#00C805]" : payment.status === "failed" ? "text-rose-300" : "text-amber-300"}>
                     {payment.status === "success" ? "Confirmé" : payment.status === "failed" ? "Échoué" : "En attente"}
                   </span>
                 </div>

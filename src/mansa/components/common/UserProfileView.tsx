@@ -93,7 +93,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
       </div>
       {loading ? (
         <div className="flex flex-1 items-center justify-center gap-2 text-xs text-zinc-400">
-          <Loader2 className="size-4 animate-spin text-emerald-400" /> Chargement du profil…
+          <Loader2 className="size-4 animate-spin text-[#00C805]" /> Chargement du profil…
         </div>
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
@@ -103,7 +103,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 <ProfileImage src={profile?.photoURL} alt={displayName} className="size-16 shrink-0 rounded-full object-cover" />
                 <div className="min-w-0">
                   <h1 className="truncate text-xl font-bold text-white">{displayName}</h1>
-                  <p className="truncate text-sm text-emerald-300">Nom d’utilisateur : {handle}</p>
+                  <p className="truncate text-sm text-[#00C805]">Nom d’utilisateur : {handle}</p>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-300">
                     {profile?.bio || "Aucune bio renseignée."}
                   </p>
@@ -114,7 +114,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             <div className="grid grid-cols-2 gap-3">
               {canShowEarned && (
                 <div className="rounded-2xl border border-white/10 bg-[#181a1f] p-4">
-                  <DollarSign className="mb-2 size-5 text-emerald-400" />
+                  <DollarSign className="mb-2 size-5 text-[#00C805]" />
                   <p className="text-xs text-zinc-500">Total gagné</p>
                   <p className="mt-1 text-base font-bold text-white">
                     <AnimatedNumber value={totalEarned} suffix={` ${profile?.currency || "XOF"}`} />
@@ -123,7 +123,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               )}
               {canShowLocation && (
                 <div className="rounded-2xl border border-white/10 bg-[#181a1f] p-4">
-                  <MapPin className="mb-2 size-5 text-emerald-400" />
+                  <MapPin className="mb-2 size-5 text-[#00C805]" />
                   <p className="text-xs text-zinc-500">Emplacement</p>
                   <p className="mt-1 text-base font-bold text-white">{profile?.country || "Non renseigné"}</p>
                 </div>

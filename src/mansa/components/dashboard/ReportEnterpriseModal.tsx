@@ -106,7 +106,7 @@ export const ReportEnterpriseModal: React.FC<ReportEnterpriseModalProps> = ({
         {/* Content */}
         {isSubmitted ? (
           <div className="p-8 text-center space-y-4 animate-in zoom-in-95 duration-200">
-            <div className="size-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">
+            <div className="size-12 rounded-full bg-[#00C805]/20 text-[#00C805] mx-auto flex items-center justify-center">
               <CheckCircle2 className="size-7" />
             </div>
             <div className="space-y-1.5">

@@ -382,7 +382,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
                 <ArrowLeft className="size-4" />
               </button>
             )}
-            <ArrowUpRight className="size-5 text-emerald-400" />
+            <ArrowUpRight className="size-5 text-[#00C805]" />
             <h3 className="text-base font-bold text-white">Demande de retrait</h3>
           </div>
           <button
@@ -397,10 +397,10 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
 
         {success ? (
           <div className="space-y-3 py-5 text-center">
-            <CheckCircle2 className="mx-auto size-12 text-emerald-400" />
+            <CheckCircle2 className="mx-auto size-12 text-[#00C805]" />
             <h4 className="text-base font-bold text-white">Demande de retrait transmise !</h4>
             <p className="text-xs text-zinc-300">
-              <strong className="font-mono text-emerald-400">
+              <strong className="font-mono text-[#00C805]">
                 {formatCurrency(success.amount, success.currency as CurrencyCode)}
               </strong>{" "}
               ont été transmis vers votre compte {success.payoutMethodLabel}.
@@ -414,7 +414,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
                 if (onSuccessContinue) onSuccessContinue();
                 else closeDialog();
               }}
-              className="w-full rounded-xl bg-emerald-500 py-2.5 text-xs font-bold text-black hover:bg-emerald-400"
+              className="w-full rounded-xl bg-[#00C805] py-2.5 text-xs font-bold text-black hover:bg-[#00C805]"
             >
               {successActionLabel}
             </button>
@@ -435,7 +435,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
                   setSelectedMethodId("");
                   setError(null);
                 }}
-                className="w-full rounded-xl border border-white/10 bg-[#16181f] px-4 py-2.5 text-sm text-white outline-none focus:border-emerald-500"
+                className="w-full rounded-xl border border-white/10 bg-[#16181f] px-4 py-2.5 text-sm text-white outline-none focus:border-[#00C805]"
               >
                 {countryOptions.map((item) => (
                   <option key={item.dialCode} value={item.countryName}>
@@ -455,7 +455,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
                 role="switch"
                 aria-checked={includeDefaultWithdrawalMethods}
                 onClick={() => setIncludeDefaultWithdrawalMethods((value) => !value)}
-                className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${includeDefaultWithdrawalMethods ? "bg-emerald-500" : "bg-zinc-600"}`}
+                className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${includeDefaultWithdrawalMethods ? "bg-[#00C805]" : "bg-zinc-600"}`}
               >
                 <span
                   className={`absolute top-1 size-5 rounded-full bg-white transition-transform ${includeDefaultWithdrawalMethods ? "translate-x-6" : "translate-x-1"}`}
@@ -469,7 +469,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
                     key={id}
                     type="button"
                     onClick={() => setCategory(id)}
-                    className={`border-b-2 px-1 pb-3 text-xs font-semibold ${category === id ? "border-emerald-500 text-white" : "border-transparent text-zinc-500 hover:text-zinc-200"}`}
+                    className={`border-b-2 px-1 pb-3 text-xs font-semibold ${category === id ? "border-[#00C805] text-white" : "border-transparent text-zinc-500 hover:text-zinc-200"}`}
                   >
                     {label}
                   </button>
@@ -485,7 +485,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
                     key={method.id}
                     type="button"
                     onClick={() => chooseMethod(method)}
-                    className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${index > 0 ? "border-t border-white/[0.08]" : ""} ${selected ? "bg-emerald-500/10" : "hover:bg-white/[0.04]"}`}
+                    className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${index > 0 ? "border-t border-white/[0.08]" : ""} ${selected ? "bg-[#00C805]/10" : "hover:bg-white/[0.04]"}`}
                   >
                     {!WITHDRAWAL_OPERATOR_IDS[method.id] && (
                       <Lock className="size-5 shrink-0 text-zinc-600" />
@@ -507,7 +507,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
                       {method.name}
                     </span>
                     <span
-                      className={`shrink-0 text-xs font-semibold ${selected ? "text-emerald-300" : configured ? "text-white" : "text-zinc-500"}`}
+                      className={`shrink-0 text-xs font-semibold ${selected ? "text-[#00C805]" : configured ? "text-white" : "text-zinc-500"}`}
                     >
                       {selected
                         ? "Sélectionné"
@@ -563,7 +563,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
                   type="button"
                   disabled={!selectedMethodId}
                   onClick={() => setStep("form")}
-                  className="rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-semibold text-black hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-xl bg-[#00C805] px-3 py-2.5 text-xs font-semibold text-black hover:bg-[#00C805] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Continuer
                 </button>
@@ -618,7 +618,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
             )}
             <button
               type="submit"
-              className="w-full rounded-xl bg-emerald-500 py-2.5 text-xs font-bold text-black hover:bg-emerald-400"
+              className="w-full rounded-xl bg-[#00C805] py-2.5 text-xs font-bold text-black hover:bg-[#00C805]"
             >
               Enregistrer et continuer
             </button>
@@ -649,7 +649,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
                   max={balance.availableBalance}
                   value={amount}
                   onChange={(event) => setAmount(event.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-[#16181f] py-2.5 pl-4 pr-16 font-mono text-sm text-white outline-none focus:border-emerald-500"
+                  className="w-full rounded-xl border border-white/10 bg-[#16181f] py-2.5 pl-4 pr-16 font-mono text-sm text-white outline-none focus:border-[#00C805]"
                   placeholder="50000"
                   required
                 />
@@ -665,7 +665,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
                   aria-label="Pays et indicatif téléphonique"
                   value={country}
                   onChange={(event) => setCountry(event.target.value)}
-                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#16181f] px-4 py-2.5 text-sm text-white outline-none focus:border-emerald-500"
+                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#16181f] px-4 py-2.5 text-sm text-white outline-none focus:border-[#00C805]"
                 >
                   {directCountryOptions.map((item) => (
                     <option key={item.dialCode} value={item.countryName}>
@@ -681,7 +681,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
                   aria-label="Pays du compte de retrait"
                   value={country}
                   onChange={(event) => setCountry(event.target.value)}
-                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#16181f] px-4 py-2.5 text-sm text-white outline-none focus:border-emerald-500"
+                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#16181f] px-4 py-2.5 text-sm text-white outline-none focus:border-[#00C805]"
                 >
                   {countryOptions.map((item) => (
                     <option key={item.dialCode} value={item.countryName}>
@@ -696,7 +696,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
               <input
                 value={destination}
                 onChange={(event) => setDestination(event.target.value)}
-                className="mt-1 w-full rounded-xl border border-white/10 bg-[#16181f] px-4 py-2.5 font-mono text-sm text-white outline-none focus:border-emerald-500"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-[#16181f] px-4 py-2.5 font-mono text-sm text-white outline-none focus:border-[#00C805]"
                 placeholder={
                   isDirectMobileMoney
                     ? "Numéro sans indicatif"
@@ -714,7 +714,7 @@ export const WithdrawalRequestModal: React.FC<WithdrawalRequestModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting || balance.availableBalance < minAmount}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-xs font-bold text-black transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#00C805] py-2.5 text-xs font-bold text-black transition-colors hover:bg-[#00C805] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isSubmitting ? (
                 <Loader2 className="size-4 animate-spin" />

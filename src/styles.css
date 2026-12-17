@@ -156,8 +156,8 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) h3 + p {
   --sidebar-ring: oklch(0.74 0.24 142);
   --info: var(--color-blue-100);
   --info-foreground: var(--color-blue-900);
-  --success: var(--color-emerald-100);
-  --success-foreground: var(--color-emerald-900);
+  --success: var(--ui-action-primary);
+  --success-foreground: var(--ui-action-primary);
   --warning: var(--color-amber-100);
   --warning-foreground: var(--color-amber-900);
 }
@@ -201,8 +201,8 @@ html:not(.dark) .mansa-palette:not(:has(.afhub-home)) h3 + p {
   --sidebar-ring: oklch(0.74 0.24 142);
   --info: var(--color-blue-100);
   --info-foreground: var(--color-blue-800);
-  --success: var(--color-emerald-100);
-  --success-foreground: var(--color-emerald-800);
+  --success: var(--ui-action-primary);
+  --success-foreground: var(--ui-action-primary);
   --warning: var(--color-amber-100);
   --warning-foreground: var(--color-amber-800);
 }

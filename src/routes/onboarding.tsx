@@ -106,10 +106,10 @@ function OnboardingRoute() {
       <main className="flex-1 flex items-center justify-center px-4 sm:px-6 pt-10 pb-44">
         <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#15181b] p-6 sm:p-8 shadow-2xl">
           <div className="mb-6 flex gap-2" aria-hidden="true">
-            <div className="h-1.5 flex-1 rounded-full bg-[#3ddc84]" />
+            <div className="h-1.5 flex-1 rounded-full bg-[#00C805]" />
             <div
               className={`h-1.5 flex-1 rounded-full transition-colors ${
-                step === 2 ? "bg-[#3ddc84]" : "bg-white/10"
+                step === 2 ? "bg-[#00C805]" : "bg-white/10"
               }`}
             />
           </div>
@@ -131,7 +131,7 @@ function OnboardingRoute() {
                       key={option.id}
                       className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 cursor-pointer transition-colors ${
                         checked
-                          ? "border-[#3ddc84] bg-[#3ddc84]/10 text-[#f2f4f5]"
+                          ? "border-[#00C805] bg-[#00C805]/10 text-[#f2f4f5]"
                           : "border-white/10 bg-[#0d0f10]/60 text-[#d7dce0] hover:border-white/25"
                       }`}
                     >
@@ -145,7 +145,7 @@ function OnboardingRoute() {
                       <span
                         className={`flex size-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                           checked
-                            ? "border-[#3ddc84] bg-[#3ddc84] text-[#0d0f10]"
+                            ? "border-[#00C805] bg-[#00C805] text-[#0d0f10]"
                             : "border-white/25 bg-transparent"
                         }`}
                       >
@@ -165,7 +165,7 @@ function OnboardingRoute() {
               <button
                 type="button"
                 onClick={handleStepOneContinue}
-                className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#3ddc84] px-5 py-3 text-sm font-semibold text-[#0d0f10] hover:bg-[#34c876] transition-colors"
+                className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#00C805] px-5 py-3 text-sm font-semibold text-[#0d0f10] hover:bg-[#34c876] transition-colors"
               >
                 <span>Continuer</span>
                 <ArrowRight className="size-4" />
@@ -194,7 +194,7 @@ function OnboardingRoute() {
                     setCompanyName(e.target.value);
                   }}
                   placeholder="Ex. Studio Mansa"
-                  className="w-full rounded-xl border border-white/15 bg-[#0d0f10] px-4 py-3.5 text-base text-[#f2f4f5] placeholder:text-[#6f7880] focus:border-[#3ddc84] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#0d0f10] px-4 py-3.5 text-base text-[#f2f4f5] placeholder:text-[#6f7880] focus:border-[#00C805] focus:outline-none"
                 />
               </div>
 
@@ -206,7 +206,7 @@ function OnboardingRoute() {
 
               <button
                 type="submit"
-                className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#3ddc84] px-5 py-3 text-sm font-semibold text-[#0d0f10] hover:bg-[#34c876] transition-colors"
+                className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#00C805] px-5 py-3 text-sm font-semibold text-[#0d0f10] hover:bg-[#34c876] transition-colors"
               >
                 <span>Continuer vers la connexion</span>
                 <ArrowRight className="size-4" />

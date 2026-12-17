@@ -134,7 +134,7 @@ export function saveCompany(
       : "EN");
 
   const gradients = [
-    "from-emerald-600 via-teal-700 to-black",
+    "from-[#00C805] via-teal-700 to-black",
     "from-blue-600 via-indigo-800 to-black",
     "from-purple-600 via-pink-800 to-black",
     "from-amber-600 via-orange-800 to-black",

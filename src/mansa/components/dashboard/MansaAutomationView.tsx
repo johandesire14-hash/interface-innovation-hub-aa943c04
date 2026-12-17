@@ -313,7 +313,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 mt-6 border-t border-white/10">
           <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/5 space-y-1">
             <span className="text-[11px] font-mono text-zinc-400 flex items-center gap-1.5">
-              <Users className="size-3 text-emerald-400" />
+              <Users className="size-3 text-[#00C805]" />
               Abonnés Actifs
             </span>
             <div className="text-xl font-bold text-white font-mono">{activeSubsCount}</div>
@@ -346,7 +346,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
               <ShieldCheck className="size-3 text-[#0055ff]" />
               Sécurité HMAC
             </span>
-            <div className="text-sm font-bold text-emerald-400 font-mono flex items-center gap-1">
+            <div className="text-sm font-bold text-[#00C805] font-mono flex items-center gap-1">
               <Check className="size-3.5" /> SHA-256 Vérifié
             </div>
             <div className="text-[10px] text-zinc-500 font-mono truncate">Anti-spoofing KPAY</div>
@@ -359,7 +359,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
         <div
           className={`p-3.5 rounded-xl border flex items-center justify-between text-xs transition-all ${
             feedback.type === "success"
-              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+              ? "bg-[#00C805]/10 border-[#00C805]/30 text-[#00C805]"
               : "bg-red-500/10 border-red-500/30 text-red-300"
           }`}
         >
@@ -427,7 +427,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
           onClick={() => setActiveTab("code")}
           className={`px-3.5 py-2 rounded-xl flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
             activeTab === "code"
-              ? "bg-emerald-600 text-white"
+              ? "bg-[#00C805] text-white"
               : "text-zinc-400 hover:bg-white/5 hover:text-white"
           }`}
         >
@@ -581,7 +581,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
                     setSimStatus("active");
                     handleSimulateWebhook("active");
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold hover:bg-emerald-500/20 cursor-pointer flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg bg-[#00C805]/10 border border-[#00C805]/30 text-[#00C805] text-xs font-semibold hover:bg-[#00C805]/20 cursor-pointer flex items-center gap-1.5"
                 >
                   <CheckCircle2 className="size-3.5" />
                   <span>1. Paiement Reçu (Active)</span>
@@ -630,7 +630,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
                   <Code2 className="size-3.5 text-[#0055ff]" />
                   Payload JSON Envoyé
                 </span>
-                <span className="text-[10px] font-mono text-emerald-400">Header: x-kpay-signature</span>
+                <span className="text-[10px] font-mono text-[#00C805]">Header: x-kpay-signature</span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#0a0b0e] border border-white/5 font-mono text-[11px] text-zinc-300 overflow-x-auto">
@@ -656,14 +656,14 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
             {simResult && (
               <div className="rounded-2xl border border-white/10 bg-[#121316] p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-emerald-400 flex items-center gap-1.5">
+                  <span className="text-xs font-mono font-bold text-[#00C805] flex items-center gap-1.5">
                     <CheckCircle2 className="size-3.5" />
                     Résultat du test
                   </span>
                 </div>
 
                 <div className="p-3 rounded-xl bg-[#0a0b0e] border border-white/5 font-mono text-[11px] text-zinc-300 space-y-2">
-                  <p className="text-emerald-400 font-semibold">{simResult.message}</p>
+                  <p className="text-[#00C805] font-semibold">{simResult.message}</p>
                   {simResult.invite_link && (
                     <div className="pt-2 border-t border-white/10 space-y-1">
                       <span className="text-[10px] text-zinc-400 block">Lien d'invitation Telegram à usage unique :</span>
@@ -673,7 +673,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
                           onClick={() => copyToClipboard(simResult.invite_link, "sim_link")}
                           className="p-1 hover:text-white text-zinc-400 cursor-pointer"
                         >
-                          {copiedKey === "sim_link" ? <Check className="size-3 text-emerald-400" /> : <Copy className="size-3" />}
+                          {copiedKey === "sim_link" ? <Check className="size-3 text-[#00C805]" /> : <Copy className="size-3" />}
                         </button>
                       </div>
                     </div>
@@ -767,7 +767,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
                       </td>
 
                       <td className="py-3.5 px-4 font-mono">
-                        <span className={isExp ? "text-red-400 font-semibold" : "text-emerald-400"}>
+                        <span className={isExp ? "text-red-400 font-semibold" : "text-[#00C805]"}>
                           {new Date(sub.expiresAt).toLocaleDateString("fr-FR", {
                             day: "2-digit",
                             month: "short",
@@ -780,11 +780,11 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
                         <span
                           className={`inline-flex items-center gap-1 text-xs font-mono font-medium ${
                             sub.status === "active"
-                              ? "text-emerald-400"
+                              ? "text-[#00C805]"
                               : "text-red-400"
                           }`}
                         >
-                          <span className={`size-1.5 rounded-full ${sub.status === "active" ? "bg-emerald-400" : "bg-red-400"}`} />
+                          <span className={`size-1.5 rounded-full ${sub.status === "active" ? "bg-[#00C805]" : "bg-red-400"}`} />
                           {sub.status}
                         </span>
                       </td>
@@ -806,7 +806,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
                               onClick={async () => {
                                 await handleSimulateWebhook("active");
                               }}
-                              className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 text-[11px] font-semibold cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-[#00C805]/10 border border-[#00C805]/30 text-[#00C805] hover:bg-[#00C805]/20 text-[11px] font-semibold cursor-pointer"
                               title="Réactiver l'accès"
                             >
                               Réactiver
@@ -995,7 +995,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
                     <span
                       className={`p-1.5 rounded-lg shrink-0 ${
                         log.result === "success"
-                          ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                          ? "bg-[#00C805]/10 text-[#00C805] border border-[#00C805]/20"
                           : "bg-red-500/10 text-red-400 border border-red-500/20"
                       }`}
                     >
@@ -1021,7 +1021,7 @@ export const MansaAutomationView: React.FC<{ lang: "fr" | "en" }> = ({ lang }) =
                     <span
                       className={`text-[10px] px-2 py-0.5 rounded ${
                         log.signatureVerified
-                          ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                          ? "bg-[#00C805]/10 text-[#00C805] border border-[#00C805]/30"
                           : "bg-amber-500/10 text-amber-400 border border-amber-500/30"
                       }`}
                     >

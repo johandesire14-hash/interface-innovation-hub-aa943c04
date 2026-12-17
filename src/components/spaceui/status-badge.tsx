@@ -66,11 +66,11 @@ export function Badge({
 export const statusIndicatorVariants = cva("rounded-md", {
   variants: {
     status: {
-      online: "bg-green-500",
+      online: "bg-[#00C805]",
       offline: "bg-gray-400",
       busy: "bg-red-500",
       away: "bg-yellow-500",
-      available: "bg-green-500",
+      available: "bg-[#00C805]",
       error: "bg-red-600",
       warning: "bg-orange-500",
       info: "bg-blue-500",
@@ -130,7 +130,7 @@ export function StatusBadge({
             "absolute inline-flex h-full w-full rounded-full opacity-75",
             animated && "animate-ping animation-duration-[2.25s]",
             {
-              "bg-green-300": status === "online" || status === "available",
+              "bg-[#00C805]": status === "online" || status === "available",
               "bg-purple-300": status === "info",
               "bg-red-300": status === "busy" || status === "error",
               "bg-gray-300": status === "offline",

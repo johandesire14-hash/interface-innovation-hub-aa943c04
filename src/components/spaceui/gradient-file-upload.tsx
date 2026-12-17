@@ -643,7 +643,7 @@ function ProgressBar({
           className={cn(
             "h-full rounded-full transition-colors duration-300",
             state === "success"
-              ? "bg-emerald-500"
+              ? "bg-[#00C805]"
               : state === "error"
                 ? "bg-destructive"
                 : "bg-primary",
@@ -810,7 +810,7 @@ export function GradientFileUpload({
           className={cn(
             "pointer-events-none absolute inset-y-0 left-0 z-0",
             upload.resultState === "success"
-              ? "bg-emerald-500"
+              ? "bg-[#00C805]"
               : upload.resultState === "error"
                 ? "bg-destructive"
                 : "bg-primary",

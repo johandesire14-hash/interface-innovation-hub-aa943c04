@@ -110,7 +110,7 @@ export const WebsitesView: React.FC<WebsitesViewProps> = ({ lang = "fr" }) => {
                   className="text-xs text-zinc-400 hover:text-white flex items-center gap-1 cursor-pointer"
                 >
                   {copiedUrl === enterpriseUrl ? (
-                    <span className="text-emerald-400">Copié !</span>
+                    <span className="text-[#00C805]">Copié !</span>
                   ) : (
                     <>
                       <Copy className="size-3" />
@@ -153,7 +153,7 @@ export const WebsitesView: React.FC<WebsitesViewProps> = ({ lang = "fr" }) => {
                 <Smartphone className="size-4 text-[#0055ff]" />
                 <span>Page Link-in-Bio</span>
               </span>
-              <span className="text-[10px] font-mono text-emerald-400">Actif</span>
+              <span className="text-[10px] font-mono text-[#00C805]">Actif</span>
             </div>
             <p className="text-[11px] text-zinc-400">
               Page mobile optimisée pour Instagram, TikTok et Twitter/X avec tous vos liens en 1 clic.
@@ -192,10 +192,10 @@ export const WebsitesView: React.FC<WebsitesViewProps> = ({ lang = "fr" }) => {
           <div className="rounded-xl border border-white/[0.06] bg-[#121316] p-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <Layers className="size-4 text-emerald-400" />
+                <Layers className="size-4 text-[#00C805]" />
                 <span>Bouton & Widget Intégré</span>
               </span>
-              <span className="text-[10px] font-mono text-emerald-400">HTML / React</span>
+              <span className="text-[10px] font-mono text-[#00C805]">HTML / React</span>
             </div>
             <p className="text-[11px] text-zinc-400">
               Intégrez le tunnel de paiement directement sur votre site web existant (WordPress, Webflow, React).
@@ -267,7 +267,7 @@ export const WebsitesView: React.FC<WebsitesViewProps> = ({ lang = "fr" }) => {
                 </div>
 
                 <div className="flex items-center gap-3 text-xs">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#00C805]">
                     <ShieldCheck className="size-3.5" />
                     <span>SSL Actif & Connecté</span>
                   </span>

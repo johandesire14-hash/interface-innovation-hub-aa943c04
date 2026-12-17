@@ -249,16 +249,16 @@ export const AudioPreview30sPlayer: React.FC<AudioPreview30sPlayerProps> = ({
   // ===========================================================================
   if (variant === "minimal") {
     return (
-      <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#181a24] border border-[#00D26A]/30 text-xs font-mono text-white ${className}`}>
+      <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#181a24] border border-[#00C805]/30 text-xs font-mono text-white ${className}`}>
         <button
           type="button"
           onClick={isPlaying ? handlePause : handlePlay}
-          className="size-6 rounded-full bg-[#00D26A] text-black flex items-center justify-center cursor-pointer hover:bg-emerald-400 transition-transform active:scale-95"
+          className="size-6 rounded-full bg-[#00C805] text-black flex items-center justify-center cursor-pointer hover:bg-[#00C805] transition-transform active:scale-95"
           aria-label={isPlaying ? "Pause" : "Écouter 30s"}
         >
           {isPlaying ? <Pause className="size-3 fill-current" /> : <Play className="size-3 fill-current ml-0.5" />}
         </button>
-        <span className="text-[11px] font-bold text-[#00D26A]">
+        <span className="text-[11px] font-bold text-[#00C805]">
           {formatTime(currentTime)} / 00:30
         </span>
         <span className="text-[10px] text-zinc-400">Extrait 30s</span>
@@ -274,7 +274,7 @@ export const AudioPreview30sPlayer: React.FC<AudioPreview30sPlayerProps> = ({
       <div className={`p-3 rounded-xl bg-[#141720] border border-white/10 space-y-2.5 ${className}`}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="size-8 rounded-lg bg-[#00D26A]/15 border border-[#00D26A]/30 flex items-center justify-center text-[#00D26A] shrink-0">
+            <div className="size-8 rounded-lg bg-[#00C805]/15 border border-[#00C805]/30 flex items-center justify-center text-[#00C805] shrink-0">
               <Music className="size-4" />
             </div>
             <div className="min-w-0">
@@ -284,7 +284,7 @@ export const AudioPreview30sPlayer: React.FC<AudioPreview30sPlayerProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#00D26A]/20 text-[#00D26A] font-bold">
+            <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#00C805]/20 text-[#00C805] font-bold">
               30s Démo
             </span>
           </div>
@@ -295,7 +295,7 @@ export const AudioPreview30sPlayer: React.FC<AudioPreview30sPlayerProps> = ({
           <button
             type="button"
             onClick={isPlaying ? handlePause : handlePlay}
-            className="size-7 rounded-full bg-[#00D26A] text-black flex items-center justify-center cursor-pointer hover:bg-emerald-400 transition-all shrink-0 active:scale-95 shadow-sm"
+            className="size-7 rounded-full bg-[#00C805] text-black flex items-center justify-center cursor-pointer hover:bg-[#00C805] transition-all shrink-0 active:scale-95 shadow-sm"
           >
             {isPlaying ? <Pause className="size-3.5 fill-current" /> : <Play className="size-3.5 fill-current ml-0.5" />}
           </button>
@@ -309,7 +309,7 @@ export const AudioPreview30sPlayer: React.FC<AudioPreview30sPlayerProps> = ({
               step={0.1}
               value={currentTime}
               onChange={handleSeek}
-              className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#00D26A]"
+              className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#00C805]"
             />
           </div>
 
@@ -331,7 +331,7 @@ export const AudioPreview30sPlayer: React.FC<AudioPreview30sPlayerProps> = ({
       {/* Top Header: Badge, Title & Timing */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="size-9 rounded-xl bg-[#00D26A]/15 border border-[#00D26A]/30 flex items-center justify-center text-[#00D26A] shrink-0">
+          <div className="size-9 rounded-xl bg-[#00C805]/15 border border-[#00C805]/30 flex items-center justify-center text-[#00C805] shrink-0">
             <Radio className={`size-4.5 ${isPlaying ? "animate-pulse" : ""}`} />
           </div>
           <div className="min-w-0">
@@ -346,7 +346,7 @@ export const AudioPreview30sPlayer: React.FC<AudioPreview30sPlayerProps> = ({
 
         {/* Counter */}
         <div className="text-right shrink-0">
-          <div className="text-xs sm:text-sm font-mono font-bold text-[#00D26A]">
+          <div className="text-xs sm:text-sm font-mono font-bold text-[#00C805]">
             {formatTime(currentTime)}
             <span className="text-zinc-500 text-[11px] font-normal"> / 00:{maxSeconds}</span>
           </div>
@@ -380,7 +380,7 @@ export const AudioPreview30sPlayer: React.FC<AudioPreview30sPlayerProps> = ({
                 style={{ height: `${animatedHeight}%` }}
                 className={`w-full max-w-[5px] rounded-full transition-all duration-150 ${
                   isPassed
-                    ? "bg-[#00D26A]"
+                    ? "bg-[#00C805]"
                     : "bg-zinc-700/60 hover:bg-zinc-600"
                 }`}
               />
@@ -404,7 +404,7 @@ export const AudioPreview30sPlayer: React.FC<AudioPreview30sPlayerProps> = ({
             step={0.1}
             value={currentTime}
             onChange={handleSeek}
-            className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#00D26A]"
+            className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#00C805]"
           />
         </div>
         <div className="flex justify-between text-[10px] font-mono text-zinc-500">
@@ -421,7 +421,7 @@ export const AudioPreview30sPlayer: React.FC<AudioPreview30sPlayerProps> = ({
           <button
             type="button"
             onClick={isPlaying ? handlePause : handlePlay}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00D26A] hover:bg-emerald-400 text-black font-extrabold text-xs transition-all shadow-sm active:scale-95 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00C805] hover:bg-[#00C805] text-black font-extrabold text-xs transition-all shadow-sm active:scale-95 cursor-pointer"
           >
             {isPlaying ? (
               <>
@@ -467,7 +467,7 @@ export const AudioPreview30sPlayer: React.FC<AudioPreview30sPlayerProps> = ({
               setIsMuted(false);
               setVolume(parseFloat(e.target.value));
             }}
-            className="w-16 sm:w-20 h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#00D26A]"
+            className="w-16 sm:w-20 h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#00C805]"
             aria-label="Volume de l'extrait"
           />
         </div>

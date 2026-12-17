@@ -10,7 +10,7 @@ const community: Company = {
   primaryCurrency: "XOF",
   acceptedPayments: [],
   logoInitials: "WK",
-  colorGradient: "from-emerald-600 to-black",
+  colorGradient: "from-[#00C805] to-black",
   createdAt: "2026-01-01T00:00:00.000Z",
 };
 

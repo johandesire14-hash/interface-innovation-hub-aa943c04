@@ -141,9 +141,9 @@ export const MobileMoneyTesterModal: React.FC<MobileMoneyTesterModalProps> = ({
             <button
               type="button"
               onClick={() => handleApplyPreset("+242", "mtn", "06 123 45 67", "XAF")}
-              className="p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-left transition-all cursor-pointer"
+              className="p-2 rounded-xl bg-[#00C805]/10 hover:bg-[#00C805]/20 border border-[#00C805]/30 text-left transition-all cursor-pointer"
             >
-              <div className="font-bold text-emerald-400 flex items-center gap-1">
+              <div className="font-bold text-[#00C805] flex items-center gap-1">
                 <span>🇨🇬 MTN Valide</span>
               </div>
               <div className="text-[10px] text-zinc-400 font-mono">06 123 45 67 (9 ch.)</div>
@@ -218,9 +218,9 @@ export const MobileMoneyTesterModal: React.FC<MobileMoneyTesterModalProps> = ({
             <button
               type="button"
               onClick={() => handleApplyPreset("+229", "mtn", "01 51 23 45 67", "XOF")}
-              className="p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-left transition-all cursor-pointer"
+              className="p-2 rounded-xl bg-[#00C805]/10 hover:bg-[#00C805]/20 border border-[#00C805]/30 text-left transition-all cursor-pointer"
             >
-              <div className="font-bold text-emerald-400 flex items-center gap-1">
+              <div className="font-bold text-[#00C805] flex items-center gap-1">
                 <span>🇧🇯 Bénin (+229)</span>
               </div>
               <div className="text-[10px] text-zinc-400">MTN / Moov 10 chiffres</div>
@@ -268,7 +268,7 @@ export const MobileMoneyTesterModal: React.FC<MobileMoneyTesterModalProps> = ({
             <div
               className={`p-3 rounded-xl border text-xs space-y-1.5 ${
                 serverValidationResponse.data?.isValid
-                  ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                  ? "bg-[#00C805]/10 border-[#00C805]/30 text-[#00C805]"
                   : "bg-red-500/10 border-red-500/30 text-red-300"
               }`}
             >

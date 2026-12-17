@@ -127,7 +127,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
             {testWebhookStatus === "sending" ? (
               <span className="size-3.5 rounded-full border-2 border-white border-t-transparent animate-spin" />
             ) : testWebhookStatus === "success" ? (
-              <CheckCircle2 className="size-4 text-emerald-400" />
+              <CheckCircle2 className="size-4 text-[#00C805]" />
             ) : (
               <Zap className="size-4 text-amber-400" />
             )}
@@ -159,7 +159,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-white font-mono">Hub d'Automatisation Mansa (KPAY, Discord & Telegram)</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#00C805]/20 text-[#00C805] border border-[#00C805]/30">
                 Endpoint Actif : /webhook/subscription-status
               </span>
             </div>
@@ -183,7 +183,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
           <div className="rounded-xl border border-white/10 bg-[#121316] p-4 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-emerald-400" />
+                <span className="size-2 rounded-full bg-[#00C805]" />
                 <span>Clé Live Production</span>
               </span>
               <span className="text-[10px] font-mono text-zinc-500">Droits d'écriture complets</span>
@@ -194,7 +194,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
                 type={apiKeyRevealed ? "text" : "password"}
                 readOnly
                 value={liveApiKey}
-                className="flex-1 bg-transparent font-mono text-xs text-emerald-400 outline-none"
+                className="flex-1 bg-transparent font-mono text-xs text-[#00C805] outline-none"
               />
               <button
                 onClick={() => setApiKeyRevealed(!apiKeyRevealed)}
@@ -209,7 +209,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
                 title="Copier la clé"
               >
                 {copiedText === "live_key" ? (
-                  <span className="text-emerald-400 text-[10px] font-bold">Copié !</span>
+                  <span className="text-[#00C805] text-[10px] font-bold">Copié !</span>
                 ) : (
                   <Copy className="size-3.5" />
                 )}
@@ -245,7 +245,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
                 className="text-xs text-zinc-400 hover:text-white p-1"
               >
                 {copiedText === "test_key" ? (
-                  <span className="text-emerald-400 text-[10px] font-bold">Copié !</span>
+                  <span className="text-[#00C805] text-[10px] font-bold">Copié !</span>
                 ) : (
                   <Copy className="size-3.5" />
                 )}
@@ -296,7 +296,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
 
               <div className="flex items-center gap-4 text-xs font-mono text-zinc-400">
                 <span className="text-[11px]">{wh.lastDelivery}</span>
-                <span className="text-emerald-400 font-bold">{wh.successRate} succès</span>
+                <span className="text-[#00C805] font-bold">{wh.successRate} succès</span>
                 <button
                   onClick={() => alert("Le test du webhook a réussi.")}
                   className="px-2.5 py-1 rounded-lg border border-white/10 hover:bg-white/5 text-zinc-300 hover:text-white cursor-pointer font-sans"
@@ -368,7 +368,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
             className="absolute top-3 right-3 p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 hover:text-white flex items-center gap-1.5 cursor-pointer"
           >
             {copiedText === "code" ? (
-              <span className="text-emerald-400 font-bold">Copié !</span>
+              <span className="text-[#00C805] font-bold">Copié !</span>
             ) : (
               <>
                 <Copy className="size-3" />
@@ -380,10 +380,10 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
           <pre className="font-mono text-xs text-zinc-300 leading-relaxed">
             {activeCodeTab === "node" && (
               <code>
-                <span className="text-purple-400">import</span> {"{ MansaSDK }"} <span className="text-purple-400">from</span> <span className="text-emerald-300">"@mansa-sdk/core"</span>;{"\n\n"}
+                <span className="text-purple-400">import</span> {"{ MansaSDK }"} <span className="text-purple-400">from</span> <span className="text-[#00C805]">"@mansa-sdk/core"</span>;{"\n\n"}
                 <span className="text-blue-400">const</span> mansa = <span className="text-purple-400">new</span> <span className="text-yellow-300">MansaSDK</span>({`{\n  secretKey: process.env.MANSA_SECRET_KEY,\n}`});{"\n\n"}
                 <span className="text-zinc-500">// 1. Valider l'accès d'un utilisateur en temps réel</span>{"\n"}
-                <span className="text-blue-400">const</span> membership = <span className="text-purple-400">await</span> mansa.memberships.<span className="text-yellow-300">retrieve</span>(<span className="text-emerald-300">"mem_99412"</span>);{"\n"}
+                <span className="text-blue-400">const</span> membership = <span className="text-purple-400">await</span> mansa.memberships.<span className="text-yellow-300">retrieve</span>(<span className="text-[#00C805]">"mem_99412"</span>);{"\n"}
                 console.<span className="text-yellow-300">log</span>(membership.valid); <span className="text-zinc-500">// true</span>
               </code>
             )}
@@ -391,18 +391,18 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
             {activeCodeTab === "python" && (
               <code>
                 <span className="text-purple-400">import</span> mansa{"\n\n"}
-                client = mansa.<span className="text-yellow-300">Client</span>(secret_key=<span className="text-emerald-300">os.environ["MANSA_LIVE_API_KEY"]</span>){"\n\n"}
+                client = mansa.<span className="text-yellow-300">Client</span>(secret_key=<span className="text-[#00C805]">os.environ["MANSA_LIVE_API_KEY"]</span>){"\n\n"}
                 <span className="text-zinc-500"># Récupérer les abonnements actifs</span>{"\n"}
-                members = client.memberships.<span className="text-yellow-300">list</span>(product_id=<span className="text-emerald-300">"prod_victory_odds"</span>){"\n"}
-                <span className="text-yellow-300">print</span>(f<span className="text-emerald-300">"Total membres actifs: {'{len(members)}'}"</span>)
+                members = client.memberships.<span className="text-yellow-300">list</span>(product_id=<span className="text-[#00C805]">"prod_victory_odds"</span>){"\n"}
+                <span className="text-yellow-300">print</span>(f<span className="text-[#00C805]">"Total membres actifs: {'{len(members)}'}"</span>)
               </code>
             )}
 
             {activeCodeTab === "curl" && (
               <code>
                 curl -X GET $SITE_URL/v2/memberships \{"\n"}
-                {"  "}-H <span className="text-emerald-300">"Authorization: Bearer $MANSA_LIVE_API_KEY"</span> \{"\n"}
-                {"  "}-H <span className="text-emerald-300">"Content-Type: application/json"</span>
+                {"  "}-H <span className="text-[#00C805]">"Authorization: Bearer $MANSA_LIVE_API_KEY"</span> \{"\n"}
+                {"  "}-H <span className="text-[#00C805]">"Content-Type: application/json"</span>
               </code>
             )}
           </pre>

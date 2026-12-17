@@ -45,7 +45,7 @@ export const SocialProofSection: React.FC<SocialProofSectionProps> = ({
 
         {/* Real Empty State */}
         <div className="rounded-2xl border border-white/[0.06] bg-[#12141a]/80 p-8 text-center flex flex-col items-center justify-center">
-          <div className="size-12 rounded-2xl bg-white/[0.04] border border-white/5 flex items-center justify-center text-emerald-400 mb-3">
+          <div className="size-12 rounded-2xl bg-white/[0.04] border border-white/5 flex items-center justify-center text-[#00C805] mb-3">
             <MessageSquarePlus className="size-6" />
           </div>
           <h3 className="text-base font-bold text-white mb-1">

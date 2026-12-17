@@ -46,7 +46,7 @@ export const AfhubLogo: React.FC<AfhubLogoProps> = ({
       {showText && (
         <div className="flex items-center tracking-tight">
           <span className={`font-black ${textMap[size]} ${textColor} tracking-tight font-sans`}>
-            af<span className="text-[#00D26A]">hub</span>
+            af<span className="text-[#00C805]">hub</span>
           </span>
         </div>
       )}

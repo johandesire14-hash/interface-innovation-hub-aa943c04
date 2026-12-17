@@ -194,7 +194,7 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
 
       {/* Success Toast */}
       {successToast && (
-        <div className="flex items-center gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3.5 text-xs font-semibold text-emerald-400 shadow-md animate-in fade-in">
+        <div className="flex items-center gap-2 rounded-xl bg-[#00C805]/10 border border-[#00C805]/30 p-3.5 text-xs font-semibold text-[#00C805] shadow-md animate-in fade-in">
           <CheckCircle2 className="size-4 shrink-0" />
           <span>{successToast}</span>
         </div>
@@ -218,7 +218,7 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
 
         <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 space-y-1.5">
           <span className="text-xs text-zinc-400 font-medium">Satisfaction de l'Équipe</span>
-          <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">
+          <div className="text-2xl sm:text-3xl font-extrabold text-[#00C805] font-mono">
             {team.length > 0 ? `${avgRating} / 5` : "- / 5"}
           </div>
         </div>
@@ -275,8 +275,8 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-white text-xs">{worker.name}</span>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
-                        <span className="size-1.5 rounded-full bg-emerald-400" />
+                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#00C805] bg-[#00C805]/10 px-2 py-0.5 rounded">
+                        <span className="size-1.5 rounded-full bg-[#00C805]" />
                         <span>Actif</span>
                       </span>
                     </div>

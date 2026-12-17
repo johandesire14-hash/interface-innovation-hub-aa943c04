@@ -217,18 +217,18 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Rechercher une commande..."
-                    className="w-full rounded-xl bg-[#14161d] border border-white/10 pl-8 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00D26A]"
+                    className="w-full rounded-xl bg-[#14161d] border border-white/10 pl-8 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00C805]"
                   />
                 </div>
               </div>
             ) : (
               /* Standalone Top Banner: Membership Status & Confirmation */
-              <div className="rounded-2xl border border-emerald-500/20 bg-gradient-to-r from-emerald-500/10 via-[#121316] to-[#121316] p-5 lg:p-6 shadow-xl relative overflow-hidden">
+              <div className="rounded-2xl border border-[#00C805]/20 bg-gradient-to-r from-[#00C805]/10 via-[#121316] to-[#121316] p-5 lg:p-6 shadow-xl relative overflow-hidden">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="flex size-2 rounded-full bg-emerald-400 animate-ping" />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 font-mono">
+                      <span className="flex size-2 rounded-full bg-[#00C805] animate-ping" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#00C805] font-mono">
                         Statut Commandes : Validé & Actif
                       </span>
                     </div>
@@ -288,7 +288,7 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                               <span className="text-xs font-bold text-white truncate block">
                                 {item.name}
                               </span>
-                              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">
+                              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#00C805]/20 text-[#00C805]">
                                 Actif
                               </span>
                             </div>
@@ -332,7 +332,7 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                         onClick={() => setActiveSubApp("audio")}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                           activeSubApp === "audio"
-                            ? "bg-[#00D26A] text-black shadow-md font-extrabold"
+                            ? "bg-[#00C805] text-black shadow-md font-extrabold"
                             : "text-zinc-400 hover:text-white"
                         }`}
                       >
@@ -391,7 +391,7 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                   <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-6 space-y-5 animate-in fade-in duration-200">
                     <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="size-10 rounded-xl bg-[#00D26A]/15 border border-[#00D26A]/30 flex items-center justify-center text-[#00D26A]">
+                        <div className="size-10 rounded-xl bg-[#00C805]/15 border border-[#00C805]/30 flex items-center justify-center text-[#00C805]">
                           <Music className="size-5" />
                         </div>
                         <div>
@@ -405,7 +405,7 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                         </div>
                       </div>
 
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#00D26A]/15 text-[#00D26A] font-bold">
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#00C805]/15 text-[#00C805] font-bold">
                         Aperçu 30s
                       </span>
                     </div>
@@ -432,7 +432,7 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                             `Téléchargement du pack audio pour la commande ${selectedPurchase.orderNumber || selectedPurchase.id}`,
                           )
                         }
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#00D26A] hover:bg-emerald-400 text-black font-extrabold text-xs cursor-pointer shadow-md transition-all"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#00C805] hover:bg-[#00C805] text-black font-extrabold text-xs cursor-pointer shadow-md transition-all"
                       >
                         <Download className="size-3.5" />
                         <span>Télécharger Fichier Prod</span>
@@ -524,7 +524,7 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                         <div className="space-y-4 animate-in fade-in">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                              <CheckCircle2 className="size-4 text-emerald-400" />
+                              <CheckCircle2 className="size-4 text-[#00C805]" />
                               <span>Votre lien d'accès personnel a été généré :</span>
                             </span>
                             <span className="text-[10px] font-mono text-zinc-400">
@@ -548,7 +548,7 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                                 className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-[#16181f] hover:bg-white/10 text-white px-3.5 py-2.5 text-xs font-semibold cursor-pointer"
                               >
                                 {isCopiedTgLink ? (
-                                  <Check className="size-3.5 text-emerald-400" />
+                                  <Check className="size-3.5 text-[#00C805]" />
                                 ) : (
                                   <Copy className="size-3.5 text-zinc-400" />
                                 )}
@@ -654,7 +654,7 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                             Compte Discord connecté
                           </span>
                           {isDiscordLinked ? (
-                            <span className="text-[11px] text-emerald-400 flex items-center gap-1 font-mono">
+                            <span className="text-[11px] text-[#00C805] flex items-center gap-1 font-mono">
                               <Check className="size-3" /> Connecté en tant que{" "}
                               <strong>{discordUsername}</strong>
                             </span>
@@ -693,7 +693,7 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                     <div className="rounded-2xl border border-white/[0.08] bg-[#12141a] p-6 text-center space-y-4">
                       {hasClaimedDiscord ? (
                         <div className="space-y-3 animate-in fade-in">
-                          <div className="size-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mx-auto">
+                          <div className="size-12 rounded-full bg-[#00C805]/20 border border-[#00C805]/40 flex items-center justify-center text-[#00C805] mx-auto">
                             <CheckCircle2 className="size-6" />
                           </div>
                           <div className="space-y-1">
@@ -765,10 +765,10 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                     </div>
 
                     {selectedPurchase.hasAudioPreview && (
-                      <div className="p-4 rounded-xl bg-[#14161c] border border-[#00D26A]/30 space-y-3">
+                      <div className="p-4 rounded-xl bg-[#14161c] border border-[#00C805]/30 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2.5">
-                            <span className="p-2 rounded-lg bg-[#00D26A]/15 text-[#00D26A] font-mono font-bold text-[10px]">
+                            <span className="p-2 rounded-lg bg-[#00C805]/15 text-[#00C805] font-mono font-bold text-[10px]">
                               AUDIO
                             </span>
                             <div>
@@ -787,7 +787,7 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                                 `Téléchargement de : ${selectedPurchase.audioTrackName || "Audio Master"}`,
                               )
                             }
-                            className="px-3 py-1.5 rounded-lg bg-[#00D26A] hover:bg-emerald-400 text-black text-xs font-bold cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-[#00C805] hover:bg-[#00C805] text-black text-xs font-bold cursor-pointer"
                           >
                             Télécharger WAV
                           </button>

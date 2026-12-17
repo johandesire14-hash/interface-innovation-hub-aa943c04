@@ -69,7 +69,7 @@ export const SecuritySettingsPanel: React.FC<SecuritySettingsPanelProps> = ({ em
         <div
           className={`flex items-start gap-2 rounded-xl border p-3 ${
             message.type === "success"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+              ? "border-[#00C805]/30 bg-[#00C805]/10 text-[#00C805]"
               : "border-rose-500/30 bg-rose-500/10 text-rose-300"
           }`}
         >
@@ -88,7 +88,7 @@ export const SecuritySettingsPanel: React.FC<SecuritySettingsPanelProps> = ({ em
         className="rounded-xl border border-white/[0.08] bg-[#14161b] p-4 space-y-3"
       >
         <div className="flex items-center gap-2">
-          <LockKeyhole className="size-4 text-emerald-400" />
+          <LockKeyhole className="size-4 text-[#00C805]" />
           <h4 className="font-semibold text-white">Modifier le mot de passe</h4>
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -99,7 +99,7 @@ export const SecuritySettingsPanel: React.FC<SecuritySettingsPanelProps> = ({ em
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="Nouveau mot de passe"
-            className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-emerald-400"
+            className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00C805]"
           />
           <input
             required
@@ -108,12 +108,12 @@ export const SecuritySettingsPanel: React.FC<SecuritySettingsPanelProps> = ({ em
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="Confirmer le mot de passe"
-            className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-emerald-400"
+            className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00C805]"
           />
         </div>
         <button
           disabled={isPasswordSaving}
-          className="rounded-lg bg-emerald-500 px-3 py-2 font-semibold text-black disabled:opacity-50 cursor-pointer"
+          className="rounded-lg bg-[#00C805] px-3 py-2 font-semibold text-black disabled:opacity-50 cursor-pointer"
         >
           {isPasswordSaving ? "Modification..." : "Enregistrer le nouveau mot de passe"}
         </button>
@@ -123,7 +123,7 @@ export const SecuritySettingsPanel: React.FC<SecuritySettingsPanelProps> = ({ em
       <div className="rounded-xl border border-white/[0.08] bg-[#14161b] p-4 space-y-2">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="size-4 text-emerald-400" />
+            <ShieldCheck className="size-4 text-[#00C805]" />
             <h4 className="font-semibold text-white">Authentification à deux facteurs</h4>
           </div>
           <span className="text-zinc-500 text-[11px]">Bientôt disponible</span>

@@ -70,7 +70,7 @@ export const AccountVerificationPanel: React.FC<Props> = ({ userId }) => {
   return <div className="space-y-3 text-xs">
     <div className="rounded-xl border border-white/[0.08] bg-[#14161b] p-4">
       <div className="flex items-start gap-3">
-        {status === "verified" ? <CheckCircle2 className="mt-0.5 size-5 text-emerald-400" /> : status === "pending" ? <Clock3 className="mt-0.5 size-5 text-amber-400" /> : status === "rejected" ? <AlertCircle className="mt-0.5 size-5 text-rose-400" /> : <FileCheck2 className="mt-0.5 size-5 text-sky-400" />}
+        {status === "verified" ? <CheckCircle2 className="mt-0.5 size-5 text-[#00C805]" /> : status === "pending" ? <Clock3 className="mt-0.5 size-5 text-amber-400" /> : status === "rejected" ? <AlertCircle className="mt-0.5 size-5 text-rose-400" /> : <FileCheck2 className="mt-0.5 size-5 text-sky-400" />}
         <div><span className="font-semibold text-white block">Statut du compte : {current.label}</span><span className="text-[11px] text-zinc-400">{current.description}</span></div>
       </div>
     </div>
@@ -78,11 +78,11 @@ export const AccountVerificationPanel: React.FC<Props> = ({ userId }) => {
       <h4 className="font-semibold text-white">Demander la vérification</h4>
       <p className="text-[11px] text-zinc-500">Cette demande enregistre les informations de votre pièce pour qu’une personne autorisée puisse les examiner. Ne transmettez pas de document par un canal non sécurisé.</p>
       <select value={documentType} onChange={(e) => setDocumentType(e.target.value)} className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white"><option value="cni">Carte nationale d’identité</option><option value="passport">Passeport</option><option value="business_reg">Registre de commerce</option></select>
-      <input required value={documentNumber} onChange={(e) => setDocumentNumber(e.target.value)} placeholder="Numéro du document" className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 font-mono text-white outline-none focus:border-emerald-400" />
-      <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Informations complémentaires (facultatif)" rows={3} className="w-full resize-none rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-emerald-400" />
-      {feedback && <p className="text-[11px] text-emerald-300">{feedback}</p>}
-      <button disabled={isSaving} className="rounded-lg bg-emerald-500 px-3 py-2 font-semibold text-black disabled:opacity-50">{isSaving ? "Envoi..." : "Envoyer la demande"}</button>
+      <input required value={documentNumber} onChange={(e) => setDocumentNumber(e.target.value)} placeholder="Numéro du document" className="w-full rounded-lg border border-white/10 bg-[#101114] p-2.5 font-mono text-white outline-none focus:border-[#00C805]" />
+      <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Informations complémentaires (facultatif)" rows={3} className="w-full resize-none rounded-lg border border-white/10 bg-[#101114] p-2.5 text-white outline-none focus:border-[#00C805]" />
+      {feedback && <p className="text-[11px] text-[#00C805]">{feedback}</p>}
+      <button disabled={isSaving} className="rounded-lg bg-[#00C805] px-3 py-2 font-semibold text-black disabled:opacity-50">{isSaving ? "Envoi..." : "Envoyer la demande"}</button>
     </form>}
-    {status === "verified" && <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 text-[11px] text-emerald-300">Votre statut est confirmé par les données du compte. Les documents complets ne doivent être accessibles qu’aux personnes autorisées.</div>}
+    {status === "verified" && <div className="rounded-xl border border-[#00C805]/20 bg-[#00C805]/5 p-4 text-[11px] text-[#00C805]">Votre statut est confirmé par les données du compte. Les documents complets ne doivent être accessibles qu’aux personnes autorisées.</div>}
   </div>;
 };

@@ -61,7 +61,7 @@ export const MarketplaceSection: React.FC<MarketplaceSectionProps> = ({
               placeholder="Rechercher un produit, créateur..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-72 rounded-xl border border-black/10 bg-white pl-9 pr-4 py-2.5 text-xs text-[#171717] placeholder-zinc-500 focus:border-[#00D26A] outline-none transition-all"
+              className="w-full sm:w-72 rounded-xl border border-black/10 bg-white pl-9 pr-4 py-2.5 text-xs text-[#171717] placeholder-zinc-500 focus:border-[#00C805] outline-none transition-all"
             />
           </div>
         </div>
@@ -161,7 +161,7 @@ export const MarketplaceSection: React.FC<MarketplaceSectionProps> = ({
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-sm font-bold text-[#171717] group-hover:text-emerald-400 transition-colors line-clamp-1">
+                            <span className="text-sm font-bold text-[#171717] group-hover:text-[#00C805] transition-colors line-clamp-1">
                               {prod.title}
                             </span>
                           </div>
@@ -227,7 +227,7 @@ export const MarketplaceSection: React.FC<MarketplaceSectionProps> = ({
                           }}
                           className="px-3 py-1.5 text-xs text-[#555555] hover:text-[#171717] border border-black/10 bg-black/5 hover:bg-black/5 rounded-xl flex items-center gap-1 cursor-pointer transition-colors"
                         >
-                          <Sparkles className="size-3 text-emerald-400" />
+                          <Sparkles className="size-3 text-[#00C805]" />
                           <span>Cloner</span>
                         </button>
                       )}

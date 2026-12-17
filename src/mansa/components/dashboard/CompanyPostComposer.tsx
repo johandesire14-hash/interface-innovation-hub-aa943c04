@@ -336,7 +336,7 @@ export const CompanyPostComposer: React.FC<CompanyPostComposerProps> = ({
               title="Publication rémunérée"
               className={`rounded-lg p-2 transition-colors ${
                 paidPublication
-                  ? "bg-emerald-400/15 text-emerald-300"
+                  ? "bg-[#00C805]/15 text-[#00C805]"
                   : "text-blue-400 hover:bg-blue-400/10"
               }`}
             >

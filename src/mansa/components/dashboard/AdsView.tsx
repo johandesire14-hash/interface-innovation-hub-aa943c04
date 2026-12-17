@@ -123,10 +123,10 @@ export const AdsView: React.FC<AdsViewProps> = ({ lang = "fr", currency = "XAF" 
 
         <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 space-y-1.5">
           <span className="text-xs text-zinc-400 font-medium">Ventes Directes Réalisées</span>
-          <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">
+          <div className="text-2xl sm:text-3xl font-extrabold text-[#00C805] font-mono">
             <AnimatedNumber value={totalConversions} />
           </div>
-          <div className="text-[11px] text-emerald-400">
+          <div className="text-[11px] text-[#00C805]">
             Taux de conversion :{" "}
             <AnimatedNumber value={conversionRate} decimals={totalClicks > 0 ? 1 : 0} suffix="%" />
           </div>
@@ -137,7 +137,7 @@ export const AdsView: React.FC<AdsViewProps> = ({ lang = "fr", currency = "XAF" 
           <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono">
             <AnimatedNumber value={avgRoas} decimals={1} suffix="x" />
           </div>
-          <div className="text-[11px] text-emerald-400">
+          <div className="text-[11px] text-[#00C805]">
             <AnimatedNumber value={totalRevenue} currency={activeCurrency} /> générés
           </div>
         </div>
@@ -184,7 +184,7 @@ export const AdsView: React.FC<AdsViewProps> = ({ lang = "fr", currency = "XAF" 
                       </p>
                       <button
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#3DDC84] hover:bg-[#2FB86A] text-black text-xs font-bold transition-all shadow-sm cursor-pointer mt-2"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#00C805] hover:bg-[#2FB86A] text-black text-xs font-bold transition-all shadow-sm cursor-pointer mt-2"
                       >
                         <Plus className="size-3.5" />
                         <span>{lang === "fr" ? "Lancer une campagne" : "Launch campaign"}</span>
@@ -218,7 +218,7 @@ export const AdsView: React.FC<AdsViewProps> = ({ lang = "fr", currency = "XAF" 
                       {c.clicks}
                     </td>
 
-                    <td className="py-3.5 px-3 font-mono text-emerald-400 font-bold whitespace-nowrap">
+                    <td className="py-3.5 px-3 font-mono text-[#00C805] font-bold whitespace-nowrap">
                       {c.conversions}
                     </td>
 
@@ -226,14 +226,14 @@ export const AdsView: React.FC<AdsViewProps> = ({ lang = "fr", currency = "XAF" 
                       {formatCurrency(c.revenue, activeCurrency)}
                     </td>
 
-                    <td className="py-3.5 px-3 font-mono text-emerald-400 font-bold whitespace-nowrap">
+                    <td className="py-3.5 px-3 font-mono text-[#00C805] font-bold whitespace-nowrap">
                       {c.roas}x
                     </td>
 
                     <td className="py-3.5 px-3 whitespace-nowrap">
                       {c.status === "active" ? (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
-                          <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="inline-flex items-center gap-1 rounded-md bg-[#00C805]/10 px-2 py-0.5 text-[10px] font-semibold text-[#00C805]">
+                          <span className="size-1.5 rounded-full bg-[#00C805] animate-pulse" />
                           <span>Actif</span>
                         </span>
                       ) : (
@@ -249,7 +249,7 @@ export const AdsView: React.FC<AdsViewProps> = ({ lang = "fr", currency = "XAF" 
                         className={`p-1.5 rounded-lg border border-white/10 text-xs font-semibold cursor-pointer transition-colors ${
                           c.status === "active"
                             ? "hover:bg-amber-500/10 text-amber-400"
-                            : "hover:bg-emerald-500/10 text-emerald-400"
+                            : "hover:bg-[#00C805]/10 text-[#00C805]"
                         }`}
                         title={c.status === "active" ? "Mettre en pause" : "Activer"}
                       >

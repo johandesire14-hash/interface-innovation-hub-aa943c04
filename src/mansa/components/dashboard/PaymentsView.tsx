@@ -427,14 +427,14 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
         <div
           className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-2xl border text-sm font-medium animate-slide-up ${
             notification.type === "success"
-              ? "bg-emerald-950/90 border-emerald-500/40 text-emerald-200"
+              ? "bg-[#00C805]/90 border-[#00C805]/40 text-[#00C805]"
               : notification.type === "error"
                 ? "bg-rose-950/90 border-rose-500/40 text-rose-200"
                 : "bg-sky-950/90 border-sky-500/40 text-sky-200"
           }`}
         >
           {notification.type === "success" ? (
-            <CheckCircle2 className="size-5 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="size-5 text-[#00C805] shrink-0" />
           ) : notification.type === "error" ? (
             <AlertCircle className="size-5 text-rose-400 shrink-0" />
           ) : (
@@ -486,7 +486,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
             onClick={handleOpenWithdrawalDialog}
             disabled={balance.availableBalance <= 0}
             aria-pressed="false"
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-black text-xs font-bold transition-all cursor-pointer shadow-lg shadow-emerald-500/20 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-400 disabled:shadow-none"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00C805] hover:bg-[#00C805] active:scale-95 text-black text-xs font-bold transition-all cursor-pointer shadow-lg shadow-[#00C805]/20 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-400 disabled:shadow-none"
           >
             <ArrowUpRight className="size-4" />
             <span>Demander un retrait</span>
@@ -503,7 +503,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
           onClick={() => setActiveTab("overview")}
           className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "overview"
-              ? "border-emerald-500 text-white bg-emerald-500/5"
+              ? "border-[#00C805] text-white bg-[#00C805]/5"
               : "border-transparent text-zinc-400 hover:text-zinc-200"
           }`}
         >
@@ -515,7 +515,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
           onClick={() => setActiveTab("sales")}
           className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "sales"
-              ? "border-emerald-500 text-white bg-emerald-500/5"
+              ? "border-[#00C805] text-white bg-[#00C805]/5"
               : "border-transparent text-zinc-400 hover:text-zinc-200"
           }`}
         >
@@ -527,7 +527,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
           onClick={() => setActiveTab("withdrawals")}
           className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "withdrawals"
-              ? "border-emerald-500 text-white bg-emerald-500/5"
+              ? "border-[#00C805] text-white bg-[#00C805]/5"
               : "border-transparent text-zinc-400 hover:text-zinc-200"
           }`}
         >
@@ -539,7 +539,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
           onClick={() => setActiveTab("payout_methods")}
           className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "payout_methods"
-              ? "border-emerald-500 text-white bg-emerald-500/5"
+              ? "border-[#00C805] text-white bg-[#00C805]/5"
               : "border-transparent text-zinc-400 hover:text-zinc-200"
           }`}
         >
@@ -564,7 +564,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 <span className="font-semibold text-white">
                   {isCompanyContext ? `Solde total de ${contextName}` : "Solde total personnel"}
                 </span>
-                <Wallet className="size-4 text-emerald-400" />
+                <Wallet className="size-4 text-[#00C805]" />
               </div>
               <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white tracking-tight">
                 <AnimatedNumber
@@ -575,15 +575,15 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
             </div>
 
             {/* 2. Montant Disponible au Retrait */}
-            <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-b from-[#0e1c12] to-[#0c0d0e] p-5 space-y-2 relative overflow-hidden">
-              <div className="flex items-center justify-between text-xs text-emerald-300">
+            <div className="rounded-2xl border border-[#00C805]/30 bg-gradient-to-b from-[#0e1c12] to-[#0c0d0e] p-5 space-y-2 relative overflow-hidden">
+              <div className="flex items-center justify-between text-xs text-[#00C805]">
                 <span className="font-bold flex items-center gap-1.5">
-                  <span className="size-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span className="size-2 rounded-full bg-[#00C805] animate-pulse"></span>
                   Montant Disponible
                 </span>
-                <ArrowUpRight className="size-4 text-emerald-400" />
+                <ArrowUpRight className="size-4 text-[#00C805]" />
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400 tracking-tight">
+              <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[#00C805] tracking-tight">
                 <AnimatedNumber value={balance.availableBalance} currency={activeCurrency} />
               </div>
             </div>
@@ -654,10 +654,10 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.06] space-y-1">
-                  <div className="text-[11px] font-semibold text-emerald-300">
+                  <div className="text-[11px] font-semibold text-[#00C805]">
                     3. Autres Revenus Mansa
                   </div>
-                  <div className="text-lg font-extrabold font-mono text-emerald-400">
+                  <div className="text-lg font-extrabold font-mono text-[#00C805]">
                     <AnimatedNumber value={personalBreakdown.other} currency={activeCurrency} />
                   </div>
                   <p className="text-[10px] text-zinc-500">
@@ -674,12 +674,12 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
             <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 space-y-4">
               <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                 <div className="flex items-center gap-2">
-                  <ArrowDownLeft className="size-4 text-emerald-400" />
+                  <ArrowDownLeft className="size-4 text-[#00C805]" />
                   <h3 className="text-sm font-bold text-white">Dernières Ventes Encaissées</h3>
                 </div>
                 <button
                   onClick={() => setActiveTab("sales")}
-                  className="text-xs text-emerald-400 hover:underline cursor-pointer"
+                  className="text-xs text-[#00C805] hover:underline cursor-pointer"
                 >
                   Voir tout ({transactions.length}) →
                 </button>
@@ -702,7 +702,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-xs font-mono font-bold text-emerald-400">
+                      <div className="text-xs font-mono font-bold text-[#00C805]">
                         +{tx.amountNetFormatted}
                       </div>
                       <div className="text-[10px] text-zinc-500">{tx.date}</div>
@@ -746,7 +746,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                         <span
                           className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded font-bold ${
                             w.status === "completed"
-                              ? "bg-emerald-500/20 text-emerald-400"
+                              ? "bg-[#00C805]/20 text-[#00C805]"
                               : w.status === "processing"
                                 ? "bg-sky-500/20 text-sky-400"
                                 : "bg-amber-500/20 text-amber-400"
@@ -797,7 +797,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 placeholder="Rechercher par client, email, produit ou référence #TX..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#121316] pl-10 pr-4 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:border-emerald-500 outline-none"
+                className="w-full rounded-xl border border-white/10 bg-[#121316] pl-10 pr-4 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:border-[#00C805] outline-none"
               />
             </div>
 
@@ -868,11 +868,11 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                       <td className="py-3.5 px-4 font-mono text-zinc-500 whitespace-nowrap">
                         -{tx.feeAmountFormatted}
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-emerald-400 whitespace-nowrap">
+                      <td className="py-3.5 px-4 font-mono font-bold text-[#00C805] whitespace-nowrap">
                         +{tx.amountNetFormatted}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-[#00C805]/10 px-2 py-0.5 text-[10px] font-semibold text-[#00C805]">
                           <CheckCircle2 className="size-3" />
                           <span>Encaissé</span>
                         </span>
@@ -915,7 +915,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-5 space-y-1">
               <div className="text-xs text-zinc-400 font-semibold">Total Retraits Déjà Versés</div>
-              <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-400">
+              <div className="text-xl sm:text-2xl font-bold font-mono text-[#00C805]">
                 <AnimatedNumber value={balance.totalWithdrawn} currency={activeCurrency} />
               </div>
             </div>
@@ -935,7 +935,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
             <div className="flex items-center gap-3">
               <div className="text-right">
                 <div className="text-[10px] text-zinc-400">Disponible au retrait :</div>
-                <div className="text-base font-bold font-mono text-emerald-400">
+                <div className="text-base font-bold font-mono text-[#00C805]">
                   <AnimatedNumber value={balance.availableBalance} currency={activeCurrency} />
                 </div>
               </div>
@@ -943,7 +943,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 onClick={handleOpenWithdrawalDialog}
                 disabled={balance.availableBalance <= 0}
                 aria-pressed="false"
-                className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-black text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-400 disabled:shadow-none"
+                className="px-4 py-2.5 rounded-xl bg-[#00C805] hover:bg-[#00C805] active:scale-95 text-black text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-400 disabled:shadow-none"
               >
                 <ArrowUpRight className="size-4" />
                 <span>Demander un retrait</span>
@@ -995,12 +995,12 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                       <td className="py-3.5 px-4 whitespace-nowrap text-zinc-300">
                         {w.accountHolder}
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-emerald-400 whitespace-nowrap">
+                      <td className="py-3.5 px-4 font-mono text-[#00C805] whitespace-nowrap">
                         0 FCFA (Gratuit)
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {w.status === "completed" && (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-[#00C805]/10 px-2 py-0.5 text-[10px] font-semibold text-[#00C805]">
                             <CheckCircle2 className="size-3" />
                             <span>Versé</span>
                           </span>
@@ -1041,7 +1041,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                               e.stopPropagation();
                               handleDownloadBordereau(w);
                             }}
-                            className="p-1.5 rounded-lg text-emerald-400 hover:text-white hover:bg-emerald-500/20 cursor-pointer transition-colors"
+                            className="p-1.5 rounded-lg text-[#00C805] hover:text-white hover:bg-[#00C805]/20 cursor-pointer transition-colors"
                             title="Télécharger individuellement ce bordereau"
                           >
                             <Download className="size-3.5" />
@@ -1077,7 +1077,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
             </div>
             <button
               onClick={() => setIsAddMethodModalOpen(true)}
-              className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-1.5 shrink-0"
+              className="px-4 py-2.5 rounded-xl bg-[#00C805] hover:bg-[#00C805] text-black text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-1.5 shrink-0"
             >
               <Plus className="size-4" />
               <span>Ajouter un compte de retrait</span>
@@ -1091,7 +1091,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 key={method.id}
                 className={`rounded-2xl border p-5 space-y-4 relative ${
                   method.isDefault
-                    ? "border-emerald-500/40 bg-gradient-to-b from-[#0f2115] to-[#0c0d0e]"
+                    ? "border-[#00C805]/40 bg-gradient-to-b from-[#0f2115] to-[#0c0d0e]"
                     : "border-white/[0.08] bg-[#0c0d0e]"
                 }`}
               >
@@ -1105,7 +1105,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                       ) : method.type.includes("crypto") ? (
                         <Wallet className="size-4 text-amber-400" />
                       ) : (
-                        <Smartphone className="size-4 text-emerald-400" />
+                        <Smartphone className="size-4 text-[#00C805]" />
                       )}
                     </div>
                     <div>
@@ -1117,7 +1117,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                   </div>
 
                   {method.isDefault ? (
-                    <span className="text-[10px] font-bold font-mono text-emerald-400">
+                    <span className="text-[10px] font-bold font-mono text-[#00C805]">
                       Par défaut
                     </span>
                   ) : (
@@ -1153,7 +1153,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 </div>
 
                 <div className="flex items-center justify-between pt-1">
-                  <span className="inline-flex items-center gap-1 text-[10px] text-emerald-400 font-semibold">
+                  <span className="inline-flex items-center gap-1 text-[10px] text-[#00C805] font-semibold">
                     <CheckCircle2 className="size-3" />
                     Compte vérifié pour les retraits
                   </span>
@@ -1184,7 +1184,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 </p>
                 <button
                   onClick={() => setIsAddMethodModalOpen(true)}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#00C805] hover:bg-[#00C805] text-black text-xs font-bold transition-all cursor-pointer"
                 >
                   Ajouter mon premier compte de retrait
                 </button>
@@ -1209,7 +1209,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 text-xs font-bold font-mono text-emerald-400">
+              <div className="flex items-center gap-1.5 text-xs font-bold font-mono text-[#00C805]">
                 <CheckCircle2 className="size-3.5" />
                 <span>Niveau 2 : Vérifié</span>
               </div>
@@ -1226,7 +1226,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
               </div>
               <div>
                 <span className="text-zinc-500 block">Plafond de retrait autorisé :</span>
-                <span className="font-bold text-emerald-400">Illimité (Niveau Pro)</span>
+                <span className="font-bold text-[#00C805]">Illimité (Niveau Pro)</span>
               </div>
             </div>
           </div>
@@ -1276,7 +1276,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
         <div className="w-full rounded-2xl border border-white/10 bg-[#121316] p-6 shadow-2xl space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
-              <CreditCard className="size-5 text-emerald-400" />
+              <CreditCard className="size-5 text-[#00C805]" />
               <div>
                 <h3 className="text-base font-bold text-white">
                   Configurer {newMethodType === "wave" ? "Wave" : newMethodLabel}
@@ -1350,7 +1350,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 type="text"
                 value={newMethodLabel}
                 onChange={(e) => setNewMethodLabel(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white outline-none focus:border-emerald-500"
+                className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white outline-none focus:border-[#00C805]"
                 required
               />
             </div>
@@ -1361,7 +1361,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 type="text"
                 value={newMethodHolder}
                 onChange={(e) => setNewMethodHolder(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white outline-none focus:border-emerald-500"
+                className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white outline-none focus:border-[#00C805]"
                 required
               />
             </div>
@@ -1387,7 +1387,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                       ? "TYDzsxdhP4WshT..."
                       : "+225 07 88 99 00 11"
                 }
-                className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 font-mono text-white outline-none focus:border-emerald-500"
+                className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 font-mono text-white outline-none focus:border-[#00C805]"
                 required
               />
             </div>
@@ -1400,7 +1400,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                   value={newMethodBank}
                   onChange={(e) => setNewMethodBank(e.target.value)}
                   placeholder="Ex: Ecobank Côte d'Ivoire, NSIA Banque, Coris..."
-                  className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white outline-none focus:border-emerald-500"
+                  className="w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white outline-none focus:border-[#00C805]"
                 />
               </div>
             )}
@@ -1415,7 +1415,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
               </button>
               <button
                 type="submit"
-                className="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold transition-all cursor-pointer shadow-md"
+                className="flex-1 py-2.5 rounded-xl bg-[#00C805] hover:bg-[#00C805] text-black text-xs font-bold transition-all cursor-pointer shadow-md"
               >
                 {newMethodType === "wave" ? "Continuer la vérification" : "Enregistrer le compte"}
               </button>
@@ -1436,7 +1436,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
           <div className="w-full rounded-2xl border border-white/10 bg-[#121316] p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
-                <span className="text-[10px] font-mono text-emerald-400 uppercase font-bold">
+                <span className="text-[10px] font-mono text-[#00C805] uppercase font-bold">
                   Bordereau de Vente Mansa
                 </span>
                 <h3 className="text-base font-bold text-white mt-0.5">Détail de la Transaction</h3>
@@ -1476,7 +1476,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
               </div>
               <div className="flex justify-between py-2 border-b border-white/5">
                 <span className="text-zinc-400">Moyen de paiement utilisé</span>
-                <span className="font-semibold text-emerald-400">
+                <span className="font-semibold text-[#00C805]">
                   {selectedTx.paymentMethodLabel}
                 </span>
               </div>
@@ -1490,11 +1490,11 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 <span className="text-zinc-400">Frais de plateforme (3%)</span>
                 <span className="font-mono text-zinc-400">-{selectedTx.feeAmountFormatted}</span>
               </div>
-              <div className="flex justify-between py-2 bg-emerald-500/10 p-2 rounded-xl">
-                <span className="font-semibold text-emerald-300">
+              <div className="flex justify-between py-2 bg-[#00C805]/10 p-2 rounded-xl">
+                <span className="font-semibold text-[#00C805]">
                   Montant net crédité au créateur :
                 </span>
-                <span className="font-mono font-bold text-emerald-400 text-sm">
+                <span className="font-mono font-bold text-[#00C805] text-sm">
                   +{selectedTx.amountNetFormatted}
                 </span>
               </div>
@@ -1525,7 +1525,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
           <div className="w-full rounded-2xl border border-white/10 bg-[#121316] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
-                <span className="text-[10px] font-mono text-emerald-400 uppercase font-bold">
+                <span className="text-[10px] font-mono text-[#00C805] uppercase font-bold">
                   Bordereau de Virement Mansa
                 </span>
                 <h3 className="text-base font-bold text-white mt-0.5">Détail du Virement</h3>
@@ -1553,7 +1553,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
               </div>
               <div className="flex justify-between py-2 border-b border-white/5">
                 <span className="text-zinc-400">Montant versé</span>
-                <span className="font-mono font-bold text-emerald-400 text-sm">
+                <span className="font-mono font-bold text-[#00C805] text-sm">
                   {formatCurrency(
                     selectedWithdrawal.amount,
                     selectedWithdrawal.currency as CurrencyCode,
@@ -1579,7 +1579,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
                 <span
                   className={`font-semibold font-mono uppercase text-xs ${
                     selectedWithdrawal.status === "completed"
-                      ? "text-emerald-400"
+                      ? "text-[#00C805]"
                       : selectedWithdrawal.status === "processing"
                         ? "text-sky-400"
                         : "text-amber-400"
@@ -1598,7 +1598,7 @@ Document généré électroniquement, faisant foi de bordereau officiel de règl
               <button
                 type="button"
                 onClick={() => handleDownloadBordereau(selectedWithdrawal)}
-                className="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-md"
+                className="flex-1 py-2.5 rounded-xl bg-[#00C805] hover:bg-[#00C805] text-black text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-md"
               >
                 <Download className="size-4" />
                 <span>Télécharger ce bordereau</span>
