@@ -418,9 +418,9 @@ button:focus,
 
 /* Dashboard visual system: colour carries decisions, surfaces stay quiet. */
 .mansa-dashboard {
-  --dashboard-bg: #0d0f10;
-  --dashboard-panel: #15181b;
-  --dashboard-panel-raised: #1b1f23;
+  --dashboard-bg: #0b0b0c;
+  --dashboard-panel: #0b0b0c;
+  --dashboard-panel-raised: #0b0b0c;
   --dashboard-border: rgba(255, 255, 255, 0.1);
   --dashboard-border-subtle: rgba(255, 255, 255, 0.07);
   --dashboard-text: #f2f4f5;
@@ -434,6 +434,19 @@ button:focus,
 .mansa-dashboard > header,
 .mansa-dashboard .dashboard-canvas {
   background: var(--dashboard-bg) !important;
+}
+
+/* Connected pages use the same deep-black surface as the public landing page. */
+.mansa-palette.mansa-dark:not(:has(.afhub-home)),
+.mansa-palette.mansa-dark:not(:has(.afhub-home)) .mansa-viewport {
+  background: #0b0b0c !important;
+}
+
+.mansa-dashboard > header,
+.mansa-dashboard aside,
+.mansa-dashboard .dashboard-canvas,
+.mansa-dashboard nav[aria-label="Navigation mobile"] {
+  background: #0b0b0c !important;
 }
 
 .mansa-palette [class*="bg-gradient"] {
