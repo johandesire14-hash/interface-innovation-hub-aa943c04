@@ -1219,3 +1219,73 @@ html:not(.dark) .mansa-palette.mansa-light h3 + p {
     box-shadow: 0 2px 5px rgba(4, 20, 12, 0.24), 0 7px 16px rgba(4, 20, 12, 0.2) !important;
   }
 }
+
+/* Afhub light mode: neutral surfaces and green-only active states. */
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) {
+  --afhub-light-bg: #f5f7fa;
+  --afhub-light-surface: #ffffff;
+  --afhub-light-surface-raised: #eef2f6;
+  --afhub-light-border: rgba(15, 23, 42, 0.12);
+  --afhub-light-text: #17202b;
+  --afhub-light-muted: #64748b;
+}
+
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) .mansa-tab-list:not(.mansa-tab-list--navigation) {
+  background-color: var(--afhub-light-surface-raised) !important;
+  border-color: var(--afhub-light-border) !important;
+  color: var(--afhub-light-muted) !important;
+}
+
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) .mansa-tab-trigger {
+  background-color: transparent !important;
+  color: var(--afhub-light-muted) !important;
+}
+
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) .mansa-tab-trigger[aria-selected="true"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) .mansa-tab-trigger[aria-pressed="true"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) .mansa-tab-trigger[data-state="active"] {
+  background-color: #00C805 !important;
+  color: #080A09 !important;
+}
+
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="bg-amber-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="bg-yellow-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="bg-blue-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="bg-indigo-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="bg-purple-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="from-blue-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="via-blue-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="to-blue-"] {
+  background-color: var(--afhub-light-surface-raised) !important;
+  background-image: none !important;
+}
+
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="border-amber-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="border-yellow-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="border-blue-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="border-indigo-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="border-purple-"] {
+  border-color: var(--afhub-light-border) !important;
+}
+
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="text-amber-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="text-yellow-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="text-blue-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="text-indigo-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="text-purple-"] {
+  color: var(--afhub-light-muted) !important;
+}
+
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-blue-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-indigo-"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) button[class*="bg-purple-"] {
+  background-color: #00C805 !important;
+  border-color: #00C805 !important;
+  color: #000000 !important;
+}
+
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="bg-black/"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="bg-zinc-800"],
+html:not(.dark) .mansa-palette:not(:has(.afhub-home)) [class*="bg-zinc-900"] {
+  background-color: var(--afhub-light-surface) !important;
+}
