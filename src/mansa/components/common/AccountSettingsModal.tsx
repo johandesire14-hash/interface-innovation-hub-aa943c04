@@ -708,7 +708,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                     appTheme === "dark" ? "Activer le mode clair" : "Activer le mode sombre"
                   }
                   onClick={() => setAppTheme(appTheme === "dark" ? "light" : "dark")}
-                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full p-0.5 transition-colors ${appTheme === "dark" ? "bg-[#0055ff]" : "bg-zinc-700"}`}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full p-0.5 transition-colors ${appTheme === "dark" ? "bg-[#00C805]" : "bg-zinc-700"}`}
                 >
                   <span
                     className={`pointer-events-none inline-block size-5 transform rounded-full bg-white shadow-md transition-transform ${appTheme === "dark" ? "translate-x-5" : "translate-x-0"}`}
@@ -733,7 +733,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
 
               {isLoadingProfile ? (
                 <div className="py-8 text-center text-xs text-zinc-400 flex flex-col items-center gap-2">
-                  <Loader2 className="size-5 animate-spin text-[#0055ff]" />
+                  <Loader2 className="size-5 animate-spin text-[#00C805]" />
                   <span>Chargement du profil...</span>
                 </div>
               ) : (
@@ -803,7 +803,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                           type="button"
                           onClick={() => setShowTotalEarned(!showTotalEarned)}
                           className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out p-0.5 ${
-                            showTotalEarned ? "bg-[#0055ff]" : "bg-zinc-700"
+                            showTotalEarned ? "bg-[#00C805]" : "bg-zinc-700"
                           }`}
                         >
                           <span
@@ -829,7 +829,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                           type="button"
                           onClick={() => setShowLocation(!showLocation)}
                           className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out p-0.5 ${
-                            showLocation ? "bg-[#0055ff]" : "bg-zinc-700"
+                            showLocation ? "bg-[#00C805]" : "bg-zinc-700"
                           }`}
                         >
                           <span
@@ -855,7 +855,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                           type="button"
                           onClick={() => setShowOwnedBusinesses(!showOwnedBusinesses)}
                           className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out p-0.5 ${
-                            showOwnedBusinesses ? "bg-[#0055ff]" : "bg-zinc-700"
+                            showOwnedBusinesses ? "bg-[#00C805]" : "bg-zinc-700"
                           }`}
                         >
                           <span
@@ -881,7 +881,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                           type="button"
                           onClick={() => setShowJoinedWhops(!showJoinedWhops)}
                           className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out p-0.5 ${
-                            showJoinedWhops ? "bg-[#0055ff]" : "bg-zinc-700"
+                            showJoinedWhops ? "bg-[#00C805]" : "bg-zinc-700"
                           }`}
                         >
                           <span
@@ -899,7 +899,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                     <button
                       type="submit"
                       disabled={isSaving}
-                      className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0055ff] hover:bg-[#0047d6] disabled:opacity-50 text-white text-xs font-bold transition-all shadow-md cursor-pointer"
+                      className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00C805] hover:bg-[#00A804] disabled:opacity-50 text-[#080A09] text-xs font-bold transition-all shadow-md cursor-pointer"
                     >
                       {isSaving ? (
                         <>
@@ -931,7 +931,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                   </div>
                   <button
                     onClick={handleCopyProfileLink}
-                    className="px-3 py-1.5 rounded-lg bg-[#0055ff] hover:bg-blue-600 text-white font-medium text-xs cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-[#00C805] hover:bg-[#00A804] text-[#080A09] font-medium text-xs cursor-pointer"
                   >
                     Générer un lien
                   </button>
@@ -1001,7 +1001,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                       acc.connected
                         ? "border border-red-500/30 text-red-400 hover:bg-red-500/10"
-                        : "bg-[#0055ff] text-white hover:bg-blue-600"
+                        : "bg-[#00C805] text-[#080A09] hover:bg-[#00A804]"
                     }`}
                   >
                     {acc.connected ? "Déconnecter" : "Connecter"}
@@ -1050,7 +1050,7 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
                 </div>
               )}
               {subscriptionReminders.map((notification) => (
-                <div key={notification.id} className={`rounded-xl border p-4 ${notification.readAt ? "border-white/[0.06] bg-[#14161b]/60" : "border-blue-400/20 bg-blue-500/10"}`}>
+                <div key={notification.id} className={`rounded-xl border p-4 ${notification.readAt ? "border-white/[0.06] bg-[#14161b]/60" : "border-[#00C805]/20 bg-[#00C805]/10"}`}>
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="font-semibold text-white">{notification.title}</p>

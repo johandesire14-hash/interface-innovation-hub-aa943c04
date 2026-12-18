@@ -146,7 +146,7 @@ export const AssistanceView: React.FC<AssistanceViewProps> = ({
             onChange={(event) => setMessage(event.target.value)}
             rows={3}
             maxLength={5000}
-            className="mt-1 resize-none rounded-xl border border-white/10 bg-[#0c0d0e] p-3 text-xs text-white outline-none focus:border-blue-400"
+            className="mt-1 resize-none rounded-xl border border-white/10 bg-[#0c0d0e] p-3 text-xs text-white outline-none focus:border-[#00C805]"
           />
         </label>
         <label className="flex items-center gap-2 rounded-xl border border-white/10 px-3 py-3 text-xs text-zinc-300">
@@ -154,7 +154,7 @@ export const AssistanceView: React.FC<AssistanceViewProps> = ({
             type="checkbox"
             checked={enabled}
             onChange={(event) => setEnabled(event.target.checked)}
-            className="size-4 accent-blue-500"
+            className="size-4 accent-[#00C805]"
           />
           Activer
         </label>

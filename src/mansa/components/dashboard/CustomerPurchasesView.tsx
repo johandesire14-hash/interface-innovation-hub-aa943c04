@@ -268,7 +268,7 @@ export const CustomerPurchasesView: React.FC<CustomerPurchasesViewProps> = ({
                         }}
                         className={`p-4 rounded-2xl border transition-all cursor-pointer text-left ${
                           isSelected
-                            ? "border-[#0055ff] bg-[#161822] shadow-sm"
+                            ? "border-[#00C805] bg-[#161822] shadow-sm"
                             : "border-white/[0.06] bg-[#0f1013] hover:border-white/15 hover:bg-[#14151a]"
                         }`}
                       >

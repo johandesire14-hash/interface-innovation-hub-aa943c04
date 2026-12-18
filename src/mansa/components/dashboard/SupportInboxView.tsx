@@ -147,7 +147,7 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Rechercher…"
-                className="w-full rounded-xl border border-white/10 bg-[#0c0d0e] py-2.5 pl-9 pr-3 text-xs text-white outline-none focus:border-blue-400"
+                className="w-full rounded-xl border border-white/10 bg-[#0c0d0e] py-2.5 pl-9 pr-3 text-xs text-white outline-none focus:border-[#00C805]"
               />
             </div>
             <select
@@ -291,7 +291,7 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
                   rows={2}
                   placeholder="Écrire un message…"
                   enterKeyHint="send"
-                  className="min-w-0 flex-1 resize-none rounded-xl border border-white/10 bg-[#101114] p-3 text-xs text-white outline-none focus:border-blue-400"
+                  className="min-w-0 flex-1 resize-none rounded-xl border border-white/10 bg-[#101114] p-3 text-xs text-white outline-none focus:border-[#00C805]"
                   aria-label="Écrire un message"
                 />
                 <button

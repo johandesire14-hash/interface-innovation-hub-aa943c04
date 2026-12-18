@@ -497,7 +497,7 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
               value={fileName}
               onChange={(event) => setFileName(event.target.value)}
               placeholder="Ex. Guide PDF premium"
-              className="w-full rounded-xl border border-white/10 bg-[#0c0d0e] px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500"
+              className="w-full rounded-xl border border-white/10 bg-[#0c0d0e] px-3 py-2.5 text-sm text-white outline-none focus:border-[#00C805]"
             />
           </label>
           {selectedFile && (
@@ -582,7 +582,7 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
             <input
               value={fileName}
               onChange={(event) => setFileName(event.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#0c0d0e] px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500"
+              className="w-full rounded-xl border border-white/10 bg-[#0c0d0e] px-3 py-2.5 text-sm text-white outline-none focus:border-[#00C805]"
             />
           </label>
           {saveError && (

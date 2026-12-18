@@ -171,7 +171,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
       <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-6 space-y-5">
         <div className="flex items-center justify-between pb-3 border-b border-white/5">
           <div className="flex items-center gap-2">
-            <Key className="size-4 text-[#0055ff]" />
+            <Key className="size-4 text-[#00C805]" />
             <h3 className="text-sm font-bold text-white">Clés Secrètes d'Authentification Mansa</h3>
           </div>
           <span className="text-[11px] text-zinc-500 font-mono">Bearer Token Auth</span>
@@ -260,12 +260,12 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
       <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-6 space-y-4">
         <div className="flex items-center justify-between pb-2 border-b border-white/5">
           <div className="flex items-center gap-2">
-            <Webhook className="size-4 text-[#0055ff]" />
+            <Webhook className="size-4 text-[#00C805]" />
             <h3 className="text-sm font-bold text-white">Endpoints Webhooks Configurés</h3>
           </div>
           <button
             onClick={() => setIsAddWebhookOpen(true)}
-            className="text-xs text-[#0055ff] hover:underline font-semibold cursor-pointer"
+            className="text-xs text-[#00C805] hover:underline font-semibold cursor-pointer"
           >
             + Ajouter un endpoint
           </button>
@@ -321,7 +321,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
         
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-white/5">
           <div className="flex items-center gap-2">
-            <Terminal className="size-4 text-[#0055ff]" />
+            <Terminal className="size-4 text-[#00C805]" />
             <h3 className="text-sm font-bold text-white">SDK & Intégration Rapide</h3>
           </div>
 
@@ -417,7 +417,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
           
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
-              <Webhook className="size-5 text-[#0055ff]" />
+              <Webhook className="size-5 text-[#00C805]" />
               <h3 className="text-base font-bold text-white">Ajouter un Endpoint Webhook</h3>
             </div>
             <button
@@ -436,7 +436,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
                 value={newWebhookUrl}
                 onChange={(e) => setNewWebhookUrl(e.target.value)}
                 placeholder="https://votre-domaine.com/api/webhooks"
-                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 font-mono text-white outline-none focus:border-[#0055ff]"
+                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 font-mono text-white outline-none focus:border-[#00C805]"
                 required
               />
             </div>
@@ -446,7 +446,7 @@ export const DeveloperPortalView: React.FC<DeveloperPortalViewProps> = ({
               <div className="space-y-1.5">
                 {["payment.succeeded", "membership.created", "membership.cancelled", "dispute.created"].map((ev) => (
                   <label key={ev} className="flex items-center gap-2 text-zinc-300 cursor-pointer">
-                    <input type="checkbox" defaultChecked className="accent-[#0055ff]" />
+                    <input type="checkbox" defaultChecked className="accent-[#00C805]" />
                     <span className="font-mono">{ev}</span>
                   </label>
                 ))}

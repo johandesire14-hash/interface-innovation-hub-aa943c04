@@ -150,7 +150,7 @@ export const WebsitesView: React.FC<WebsitesViewProps> = ({ lang = "fr" }) => {
           <div className="rounded-xl border border-white/[0.06] bg-[#121316] p-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <Smartphone className="size-4 text-[#0055ff]" />
+                <Smartphone className="size-4 text-[#00C805]" />
                 <span>Page Link-in-Bio</span>
               </span>
               <span className="text-[10px] font-mono text-[#00C805]">Actif</span>
@@ -224,7 +224,7 @@ export const WebsitesView: React.FC<WebsitesViewProps> = ({ lang = "fr" }) => {
           </div>
           <button
             onClick={() => setIsAddDomainOpen(true)}
-            className="text-xs text-[#0055ff] hover:underline font-semibold cursor-pointer"
+            className="text-xs text-[#00C805] hover:underline font-semibold cursor-pointer"
           >
             + Lier un autre domaine
           </button>
@@ -246,7 +246,7 @@ export const WebsitesView: React.FC<WebsitesViewProps> = ({ lang = "fr" }) => {
               </p>
               <button
                 onClick={() => setIsAddDomainOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0055ff] hover:bg-[#0047d6] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#00C805] hover:bg-[#00A804] text-[#080A09] text-xs font-bold transition-all shadow-sm cursor-pointer"
               >
                 <Plus className="size-3.5" />
                 <span>{lang === "fr" ? "Connecter un domaine" : "Connect domain"}</span>
@@ -295,7 +295,7 @@ export const WebsitesView: React.FC<WebsitesViewProps> = ({ lang = "fr" }) => {
         <div className="w-full rounded-2xl border border-white/10 bg-[#121316] p-6 shadow-2xl space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
-              <Globe className="size-5 text-[#0055ff]" />
+              <Globe className="size-5 text-[#00C805]" />
               <h3 className="text-base font-bold text-white">Connecter un Nom de Domaine</h3>
             </div>
             <button
@@ -316,7 +316,7 @@ export const WebsitesView: React.FC<WebsitesViewProps> = ({ lang = "fr" }) => {
                 placeholder="ex: app.votre-marque.com"
                 value={newDomain}
                 onChange={(e) => setNewDomain(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 font-mono text-white outline-none focus:border-[#0055ff]"
+                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 font-mono text-white outline-none focus:border-[#00C805]"
                 required
               />
             </div>

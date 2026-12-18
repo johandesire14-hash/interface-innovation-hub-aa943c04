@@ -184,7 +184,7 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
               setErrorMessage(null);
               setIsInviteOpen(true);
             }}
-            className="flex items-center gap-2 rounded-xl bg-[#0055ff] hover:bg-[#0047d6] text-white px-4 py-2 text-xs font-bold transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="flex items-center gap-2 rounded-xl bg-[#00C805] hover:bg-[#00A804] text-[#080A09] px-4 py-2 text-xs font-bold transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             <Plus className="size-4" />
             <span>{lang === "fr" ? "Recruter / Inviter un membre" : "Invite Team Member"}</span>
@@ -229,7 +229,7 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
         <div className="flex items-center justify-between pb-2 border-b border-white/5">
           <div className="flex items-center gap-2">
             <h3 className="text-sm font-bold text-white">Votre Équipe en Ligne</h3>
-            {isLoadingTeam && <Loader2 className="size-3.5 animate-spin text-[#0055ff]" />}
+            {isLoadingTeam && <Loader2 className="size-3.5 animate-spin text-[#00C805]" />}
           </div>
           <span className="text-xs text-zinc-500 font-mono">{team.length} personnes</span>
         </div>
@@ -237,7 +237,7 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
         <div className="divide-y divide-white/[0.04]">
           {isLoadingTeam ? (
             <div className="py-12 text-center text-xs text-zinc-400 flex flex-col items-center gap-2">
-              <Loader2 className="size-5 animate-spin text-[#0055ff]" />
+              <Loader2 className="size-5 animate-spin text-[#00C805]" />
               <span>Chargement des collaborateurs...</span>
             </div>
           ) : team.length === 0 ? (
@@ -258,7 +258,7 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
                   setErrorMessage(null);
                   setIsInviteOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0055ff] hover:bg-[#0047d6] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#00C805] hover:bg-[#00A804] text-[#080A09] text-xs font-bold transition-all shadow-sm cursor-pointer"
               >
                 <Plus className="size-3.5" />
                 <span>{lang === "fr" ? "Inviter un collaborateur" : "Invite member"}</span>
@@ -330,7 +330,7 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
 
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
-              <Users className="size-5 text-[#0055ff]" />
+              <Users className="size-5 text-[#00C805]" />
               <h3 className="text-base font-bold text-white">Ajouter un Collaborateur</h3>
             </div>
             <button
@@ -356,7 +356,7 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
                 placeholder="collaborateur@gmail.com"
-                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#0055ff]"
+                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#00C805]"
                 required
               />
             </div>
@@ -381,7 +381,7 @@ export const WorkforceView: React.FC<WorkforceViewProps> = ({
                 type="number"
                 value={inviteRate}
                 onChange={(e) => setInviteRate(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 font-mono text-white outline-none focus:border-[#0055ff]"
+                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 font-mono text-white outline-none focus:border-[#00C805]"
                 required
               />
             </div>

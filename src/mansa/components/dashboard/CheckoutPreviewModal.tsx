@@ -164,7 +164,7 @@ export const CheckoutPreviewModal: React.FC<CheckoutPreviewModalProps> = ({
                     key={option.id}
                     className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-3 text-xs transition-colors ${
                       isSelected
-                        ? "border-blue-500/70 bg-blue-500/10 text-white"
+                        ? "border-[#00C805]/70 bg-[#00C805]/10 text-white"
                         : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/20"
                     }`}
                   >
@@ -174,7 +174,7 @@ export const CheckoutPreviewModal: React.FC<CheckoutPreviewModalProps> = ({
                         name="checkout-preview-plan"
                         checked={isSelected}
                         onChange={() => onPlanChange(option.id)}
-                        className="size-3.5 accent-blue-500"
+                        className="size-3.5 accent-[#00C805]"
                       />
                       <span className="truncate">{option.name}</span>
                     </span>
@@ -201,7 +201,7 @@ export const CheckoutPreviewModal: React.FC<CheckoutPreviewModalProps> = ({
                 onEmailChange?.(event.target.value);
               }}
               placeholder="nom@exemple.com"
-              className="w-full rounded-lg border border-white/10 bg-[#18181b] px-3 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-blue-500"
+              className="w-full rounded-lg border border-white/10 bg-[#18181b] px-3 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-[#00C805]"
             />
           </div>
 
@@ -220,11 +220,11 @@ export const CheckoutPreviewModal: React.FC<CheckoutPreviewModalProps> = ({
                   }}
                   className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors ${
                     paymentMethod === "card"
-                      ? "border-blue-500/70 bg-blue-500/10 text-white"
+                      ? "border-[#00C805]/70 bg-[#00C805]/10 text-white"
                       : "border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white"
                   }`}
                 >
-                  <CreditCard className="size-4 text-blue-400" />
+                  <CreditCard className="size-4 text-[#00C805]" />
                   Carte bancaire
                 </button>
                 <button
@@ -236,11 +236,11 @@ export const CheckoutPreviewModal: React.FC<CheckoutPreviewModalProps> = ({
                   }}
                   className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors ${
                     paymentMethod === "mobile_money"
-                      ? "border-amber-400/70 bg-amber-400/10 text-white"
+                      ? "border-[#00C805]/70 bg-[#00C805]/10 text-white"
                       : "border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white"
                   }`}
                 >
-                  <Smartphone className="size-4 text-amber-400" />
+                  <Smartphone className="size-4 text-[#00C805]" />
                   Mobile Money
                 </button>
               </div>

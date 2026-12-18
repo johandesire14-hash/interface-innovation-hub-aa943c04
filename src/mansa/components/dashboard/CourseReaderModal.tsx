@@ -270,7 +270,7 @@ export const CourseReaderModal: React.FC<CourseReaderModalProps> = ({
                       setActiveChapterIndex((index) => Math.min(chapters.length - 1, index + 1));
                     }
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold hover:bg-indigo-500 disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#00C805] px-3 py-2 text-xs font-semibold text-[#080A09] hover:bg-[#00A804] disabled:opacity-40"
                 >
                   {safeActiveChapterIndex >= chapters.length - 1 ? "Terminer le cours" : "Suivant"}
                   {safeActiveChapterIndex < chapters.length - 1 && (
@@ -305,7 +305,7 @@ export const CourseReaderModal: React.FC<CourseReaderModalProps> = ({
             <button
               type="button"
               onClick={() => onDownloadAttachment(course)}
-              className="inline-flex items-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/10 px-4 py-3 text-sm font-semibold text-blue-200 hover:bg-blue-500/15"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#00C805]/30 bg-[#00C805]/10 px-4 py-3 text-sm font-semibold text-[#00C805] hover:bg-[#00C805]/15"
             >
               <Download className="size-4" /> Télécharger{" "}
               {course.attachmentFileName || "la pièce jointe du cours"}
@@ -335,7 +335,7 @@ export const CourseReaderModal: React.FC<CourseReaderModalProps> = ({
                   type="button"
                   key={chapter.id}
                   onClick={() => setActiveChapterIndex(index)}
-                  className={`w-full rounded-xl p-3 text-left transition-colors ${index === safeActiveChapterIndex ? "bg-indigo-500/15 text-white" : "text-zinc-400 hover:bg-white/5 hover:text-white"}`}
+                  className={`w-full rounded-xl p-3 text-left transition-colors ${index === safeActiveChapterIndex ? "bg-[#00C805]/15 text-white" : "text-zinc-400 hover:bg-white/5 hover:text-white"}`}
                 >
                   <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                     Chapitre {index + 1}

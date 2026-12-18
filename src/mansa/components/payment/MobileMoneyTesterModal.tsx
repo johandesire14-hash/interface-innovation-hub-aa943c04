@@ -253,7 +253,7 @@ export const MobileMoneyTesterModal: React.FC<MobileMoneyTesterModalProps> = ({
               type="button"
               disabled={isCallingServer}
               onClick={handleTestBackendEndpoint}
-              className="py-1.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+              className="py-1.5 px-3 rounded-xl bg-[#00C805] hover:bg-[#00A804] text-[#080A09] font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
             >
               {isCallingServer ? (
                 <RefreshCw className="size-3.5 animate-spin" />

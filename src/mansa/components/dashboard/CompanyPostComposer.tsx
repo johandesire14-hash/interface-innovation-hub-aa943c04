@@ -169,7 +169,7 @@ export const CompanyPostComposer: React.FC<CompanyPostComposerProps> = ({
               onChange={(event) => setContent(event.target.value)}
               placeholder="À quoi pensez-vous ?"
               aria-label="Texte de la publication"
-              className="min-h-[150px] w-full resize-none rounded-xl border border-white/10 bg-[#0b0c0e] p-4 text-sm text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-blue-500/70"
+              className="min-h-[150px] w-full resize-none rounded-xl border border-white/10 bg-[#0b0c0e] p-4 text-sm text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-[#00C805]/70"
             />
 
             {emojiPickerOpen && (
@@ -231,7 +231,7 @@ export const CompanyPostComposer: React.FC<CompanyPostComposerProps> = ({
                     value={pollQuestion}
                     onChange={(event) => setPollQuestion(event.target.value)}
                     placeholder="Posez votre question"
-                    className="w-full rounded-lg border border-white/10 bg-[#161822] px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500"
+                    className="w-full rounded-lg border border-white/10 bg-[#161822] px-3 py-2.5 text-sm text-white outline-none focus:border-[#00C805]"
                   />
                 </label>
                 <div className="space-y-2">
@@ -248,7 +248,7 @@ export const CompanyPostComposer: React.FC<CompanyPostComposerProps> = ({
                         }
                         aria-label={`Option du sondage ${index + 1}`}
                         placeholder={`Option ${index + 1}`}
-                        className="w-full rounded-lg border border-white/10 bg-[#161822] px-3 py-2.5 text-sm text-white outline-none focus:border-blue-500"
+                        className="w-full rounded-lg border border-white/10 bg-[#161822] px-3 py-2.5 text-sm text-white outline-none focus:border-[#00C805]"
                       />
                       {pollOptions.length > 2 && (
                         <button
@@ -300,7 +300,7 @@ export const CompanyPostComposer: React.FC<CompanyPostComposerProps> = ({
               onClick={() => mediaInputRef.current?.click()}
               title="Ajouter un média"
               aria-label="Ajouter un média"
-              className="rounded-lg p-2 text-blue-400 transition-colors hover:bg-blue-400/10"
+              className="rounded-lg p-2 text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
             >
               <ImageIcon className="size-5" />
             </button>
@@ -310,7 +310,7 @@ export const CompanyPostComposer: React.FC<CompanyPostComposerProps> = ({
               title="Ajouter un emoji"
               aria-label="Ajouter un emoji"
               aria-pressed={emojiPickerOpen}
-              className={`rounded-lg p-2 text-blue-400 transition-colors hover:bg-blue-400/10 ${emojiPickerOpen ? "bg-blue-400/10" : ""}`}
+              className={`rounded-lg p-2 transition-colors ${emojiPickerOpen ? "bg-[#00C805]/15 text-[#00C805]" : "text-zinc-400 hover:bg-white/5 hover:text-white"}`}
             >
               <Smile className="size-5" />
             </button>
@@ -320,7 +320,7 @@ export const CompanyPostComposer: React.FC<CompanyPostComposerProps> = ({
               title="Créer un sondage"
               aria-label="Créer un sondage"
               aria-pressed={pollEnabled}
-              className={`rounded-lg p-2 text-blue-400 transition-colors hover:bg-blue-400/10 ${pollEnabled ? "bg-blue-400/10" : ""}`}
+              className={`rounded-lg p-2 transition-colors ${pollEnabled ? "bg-[#00C805]/15 text-[#00C805]" : "text-zinc-400 hover:bg-white/5 hover:text-white"}`}
             >
               <BarChart3 className="size-5" />
             </button>
@@ -337,7 +337,7 @@ export const CompanyPostComposer: React.FC<CompanyPostComposerProps> = ({
               className={`rounded-lg p-2 transition-colors ${
                 paidPublication
                   ? "bg-[#00C805]/15 text-[#00C805]"
-                  : "text-blue-400 hover:bg-blue-400/10"
+                  : "text-zinc-400 hover:bg-white/5 hover:text-white"
               }`}
             >
               <DollarSign className="size-5" />
@@ -353,7 +353,7 @@ export const CompanyPostComposer: React.FC<CompanyPostComposerProps> = ({
               <button
                 type="submit"
                 disabled={!canPublish}
-                className="rounded-full bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-full bg-[#00C805] px-5 py-2.5 text-xs font-bold text-[#080A09] transition-colors hover:bg-[#00A804] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {isPublishing ? "Publication…" : "Publier"}
               </button>

@@ -403,7 +403,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Rechercher par nom, email, Discord..."
-              className="w-full rounded-xl border border-white/10 bg-[#16181f] pl-9 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#0055ff]"
+              className="w-full rounded-xl border border-white/10 bg-[#16181f] pl-9 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00C805]"
             />
           </div>
         </div>
@@ -771,7 +771,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
             rows={5}
             maxLength={2000}
             placeholder="Ajouter une information à retenir…"
-            className="w-full resize-y rounded-xl border border-white/10 bg-black/30 p-3 text-sm text-white outline-none focus:border-blue-500"
+            className="w-full resize-y rounded-xl border border-white/10 bg-black/30 p-3 text-sm text-white outline-none focus:border-[#00C805]"
           />
           <div className="flex justify-end gap-2">
             <button
@@ -816,7 +816,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
             rows={4}
             placeholder="Écrire un message…" enterKeyHint="send"
             enterKeyHint="send"
-            className="w-full resize-y rounded-xl border border-white/10 bg-black/30 p-3 text-sm text-white outline-none focus:border-blue-500"
+            className="w-full resize-y rounded-xl border border-white/10 bg-black/30 p-3 text-sm text-white outline-none focus:border-[#00C805]"
           />
           <div className="flex justify-end gap-2">
             <button

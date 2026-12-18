@@ -2389,7 +2389,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
               setPreviewMode("admin");
               setIsPreviewMenuOpen(false);
             }}
-            className="w-full flex items-center justify-center gap-2 rounded-xl border border-blue-400/30 bg-blue-500/10 px-3.5 py-2.5 text-xs font-semibold text-blue-200 hover:bg-blue-500/20 transition-colors"
+            className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#00C805]/30 bg-[#00C805]/10 px-3.5 py-2.5 text-xs font-semibold text-[#00C805] hover:bg-[#00C805]/20 transition-colors"
           >
             <Eye className="size-3.5" />
             Revenir en mode Administrateur
@@ -2823,15 +2823,15 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                 className="relative group flex items-center justify-center w-full px-2"
               >
                 {isActive && (
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-7 bg-blue-500 rounded-r-full shadow-sm shadow-blue-500/50" />
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-7 bg-[#00C805] rounded-r-full shadow-sm shadow-[#00C805]/50" />
                 )}
 
                 <button
                   onClick={() => handleRailCompanySelect(item)}
                   className={`size-11 rounded-2xl flex items-center justify-center transition-all cursor-pointer relative overflow-hidden select-none ${
                     isActive
-                      ? "ring-2 ring-blue-500 scale-105 shadow-lg shadow-blue-500/20"
-                      : "border border-white/10 hover:border-blue-400/50 hover:scale-105 opacity-85 hover:opacity-100"
+                      ? "ring-2 ring-[#00C805] scale-105 shadow-lg shadow-[#00C805]/20"
+                      : "border border-white/10 hover:border-[#00C805]/50 hover:scale-105 opacity-85 hover:opacity-100"
                   }`}
                   title={item.companyName || item.name}
                 >
@@ -3321,11 +3321,11 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                                     disabled={hasVoted}
                                     onClick={() => handleVoteOnPoll(post, optionIndex)}
                                     aria-pressed={votedPollsMap[post.id] === optionIndex}
-                                    className="relative flex w-full items-center justify-between overflow-hidden rounded-lg border border-white/10 px-3 py-2.5 text-left text-xs text-zinc-200 transition-colors hover:border-blue-400/50 hover:bg-blue-400/5 disabled:cursor-default"
+                                    className="relative flex w-full items-center justify-between overflow-hidden rounded-lg border border-white/10 px-3 py-2.5 text-left text-xs text-zinc-200 transition-colors hover:border-[#00C805]/50 hover:bg-[#00C805]/5 disabled:cursor-default"
                                   >
                                     <span
                                       aria-hidden="true"
-                                      className="absolute inset-y-0 left-0 bg-blue-500/15"
+                                      className="absolute inset-y-0 left-0 bg-[#00C805]/15"
                                       style={{ width: `${percentage}%` }}
                                     />
                                     <span className="relative min-w-0 flex-1 break-words pr-3">
@@ -3472,12 +3472,12 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                                     }))
                                   }
                                   placeholder="Écrire un commentaire..."
-                                  className="flex-1 rounded-lg border border-white/10 bg-[#16171b] px-3 py-1.5 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-blue-500"
+                                  className="flex-1 rounded-lg border border-white/10 bg-[#16171b] px-3 py-1.5 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#00C805]"
                                 />
                                 <button
                                   type="submit"
                                   disabled={!(commentInputMap[post.id] || "").trim()}
-                                  className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white font-medium text-xs transition-colors cursor-pointer"
+                                  className="px-3 py-1.5 rounded-lg bg-[#00C805] hover:bg-[#00A804] disabled:opacity-40 text-[#080A09] font-medium text-xs transition-colors cursor-pointer"
                                 >
                                   Envoyer
                                 </button>
@@ -3881,7 +3881,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
             onClick={() => setIsPostComposerOpen(true)}
             aria-label="Créer une publication"
             title="Créer une publication"
-            className="absolute bottom-6 right-6 z-30 flex size-14 items-center justify-center rounded-full bg-blue-600 text-white shadow-xl shadow-blue-950/50 transition-all hover:scale-105 hover:bg-blue-500 focus:outline-none cursor-pointer"
+            className="absolute bottom-6 right-6 z-30 flex size-14 items-center justify-center rounded-full bg-[#00C805] text-[#080A09] shadow-xl shadow-[#00C805]/20 transition-all hover:scale-105 hover:bg-[#00A804] focus:outline-none cursor-pointer"
           >
             <PenLine className="size-6" />
           </button>

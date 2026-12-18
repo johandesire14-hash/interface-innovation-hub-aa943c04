@@ -293,7 +293,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
       <div className="space-y-3">
         {isLoadingDeals ? (
           <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-12 text-center text-xs text-zinc-400 flex flex-col items-center gap-2">
-            <Loader2 className="size-5 animate-spin text-[#0055ff]" />
+            <Loader2 className="size-5 animate-spin text-[#00C805]" />
             <span>Chargement des partenariats...</span>
           </div>
         ) : filteredDeals.length === 0 ? (
@@ -388,7 +388,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
 
                 {deal.contactEmail && (
                   <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 font-mono">
-                    <Send className="size-3 text-[#0055ff]" />
+                    <Send className="size-3 text-[#00C805]" />
                     <span>{deal.contactEmail}</span>
                   </div>
                 )}
@@ -408,7 +408,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
           
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
-              <Handshake className="size-5 text-[#0055ff]" />
+              <Handshake className="size-5 text-[#00C805]" />
               <h3 className="text-base font-bold text-white">Initier un Partenariat B2B</h3>
             </div>
             <button
@@ -437,7 +437,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
                 onChange={(e) => setNewPartnerName(e.target.value)}
                 placeholder="Ex: Skylit Trading, Alex Growth, Mansa Media..."
                 required
-                className="w-full rounded-xl border border-white/10 bg-[#181a20] p-2.5 text-white outline-none focus:border-[#0055ff]"
+                className="w-full rounded-xl border border-white/10 bg-[#181a20] p-2.5 text-white outline-none focus:border-[#00C805]"
               />
             </div>
 
@@ -448,7 +448,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
               <select
                 value={newDealType}
                 onChange={(e) => setNewDealType(e.target.value as any)}
-                className="w-full rounded-xl border border-white/10 bg-[#181a20] p-2.5 text-white outline-none focus:border-[#0055ff]"
+                className="w-full rounded-xl border border-white/10 bg-[#181a20] p-2.5 text-white outline-none focus:border-[#00C805]"
               >
                 <option value="cross_promo">Échange de Visibilité & Cross-Promo (Discord / Telegram)</option>
                 <option value="co_branding">Co-Branding de Produit (Pack Commun)</option>
@@ -467,7 +467,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
                 onChange={(e) => setNewDescription(e.target.value)}
                 placeholder="Détaillez les bénéfices mutuels, la portée attendue et les modalités de partage..."
                 required
-                className="w-full rounded-xl border border-white/10 bg-[#181a20] p-2.5 text-white outline-none focus:border-[#0055ff] resize-none"
+                className="w-full rounded-xl border border-white/10 bg-[#181a20] p-2.5 text-white outline-none focus:border-[#00C805] resize-none"
               />
             </div>
 
@@ -480,7 +480,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
                 value={newContactEmail}
                 onChange={(e) => setNewContactEmail(e.target.value)}
                 placeholder="contact@partenaire.com ou @handle"
-                className="w-full rounded-xl border border-white/10 bg-[#181a20] p-2.5 text-white outline-none focus:border-[#0055ff]"
+                className="w-full rounded-xl border border-white/10 bg-[#181a20] p-2.5 text-white outline-none focus:border-[#00C805]"
               />
             </div>
 

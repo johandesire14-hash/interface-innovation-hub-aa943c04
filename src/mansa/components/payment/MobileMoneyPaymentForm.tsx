@@ -150,9 +150,9 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
                 type="button"
                 id={`operator-btn-${op.id}`}
                 onClick={() => setSelectedOperatorId(op.id)}
-                className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer flex items-center justify-between ${
+                  className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer flex items-center justify-between ${
                   isSelected
-                    ? "bg-amber-400/15 border-amber-400 text-white shadow-sm shadow-amber-400/20"
+                    ? "bg-[#00C805]/15 border-[#00C805] text-white shadow-sm shadow-[#00C805]/20"
                     : "bg-[#1b1e2a] border-white/10 text-zinc-300 hover:bg-white/5 hover:border-white/20"
                 }`}
               >
@@ -160,7 +160,7 @@ export const MobileMoneyPaymentForm: React.FC<MobileMoneyPaymentFormProps> = ({
                   <BrandLogo name={op.id} className="size-8" />
                   <span>{op.name}</span>
                 </div>
-                {isSelected && <Check className="size-3.5 text-amber-400 shrink-0" />}
+                {isSelected && <Check className="size-3.5 text-[#00C805] shrink-0" />}
               </button>
             );
           })}

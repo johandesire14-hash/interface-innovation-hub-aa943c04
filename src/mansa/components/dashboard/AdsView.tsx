@@ -276,7 +276,7 @@ export const AdsView: React.FC<AdsViewProps> = ({ lang = "fr", currency = "XAF" 
           
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
-              <Megaphone className="size-5 text-[#0055ff]" />
+              <Megaphone className="size-5 text-[#00C805]" />
               <h3 className="text-base font-bold text-white">Lancer une Campagne Sponsorisée</h3>
             </div>
             <button
@@ -295,7 +295,7 @@ export const AdsView: React.FC<AdsViewProps> = ({ lang = "fr", currency = "XAF" 
                 value={campName}
                 onChange={(e) => setCampName(e.target.value)}
                 placeholder="ex: Mise en avant Mansa - Pass VIP Football"
-                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#0055ff]"
+                className="w-full rounded-xl border border-white/10 bg-[#16181f] p-2.5 text-white outline-none focus:border-[#00C805]"
                 required
               />
             </div>
@@ -323,7 +323,7 @@ export const AdsView: React.FC<AdsViewProps> = ({ lang = "fr", currency = "XAF" 
                 value={campBudget}
                 onChange={(e) => setCampBudget(e.target.value)}
                 placeholder={`ex: 5000`}
-                className="w-full rounded-xl border border-white/10 bg-[#16181f] px-3 py-2 font-mono text-white outline-none focus:border-[#0055ff]"
+                className="w-full rounded-xl border border-white/10 bg-[#16181f] px-3 py-2 font-mono text-white outline-none focus:border-[#00C805]"
                 required
               />
             </div>

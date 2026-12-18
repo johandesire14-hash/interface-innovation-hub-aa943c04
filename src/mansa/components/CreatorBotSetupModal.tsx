@@ -293,7 +293,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
                   type="button"
                   onClick={() => setTelegramEnabled(!telegramEnabled)}
                   className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-                    telegramEnabled ? "bg-[#229ED9]" : "bg-[#252830]"
+                    telegramEnabled ? "bg-[#00C805]" : "bg-[#252830]"
                   }`}
                 >
                   <span
@@ -332,7 +332,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
                         <button
                           type="button"
                           onClick={handleCopyTelegramBotName}
-                          className="text-[10px] text-[#229ED9] hover:underline font-semibold cursor-pointer flex items-center gap-1"
+                          className="text-[10px] text-[#00C805] hover:underline font-semibold cursor-pointer flex items-center gap-1"
                         >
                           {copiedTelegramName ? <Check className="size-3" /> : <Copy className="size-3" />}
                           <span>{copiedTelegramName ? "Nom du bot copié !" : "Copier @MansaAccess_Bot"}</span>
@@ -411,7 +411,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
                             }}
                             className={`flex items-center justify-between p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                               isSelected
-                                ? "border-[#229ED9] bg-[#229ED9]/15 text-white"
+                                ? "border-[#00C805] bg-[#00C805]/15 text-white"
                                 : "border-white/10 bg-[#12141a] text-zinc-400 hover:text-white"
                             }`}
                           >
@@ -421,7 +421,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
                               <span className="text-[10px] text-zinc-500">({chan.memberCount} membres)</span>
                             </div>
                             {isSelected && (
-                              <span className="text-[10px] font-bold text-[#229ED9] flex items-center gap-1">
+                              <span className="text-[10px] font-bold text-[#00C805] flex items-center gap-1">
                                 <Check className="size-3" />
                                 <span>Lié à l'offre</span>
                               </span>
@@ -453,7 +453,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
                   type="button"
                   onClick={() => setDiscordEnabled(!discordEnabled)}
                   className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-                    discordEnabled ? "bg-[#5865F2]" : "bg-[#252830]"
+                    discordEnabled ? "bg-[#00C805]" : "bg-[#252830]"
                   }`}
                 >
                   <span
@@ -483,7 +483,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
                         href={DISCORD_BOT_INVITE_URL}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-xs transition-colors cursor-pointer"
+                        className="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#00C805] hover:bg-[#00A804] text-[#080A09] font-bold text-xs transition-colors cursor-pointer"
                       >
                         <Bot className="size-4" />
                         <span>Inviter le Bot Mansa sur mon serveur Discord</span>
@@ -518,7 +518,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
                           value={discordRoleName}
                           onChange={(e) => setDiscordRoleName(e.target.value)}
                           placeholder="ex. Membre VIP, Trader Pro"
-                          className="w-full rounded-xl border border-white/10 bg-[#101114] px-3 py-2 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#5865F2]"
+                          className="w-full rounded-xl border border-white/10 bg-[#101114] px-3 py-2 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#00C805]"
                         />
                       </div>
 
@@ -531,7 +531,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
                           value={discordServerId}
                           onChange={(e) => setDiscordServerId(e.target.value)}
                           placeholder="ex. 1541827769003151382"
-                          className="w-full rounded-xl border border-white/10 bg-[#101114] px-3 py-2 text-xs text-white font-mono placeholder-zinc-500 outline-none focus:border-[#5865F2]"
+                          className="w-full rounded-xl border border-white/10 bg-[#101114] px-3 py-2 text-xs text-white font-mono placeholder-zinc-500 outline-none focus:border-[#00C805]"
                         />
                       </div>
                     </div>
@@ -563,13 +563,7 @@ export const CreatorBotSetupModal: React.FC<CreatorBotSetupModalProps> = ({
             <button
               type="button"
               onClick={handleSave}
-              className={`px-5 py-2 rounded-xl text-xs font-bold text-white transition-all shadow-md cursor-pointer flex items-center gap-1.5 ${
-                effectiveMode === "telegram"
-                  ? "bg-[#229ED9] hover:bg-[#1c8ec4]"
-                  : effectiveMode === "discord"
-                  ? "bg-[#5865F2] hover:bg-[#4752c4]"
-                  : "bg-[#0055ff] hover:bg-[#0047d6]"
-              }`}
+              className="px-5 py-2 rounded-xl bg-[#00C805] hover:bg-[#00A804] text-[#080A09] text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-1.5"
             >
               <Check className="size-4" />
               <span>
