@@ -1104,6 +1104,14 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
     return isJoinedLocally === true;
   }, [currentSub.isCommunityPreview, isJoinedLocally]);
 
+  const canManageMembership = isCompanyOwner || isEnterpriseJoined;
+
+  React.useEffect(() => {
+    if (!canManageMembership && isManageMembershipModalOpen) {
+      setIsManageMembershipModalOpen(false);
+    }
+  }, [canManageMembership, isManageMembershipModalOpen]);
+
   // Handler: Join enterprise
   const handleJoinEnterprise = async () => {
     if (isCompanyOwner) return;
@@ -2726,7 +2734,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
   // One unified list for the left rail, deduplicated by company ID.
   const railCompanies = React.useMemo(() => {
-    const rawList = (allSubscriptions || []).filter((s) => s.hasJoined !== false);
+    const rawList = (allSubscriptions || []).filter((s) => s.hasJoined === true);
     const userKey = user?.uid || user?.email || "default";
     let leftIds: string[] = [];
     try {
@@ -3064,7 +3072,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                               <span>SIGNALER</span>
                             </button>
 
-                            {!isCompanyOwner && (
+                            {!isCompanyOwner && isEnterpriseJoined && (
                               <>
                                 {/* Action 3 : GÉRER L'ADHÉSION */}
                                 <button
@@ -4269,7 +4277,7 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
       )}
 
       {/* Mini-page / Modal Dédiée : Gérer l'Adhésion */}
-      {!isCompanyOwner && (
+      {!isCompanyOwner && isEnterpriseJoined && (
         <ManageMembershipModal
           isOpen={isManageMembershipModalOpen}
           onClose={() => setIsManageMembershipModalOpen(false)}
