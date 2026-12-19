@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, FileText, Pencil, Plus, Replace, Trash2, Upload, X } from "lucide-react";
+import { FileText, Pencil, Plus, Replace, Trash2, Upload, X } from "lucide-react";
+import { SubpageHeader } from "../common/SubpageHeader";
 import { supabase } from "../../services/supabase";
 import { uploadOfferFile, deleteOfferFile } from "../../services/supabaseStorageService";
 
@@ -335,20 +336,7 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-5">
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-        <button
-          type="button"
-          onClick={onBack}
-          className="flex items-center gap-2 text-zinc-300 hover:text-white transition-colors cursor-pointer group"
-        >
-          <div className="p-1 rounded-lg hover:bg-white/5 text-zinc-400 group-hover:text-white">
-            <ChevronLeft className="size-5" />
-          </div>
-          <span className="text-sm font-semibold text-zinc-300 group-hover:text-white">
-            Retour à l'accueil
-          </span>
-        </button>
-      </div>
+      <SubpageHeader title="Fichiers du produit" onBack={onBack} fallbackHref="/app" />
 
       {screen === "library" ? (
         <>
@@ -357,7 +345,6 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
               <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                 Application Fichiers
               </div>
-              <h1 className="mt-1 text-2xl font-bold text-white">Fichiers du produit</h1>
             </div>
             <button
               type="button"
@@ -463,16 +450,7 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
         </>
       ) : screen === "add" ? (
         <div className="space-y-4">
-          <button
-            type="button"
-            onClick={() => setScreen("library")}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-white"
-          >
-            <ChevronLeft className="size-4" /> Retour aux fichiers
-          </button>
-          <div>
-            <h1 className="text-2xl font-bold text-white">Ajouter un fichier</h1>
-          </div>
+          <SubpageHeader title="Ajouter un fichier" onBack={() => setScreen("library")} fallbackHref="/app" />
           <label className="flex min-h-52 cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-blue-500/40 bg-blue-500/5 px-6 text-center transition-colors hover:bg-blue-500/10">
             <input
               type="file"
@@ -531,19 +509,14 @@ export const FilesWorkspace: React.FC<FilesWorkspaceProps> = ({
         </div>
       ) : (
         <div className="space-y-4">
-          <button
-            type="button"
-            onClick={() => setScreen("library")}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-white"
-          >
-            <ChevronLeft className="size-4" /> Retour aux fichiers
-          </button>
+          <SubpageHeader
+            title={editMode === "rename" ? "Renommer le fichier" : "Remplacer le fichier"}
+            onBack={() => setScreen("library")}
+            fallbackHref="/app"
+          />
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-bold text-white">
-                {editMode === "rename" ? "Renommer le fichier" : "Remplacer le fichier"}
-              </h1>
-              <p className="mt-1 text-xs text-zinc-400">{editingFile?.name}</p>
+              <p className="text-sm font-semibold text-zinc-300">{editingFile?.name}</p>
             </div>
             <button
               type="button"

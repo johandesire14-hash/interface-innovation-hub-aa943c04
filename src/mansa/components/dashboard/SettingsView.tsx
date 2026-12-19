@@ -20,6 +20,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import { AccountSettingsModal } from "../common/AccountSettingsModal";
+import { BackButton } from "../common/BackButton";
 import { DEFAULT_PAYMENT_METHODS, PaymentMethodsTemplate } from "../common/PaymentMethodsTemplate";
 import { BrandLogo } from "../common/BrandLogo";
 import {
@@ -553,13 +554,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           )}
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setCompanySettingsSection("menu")}
-              className="rounded-lg px-2 py-1 text-xs font-semibold text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
-            >
-              ← Paramètres
-            </button>
+            <BackButton
+              onBack={() => setCompanySettingsSection("menu")}
+              ariaLabel="Retour aux paramètres"
+            />
             <span className="text-xs text-zinc-600">/</span>
             <span className="text-xs font-semibold text-[#00C805]">
               {companySettingsSection === "general" ? "Général" : "Paiement"}

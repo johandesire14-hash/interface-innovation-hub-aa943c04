@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { AfhubLogo } from "@/mansa/components/AfhubLogo";
+import { SubpageHeader } from "@/mansa/components/common/SubpageHeader";
 
 const ONBOARDING_STORAGE_KEY = "mansa_onboarding_draft";
 
@@ -80,28 +81,35 @@ function OnboardingRoute() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#0d0f10] text-[#f2f4f5] flex flex-col">
-      <header className="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-6 flex items-center justify-between">
-        <button
-          type="button"
-          onClick={() => (step === 2 ? (setError(null), setStep(1)) : void navigate({ to: "/" }))}
-          className="inline-flex items-center gap-2 text-sm text-[#9ba3aa] hover:text-[#f2f4f5] transition-colors"
-        >
-          <ArrowLeft className="size-4" />
-          <span>{step === 2 ? "Retour" : "Accueil"}</span>
-        </button>
-        <AfhubLogo />
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-medium text-[#9ba3aa]">Étape {step} / 2</span>
-          <button
-            type="button"
-            onClick={() => void navigate({ to: "/login", search: { mode: "signup" } })}
-            className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-[#9ba3aa] transition-colors hover:border-white/30 hover:text-[#f2f4f5]"
+    <div className="min-h-dvh w-full bg-[#050505] text-[#f2f4f5] flex flex-col">
+      <SubpageHeader
+        title={step === 1 ? "Démarrer" : "Nommer votre entreprise"}
+        onBack={() => (step === 2 ? (setError(null), setStep(1)) : void navigate({ to: "/" }))}
+        fallbackHref="/"
+        rightAction={
+          <span
+            className="text-[10px] font-semibold text-zinc-400"
+            aria-label={`Étape ${step} sur 2`}
           >
-            Ignorer
-          </button>
+            {step}/2
+          </span>
+        }
+      />
+      <div className="w-full max-w-2xl mx-auto px-4 pt-5 sm:px-6">
+        <div className="flex items-center justify-between">
+          <AfhubLogo />
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-medium text-[#9ba3aa]">Étape {step} / 2</span>
+            <button
+              type="button"
+              onClick={() => void navigate({ to: "/login", search: { mode: "signup" } })}
+              className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-[#9ba3aa] transition-colors hover:border-white/30 hover:text-[#f2f4f5]"
+            >
+              Ignorer
+            </button>
+          </div>
         </div>
-      </header>
+      </div>
 
       <main className="flex-1 flex items-center justify-center px-4 sm:px-6 pt-10 pb-44">
         <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#15181b] p-6 sm:p-8 shadow-2xl">

@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
-  ArrowLeft,
   Check,
   Copy,
   CheckCircle2,
@@ -39,6 +38,7 @@ import { PersonalAffiliateRevenue } from "./PersonalAffiliateRevenue";
 import { matchesAffiliateSale } from "./affiliatePresentation";
 import { UserProfileLink } from "../common/UserProfileLink";
 import { ProductAffiliateSharePage } from "./ProductAffiliateSharePage";
+import { SubpageHeader } from "../common/SubpageHeader";
 
 interface AffiliatesViewProps {
   lang?: "fr" | "en";
@@ -202,16 +202,15 @@ export const AffiliatesView: React.FC<AffiliatesViewProps> = ({ currency = "XOF"
   if (selectedProduct) {
     return (
       <main
-        className="min-h-screen pb-16 text-white"
+        className="min-h-dvh bg-[#050505] pb-16 text-white"
         aria-label="Conditions du programme de parrainage"
       >
-        <button
-          type="button"
-          onClick={cancelConditions}
-          className="mb-5 inline-flex items-center gap-2 rounded-lg px-1 py-2 text-sm text-zinc-300 hover:text-white"
-        >
-          <ArrowLeft className="size-4" /> Retour aux produits
-        </button>
+        <SubpageHeader
+          title="Conditions de parrainage"
+          onBack={cancelConditions}
+          fallbackHref="/app"
+          className="mb-5"
+        />
         <section className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-[#15171d] p-5 sm:p-8">
           <div className="mb-5 flex items-start gap-3">
             {selectedProduct.coverImage ? (

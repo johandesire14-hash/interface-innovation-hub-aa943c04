@@ -4,7 +4,6 @@ import {
   Home,
   MessageSquare,
   ChevronDown,
-  ChevronLeft,
   ChevronRight,
   ArrowRight,
   ShieldCheck,
@@ -72,6 +71,8 @@ import {
 import { ConnectedAppsView, TelegramIcon, DiscordIcon } from "./ConnectedAppsView";
 import { SupportInboxView } from "./SupportInboxView";
 import { UserProfileLink } from "../common/UserProfileLink";
+import { SubpageHeader } from "../common/SubpageHeader";
+import { BackButton } from "../common/BackButton";
 import { OfferCheckoutModal, CreatorPlatformOffer } from "./OfferCheckoutModal";
 import { ProductAffiliateSharePage } from "./ProductAffiliateSharePage";
 import { ProductShareButton } from "./ProductShareButton";
@@ -2716,16 +2717,16 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
 
         {isMobile && onBackToPersonal && (
           <div className="pt-2 border-t border-white/5">
-            <button
-              onClick={() => {
-                setIsMobileSidebarOpen(false);
-                onBackToPersonal();
-              }}
-              className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 transition-colors cursor-pointer min-h-[44px]"
-            >
-              <ChevronLeft className="size-4 text-zinc-400" />
+            <div className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs text-zinc-300 bg-white/5 min-h-[44px]">
+              <BackButton
+                onBack={() => {
+                  setIsMobileSidebarOpen(false);
+                  onBackToPersonal();
+                }}
+                ariaLabel="Retour à Mon Espace Personnel"
+              />
               <span>Mon Espace Personnel</span>
-            </button>
+            </div>
           </div>
         )}
       </div>
@@ -2921,18 +2922,14 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
               <>
                 <div className="flex lg:hidden items-center gap-3 border-b border-white/[0.08] bg-[#0a0b0d] px-4 py-3">
                   {(isEnterpriseJoined || canManageCompany) && (
-                    <button
-                      type="button"
-                      onClick={handleReturnToCommunity}
-                      className="flex size-9 items-center justify-center rounded-xl text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
-                      aria-label={
+                    <BackButton
+                      onBack={handleReturnToCommunity}
+                      ariaLabel={
                         currentSub.isCommunityPreview
                           ? "Retour à Découvrir"
                           : "Retour à la communauté"
                       }
-                    >
-                      <ChevronLeft className="size-5" />
-                    </button>
+                    />
                   )}
                   <h1 className="text-base font-semibold text-white">Accueil</h1>
                 </div>
@@ -3661,20 +3658,16 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                 />
               ) : (
                 <div className="max-w-3xl mx-auto w-full space-y-4">
-                  <button
-                    type="button"
-                    onClick={() => {
+                  <SubpageHeader
+                    title="Telegram"
+                    onBack={() => {
                       setActiveTab("accueil");
                       setCompanyTab("accueil");
                       setIsMobileCompanyNavOpen(true);
                       setIsMobileSidebarOpen(false);
                     }}
-                    className="inline-flex items-center gap-2 rounded-lg p-2 text-sm font-semibold text-zinc-300 transition hover:bg-white/[0.06] hover:text-white"
-                    aria-label="Retour à l’accueil"
-                  >
-                    <ChevronLeft className="size-4" />
-                    Retour
-                  </button>
+                    fallbackHref="/app"
+                  />
                   <div className="rounded-2xl border border-[#229ED9]/30 bg-[#11151b] p-5">
                     <h2 className="text-base font-bold text-white flex items-center gap-2">
                       <TelegramIcon className="size-5" /> Vos accès Telegram
@@ -3722,32 +3715,6 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         {/* ============================================================ */}
         {activeTab === "applications" && (
           <div className="flex-1 flex flex-col h-full bg-[#0a0b0e] overflow-y-auto">
-            {/* Top header on mobile for opening sidebar if on small screen */}
-            <div className="lg:hidden w-full h-12 px-3 border-b border-white/[0.08] bg-[#0c0d11] flex items-center justify-between shrink-0 select-none">
-              {connectedAppsSubView === "catalog" || connectedAppsSubView === "fan_purchases" ? (
-                <button
-                  onClick={() => {
-                    setActiveTab("accueil");
-                    setCompanyTab("accueil");
-                    setIsMobileCompanyNavOpen(true);
-                    setIsMobileSidebarOpen(false);
-                  }}
-                  className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center"
-                  title="Retour à la navigation de l’entreprise"
-                  aria-label="Retour à la navigation de l’entreprise"
-                >
-                  <ChevronLeft className="size-4" />
-                </button>
-              ) : (
-                <div className="min-w-[38px]" />
-              )}
-              <div className="flex items-center gap-2">
-                <Plus className="size-4 text-blue-400" />
-                <span className="text-xs font-bold text-white">Applications</span>
-              </div>
-              <div className="w-8" />
-            </div>
-
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
               <ConnectedAppsView
                 lang={lang}
@@ -3792,34 +3759,6 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
         {/* ============================================================ */}
         {activeTab === "discord" && (
           <div className="flex-1 flex flex-col h-full bg-[#0a0b0e] overflow-y-auto">
-            {/* Top header on mobile for opening sidebar if on small screen */}
-            <div className="lg:hidden w-full h-12 px-3 border-b border-white/[0.08] bg-[#0c0d11] flex items-center justify-between shrink-0 select-none">
-              {connectedAppsSubView === "catalog" ||
-              connectedAppsSubView === "fan_purchases" ||
-              !canManageCompany ? (
-                <button
-                  onClick={() => {
-                    setActiveTab("accueil");
-                    setCompanyTab("accueil");
-                    setIsMobileCompanyNavOpen(true);
-                    setIsMobileSidebarOpen(false);
-                  }}
-                  className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center"
-                  title="Retour à la navigation de l’entreprise"
-                  aria-label="Retour à la navigation de l’entreprise"
-                >
-                  <ChevronLeft className="size-4" />
-                </button>
-              ) : (
-                <div className="min-w-[38px]" />
-              )}
-              <div className="flex items-center gap-2">
-                <DiscordIcon className="size-4" />
-                <span className="text-xs font-bold text-white">Discord</span>
-              </div>
-              <div className="w-8" />
-            </div>
-
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
               {canManageCompany ? (
                 <ConnectedAppsView
@@ -3838,6 +3777,16 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                 />
               ) : (
                 <div className="max-w-3xl mx-auto w-full space-y-4">
+                  <SubpageHeader
+                    title="Discord"
+                    onBack={() => {
+                      setActiveTab("accueil");
+                      setCompanyTab("accueil");
+                      setIsMobileCompanyNavOpen(true);
+                      setIsMobileSidebarOpen(false);
+                    }}
+                    fallbackHref="/app"
+                  />
                   <div className="rounded-2xl border border-[#5865F2]/30 bg-[#11151b] p-5">
                     <h2 className="text-base font-bold text-white flex items-center gap-2">
                       <DiscordIcon className="size-5" /> Vos accès Discord

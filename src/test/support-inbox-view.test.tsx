@@ -68,8 +68,7 @@ describe("SupportInboxView", () => {
     fireEvent.click(screen.getByRole("button", { name: "Envoyer" }));
     expect(onSendMessage).toHaveBeenCalledWith(conversation, "Bonjour, j’ai besoin d’aide.");
 
-    const backButton = screen.getByRole("button", { name: "Retour" });
-    expect(backButton).not.toHaveClass("lg:hidden");
+    const backButton = screen.getByRole("button", { name: "Retour à Chats de support" });
     fireEvent.click(backButton);
     expect(onBack).toHaveBeenCalledOnce();
   });

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
-import { ArrowLeft, MessageSquare, Search, Send, UserRound } from "lucide-react";
+import { MessageSquare, Search, Send, UserRound } from "lucide-react";
 import { UserProfileLink } from "../common/UserProfileLink";
+import { SubpageHeader } from "../common/SubpageHeader";
 
 const formatMessageTime = (value?: string) => {
   if (!value) return "";
@@ -99,9 +100,6 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
   const heightClass = "h-[calc(100dvh-140px)] min-h-0";
   const safeAreaClass = safeArea ? "mansa-keyboard-scroll mansa-safe-bottom" : "";
   const heading = isPersonal ? "Assistance" : "Chats de support";
-  const subtitle = isPersonal
-    ? "Vos demandes d’assistance"
-    : `Assistance de ${companyName || "votre entreprise"}`;
 
   const handleSend = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -113,28 +111,14 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
 
   return (
     <div
-      className={`mansa-support-inbox ${safeAreaClass} mx-auto flex w-full ${heightClass} max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#050505] animate-in fade-in duration-200`}
+      className={`mansa-support-inbox ${safeAreaClass} mx-auto flex min-h-dvh w-full ${heightClass} max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#050505] animate-in fade-in duration-200`}
     >
-      <header className="flex shrink-0 items-center justify-between border-b border-white/10 bg-[#050505] px-4 py-3">
-        <div className="flex items-center gap-3">
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-medium text-zinc-300 hover:bg-white/[0.06] hover:text-white"
-              aria-label="Retour"
-            >
-              <ArrowLeft className="size-4" />
-              <span>Retour</span>
-            </button>
-          )}
-          <div>
-            <h1 className="text-sm font-bold text-white">{heading}</h1>
-            <p className="text-[11px] text-zinc-500">{subtitle}</p>
-          </div>
-        </div>
-        {headerAction}
-      </header>
+      <SubpageHeader
+        title={heading}
+        onBack={onBack}
+        fallbackHref="/app"
+        rightAction={headerAction}
+      />
       {settingsContent}
       <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[300px_1fr]">
         <aside
@@ -226,32 +210,11 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
             </div>
           ) : (
             <>
-              <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
-                <button
-                  type="button"
-                  onClick={() => onSelectConversation(null)}
-                  className="rounded-lg p-2 text-zinc-400 hover:bg-white/[0.06] hover:text-white lg:hidden"
-                  aria-label="Retour à la liste"
-                >
-                  <ArrowLeft className="size-4" />
-                </button>
-
-                <div>
-                  {isMember ? (
-                    <div className="text-sm font-semibold text-white">{companyName}</div>
-                  ) : (
-                    <UserProfileLink
-                      userId={selectedConversation.memberUid}
-                      className="text-sm font-semibold text-white"
-                    >
-                      {selectedConversation.memberName}
-                    </UserProfileLink>
-                  )}
-                  <div className="text-[11px] text-zinc-500">
-                    {isMember ? "Assistance officielle" : selectedConversation.memberEmail}
-                  </div>
-                </div>
-              </div>
+              <SubpageHeader
+                title={isMember ? companyName || "Assistance" : selectedConversation.memberName}
+                onBack={() => onSelectConversation(null)}
+                fallbackHref="/app"
+              />
               <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 sm:p-5">
                 {selectedConversation.messages.map((item, index) => {
                   const isOutgoing = isMember

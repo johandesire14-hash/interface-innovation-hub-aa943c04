@@ -13,7 +13,6 @@ import {
   AlertCircle,
   Search,
   X,
-  ChevronLeft,
   DollarSign,
   MapPin,
   Store,
@@ -33,6 +32,7 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
+import { BackButton } from "./BackButton";
 import {
   getUserProfile,
   updateUserProfile,
@@ -646,7 +646,11 @@ export const AccountSettingsModal: React.FC<AccountSettingsModalProps> = ({
         {/* Top Header Bar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] shrink-0">
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => setMobileMenuOpen(true)} className="md:hidden rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white" aria-label="Retour aux paramètres"><ChevronLeft className="size-4" /></button>
+            <BackButton
+              onBack={() => setMobileMenuOpen(true)}
+              ariaLabel="Retour aux paramètres"
+              className="md:hidden"
+            />
             <h1 className="text-base font-bold text-white capitalize">
               {activeTab === "profil" && "Profil"}
               {activeTab === "invitations" && "Invitations"}

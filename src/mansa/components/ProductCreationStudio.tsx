@@ -1,7 +1,6 @@
 // @ts-nocheck
 import React, { useState, useEffect, useRef } from "react";
 import {
-  X,
   Monitor,
   Smartphone,
   Users,
@@ -44,6 +43,7 @@ import { AudioPreview30sPlayer } from "./common/AudioPreview30sPlayer";
 import { siteUrl } from "@/lib/site";
 import { getUserFacingErrorMessage } from "../utils/userFacingError";
 import { CheckoutPreviewModal } from "./dashboard/CheckoutPreviewModal";
+import { SubpageHeader } from "./common/SubpageHeader";
 import { ProductShareButton } from "./dashboard/ProductShareButton";
 import { getStoredTelegramChannels, TelegramChannelItem } from "../utils/telegramStorage";
 import type { Company } from "../types";
@@ -803,25 +803,16 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
   const currencyConfig = SUPPORTED_CURRENCIES[currentCurrency] || SUPPORTED_CURRENCIES.USD;
 
   return (
-    <div className="mansa-viewport mansa-safe-bottom fixed inset-0 z-50 flex flex-col bg-[#0b0c0e] text-[#eeeeee] font-sans antialiased overflow-hidden selection:bg-[#00C805]/30 selection:text-[#00C805]">
+    <div className="mansa-viewport mansa-safe-bottom fixed inset-0 z-50 flex min-h-dvh flex-col bg-[#050505] text-[#eeeeee] font-sans antialiased overflow-hidden selection:bg-[#00C805]/30 selection:text-[#00C805]">
       {/* 1. TOP HEADER BAR */}
-      <header className="flex h-14 w-full shrink-0 items-center justify-between border-b border-white/[0.08] bg-[#0f1013] px-4 sm:px-6">
-        {/* Left: Close & Back */}
-        <div className="flex items-center gap-3">
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-            title="Fermer"
-          >
-            <X className="size-5" />
-          </button>
-          <span className="text-sm font-bold text-white">
-            {initialData?.id ? "Modifier le produit" : "Ajouter un produit"}
-          </span>
-        </div>
-
-        {/* Center: Device Switcher */}
-        <div className="mansa-tab-list hidden items-center border border-white/10 p-1 text-xs sm:flex">
+      <SubpageHeader
+        title={initialData?.id ? "Modifier le produit" : "Ajouter un produit"}
+        onBack={onClose}
+        fallbackHref="/app"
+      />
+      <div className="flex shrink-0 items-center justify-between border-b border-[#222429] bg-[#050505] px-4 py-2 sm:px-6">
+        {/* Device Switcher */}
+        <div className="mansa-tab-list hidden items-center border border-[#222429] p-1 text-xs sm:flex">
           <button
             type="button"
             aria-pressed={viewMode === "desktop"}
@@ -865,7 +856,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
           </button>
         </div>
 
-        {/* Right: Currency Indicator & Save Button */}
+        {/* Currency Indicator & Save Button */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 text-xs text-zinc-300">
             <span className="hidden sm:inline text-zinc-400 font-mono text-[11px]">Devise :</span>
@@ -891,7 +882,7 @@ export const ProductCreationStudio: React.FC<ProductCreationStudioProps> = ({
             <span>{initialData?.id ? "Enregistrer les modifications" : "Créer un produit"}</span>
           </button>
         </div>
-      </header>
+      </div>
 
       {/* 2. WORKSPACE: vertical flow on mobile, split columns on desktop */}
       <div className="flex flex-1 min-h-0 flex-col overflow-y-auto overflow-x-hidden sm:flex-row sm:overflow-hidden">

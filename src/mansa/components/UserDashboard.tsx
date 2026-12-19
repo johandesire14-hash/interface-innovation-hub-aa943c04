@@ -12,12 +12,10 @@ import {
   LayoutGrid,
   Settings,
   ChevronRight,
-  ChevronLeft,
   ChevronDown,
   Plus,
   User,
   ArrowRight,
-  ArrowLeft,
   ArrowUpRight,
   TrendingUp,
   CreditCard,
@@ -82,6 +80,8 @@ const messageDayLabel = (value?: string) => {
 };
 
 import { useAuth } from "../context/AuthContext";
+import { SubpageHeader } from "./common/SubpageHeader";
+import { BackButton } from "./common/BackButton";
 import { safeStorage } from "../utils/storage";
 import { getUserFacingErrorMessage } from "../utils/userFacingError";
 import { supabase } from "../services/supabase";
@@ -320,13 +320,7 @@ class CreatorAppsErrorBoundary extends React.Component<
             >
               Réessayer
             </button>
-            <button
-              type="button"
-              onClick={this.props.onBack}
-              className="rounded-lg border border-white/10 px-4 py-2 text-xs font-semibold text-zinc-300"
-            >
-              Retour aux applications
-            </button>
+            <BackButton onBack={this.props.onBack} ariaLabel="Retour aux applications" />
           </div>
         </div>
       );
@@ -588,26 +582,14 @@ export const CreatorCoursesWorkspace: React.FC<{
   if (editing) {
     return (
       <div className="min-h-full space-y-5 rounded-2xl border border-white/10 bg-[#0c0d0e] p-5">
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
-          <div>
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#00C805]">
-              Cours & Formations
-            </div>
-            <h1 className="mt-1 text-xl font-bold text-white">
-              {editingCourseId ? "Modifier le cours" : "Créer un cours"}
-            </h1>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setEditing(false);
-              setSelectedVideoFiles({});
-            }}
-            className="rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300"
-          >
-            ← Retour aux cours
-          </button>
-        </div>
+        <SubpageHeader
+          title={editingCourseId ? "Modifier le cours" : "Créer un cours"}
+          onBack={() => {
+            setEditing(false);
+            setSelectedVideoFiles({});
+          }}
+          fallbackHref="/app"
+        />
         {courseCreationStep === "details" ? (
           <section className="mx-auto w-full max-w-3xl space-y-5 rounded-xl border border-white/10 bg-[#121316] p-5">
             <div>
@@ -800,7 +782,7 @@ export const CreatorCoursesWorkspace: React.FC<{
                   disabled={isSaving}
                   className="rounded-xl border border-white/10 px-4 py-2.5 text-xs font-semibold text-zinc-300 hover:bg-white/5 disabled:opacity-40"
                 >
-                  ← Retour aux informations du cours
+                  Informations du cours
                 </button>
                 <button
                   type="button"
@@ -820,26 +802,12 @@ export const CreatorCoursesWorkspace: React.FC<{
 
   return (
     <div className="min-h-full space-y-5">
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-        <button
-          type="button"
-          onClick={onBack}
-          className="flex items-center gap-2 text-zinc-300 hover:text-white transition-colors cursor-pointer group"
-        >
-          <div className="p-1 rounded-lg hover:bg-white/5 text-zinc-400 group-hover:text-white">
-            <ChevronLeft className="size-5" />
-          </div>
-          <span className="text-sm font-semibold text-zinc-300 group-hover:text-white">
-            Retour à l'accueil
-          </span>
-        </button>
-      </div>
+      <SubpageHeader title="Cours & Formations" onBack={onBack} fallbackHref="/app" />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="text-[10px] font-semibold uppercase tracking-wider text-[#00C805]">
             Application Cours & Formations
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-white">Cours & Formations</h1>
           <p className="mt-1 text-xs text-zinc-400">
             Créez et organisez les cours liés à vos offres.
           </p>
@@ -4117,16 +4085,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 </div>
               ) : (
                 <div className="mansa-keyboard-scroll mx-auto flex h-[calc(100dvh-140px)] max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121316]">
-                  <header className="flex shrink-0 items-center justify-between border-b border-white/10 bg-[#16171b] px-4 py-3 sm:px-5">
-                    <div className="flex items-center gap-3">
-                      <div>
-                        <h1 className="text-sm font-bold text-white">Message</h1>
-                        <p className="text-[11px] text-zinc-500">
-                          Conversations privées de la communauté
-                        </p>
-                      </div>
-                    </div>
-                  </header>
+                  <SubpageHeader title="Messages" fallbackHref="/app" />
                   <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[300px_1fr]">
                     <aside
                       className={`min-h-0 border-b border-white/10 lg:border-b-0 lg:border-r ${selectedPrivateConversationId ? "hidden lg:block" : "block"}`}
@@ -4215,16 +4174,11 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                         }
                         return (
                           <>
-                            <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
-                              <button
-                                type="button"
-                                onClick={() => setSelectedPrivateConversationId(null)}
-                                className="rounded-lg p-2 text-zinc-400 hover:bg-white/[0.06] hover:text-white lg:hidden"
-                                aria-label="Retour à la liste"
-                              >
-                                <ArrowLeft className="size-4" />
-                              </button>
-                              <button
+                            <SubpageHeader
+                              title={conversation.memberName || "Conversation"}
+                              onBack={() => setSelectedPrivateConversationId(null)}
+                              fallbackHref="/app"
+                              rightAction={<button
                                 type="button"
                                 onClick={() =>
                                   setViewedPrivateProfile({
@@ -4238,29 +4192,8 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                 aria-label="Ouvrir le profil"
                               >
                                 {conversation.memberName?.[0]?.toUpperCase() || "M"}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setViewedPrivateProfile({
-                                    userId: getPrivateConversationParticipantId(conversation),
-                                    name: conversation.memberName,
-                                    email:
-                                      conversation.participantUsername || conversation.memberEmail,
-                                  })
-                                }
-                                className="min-w-0 text-left"
-                              >
-                                <div className="text-sm font-semibold text-white">
-                                  {conversation.memberName}
-                                </div>
-                                <div className="text-[11px] text-zinc-500">
-                                  {activeWorkspaceId === "personnel"
-                                    ? conversation.communityName || conversation.companyId
-                                    : conversation.memberEmail}
-                                </div>
-                              </button>
-                            </div>
+                              </button>}
+                            />
                             <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 sm:p-5">
                               {conversation.messages.map((item, index) => {
                                 const mine =
@@ -4453,13 +4386,11 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           Le workspace ne peut pas s’ouvrir dans ce contexte. Revenez au catalogue
                           et sélectionnez une entreprise avec une offre.
                         </p>
-                        <button
-                          type="button"
-                          onClick={() => setCreatorAppWorkflow(null)}
-                          className="mt-4 rounded-lg border border-white/10 px-4 py-2 text-xs font-semibold text-zinc-300"
-                        >
-                          Retour aux applications
-                        </button>
+                        <BackButton
+                          onBack={() => setCreatorAppWorkflow(null)}
+                          ariaLabel="Retour aux applications"
+                          className="mt-4"
+                        />
                       </div>
                     ) : creatorAppWorkflow.app === "courses" ? (
                       <CreatorCoursesWorkspace

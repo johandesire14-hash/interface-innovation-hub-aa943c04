@@ -95,7 +95,7 @@ describe("navigation catalogue Apps Store vers les workspaces créateur", () => 
     const courseInstallButton = within(courseCard!).getByRole("button", {
       name: "+ Installer sur un business",
     });
-    expect(courseInstallButton).toHaveClass("bg-[#0055ff]", "hover:bg-[#0047d6]");
+    expect(courseInstallButton).toHaveClass("bg-[#00C805]", "hover:bg-[#00C805]");
 
     const filesHeading = screen.getByRole("heading", { name: "Fichiers & Téléchargements" });
     const filesCard = filesHeading.closest<HTMLElement>(".rounded-xl");
@@ -103,7 +103,7 @@ describe("navigation catalogue Apps Store vers les workspaces créateur", () => 
     const filesInstallButton = within(filesCard!).getByRole("button", {
       name: "+ Installer sur un business",
     });
-    expect(filesInstallButton).toHaveClass("bg-[#0055ff]", "hover:bg-[#0047d6]");
+    expect(filesInstallButton).toHaveClass("bg-[#00C805]", "hover:bg-[#00C805]");
   });
 
   it.each([
@@ -165,7 +165,9 @@ describe("navigation catalogue Apps Store vers les workspaces créateur", () => 
         />,
       );
 
-      const backButton = screen.getByRole("button", { name: "Retour à l'accueil" });
+      const backButton = screen.getByRole("button", {
+        name: `Retour à ${app === "telegram" ? "Telegram" : "Discord"}`,
+      });
       expect(
         screen.queryByRole("button", { name: "Retour aux applications" }),
       ).not.toBeInTheDocument();
@@ -188,9 +190,10 @@ describe("navigation catalogue Apps Store vers les workspaces créateur", () => 
 
     fireEvent.click(await screen.findByRole("button", { name: /Ajouter un cours/ }));
     expect(screen.getByRole("heading", { name: "Informations du cours" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Retour à l'accueil" }));
+    fireEvent.click(screen.getByRole("button", { name: "Retour à Créer un cours" }));
 
-    expect(onBack).toHaveBeenCalledOnce();
+    expect(screen.getByRole("heading", { name: "Cours & Formations" })).toBeInTheDocument();
+    expect(onBack).not.toHaveBeenCalled();
   });
 
   it("revient du formulaire Fichiers à l'accueil via le callback parent", () => {
@@ -207,8 +210,8 @@ describe("navigation catalogue Apps Store vers les workspaces créateur", () => 
 
     fireEvent.click(screen.getByRole("button", { name: "Ajouter un fichier" }));
     expect(screen.getByRole("heading", { name: "Ajouter un fichier" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Retour aux fichiers" }));
-    fireEvent.click(screen.getByRole("button", { name: "Retour à l'accueil" }));
+    fireEvent.click(screen.getByRole("button", { name: "Retour à Ajouter un fichier" }));
+    fireEvent.click(screen.getByRole("button", { name: "Retour à Fichiers du produit" }));
 
     expect(onBack).toHaveBeenCalledOnce();
   });
@@ -262,7 +265,7 @@ describe("navigation catalogue Apps Store vers les workspaces créateur", () => 
       />,
     );
     expect(screen.getByRole("heading", { name: "Fichiers du produit" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Retour à l'accueil" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retour à Fichiers du produit" })).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Retour aux applications" }),
     ).not.toBeInTheDocument();
@@ -278,7 +281,7 @@ describe("navigation catalogue Apps Store vers les workspaces créateur", () => 
       />,
     );
     expect(await screen.findByRole("heading", { name: "Cours & Formations" })).toBeInTheDocument();
-    expect(await screen.findByRole("button", { name: "Retour à l'accueil" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Retour à Cours & Formations" })).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Retour aux applications" }),
     ).not.toBeInTheDocument();
@@ -299,7 +302,7 @@ describe("navigation catalogue Apps Store vers les workspaces créateur", () => 
     expect(screen.getByLabelText("Titre du chapitre")).toBeInTheDocument();
     expect(screen.queryByLabelText("Nom du cours")).not.toBeInTheDocument();
     expect(screen.queryByLabelText("Description")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Retour aux informations du cours/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Informations du cours" }));
     expect(screen.getByLabelText("Nom du cours")).toHaveValue("Cours de test");
     expect(screen.getByLabelText("Description")).toHaveValue("Description du cours");
   });

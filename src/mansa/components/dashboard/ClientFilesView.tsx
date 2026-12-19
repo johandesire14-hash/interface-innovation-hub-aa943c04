@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from "react";
 import {
-  ArrowLeft,
   CheckCircle2,
   Download,
   File,
@@ -9,9 +8,10 @@ import {
   Image as ImageIcon,
   Lock,
   Search,
-  X,
 } from "lucide-react";
 import type { CreatorPlatformOffer, EbookResourceItem } from "../../types";
+import { SubpageHeader } from "../common/SubpageHeader";
+import { BackButton } from "../common/BackButton";
 
 interface ClientFile extends EbookResourceItem {
   type?: string;
@@ -68,32 +68,8 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-[75] flex h-[100dvh] w-full flex-col overflow-hidden bg-[#080a0f] text-white animate-in fade-in">
-      <header className="flex shrink-0 items-center justify-between border-b border-white/[0.08] bg-[#0c0f16]/95 px-4 py-3 backdrop-blur sm:px-6">
-        <div className="flex min-w-0 items-center gap-3">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-2 rounded-xl p-2 text-sm font-semibold text-zinc-300 hover:bg-white/[0.06] hover:text-white"
-            aria-label="Retour à l’entreprise"
-          >
-            <ArrowLeft className="size-4" />
-            <span className="hidden sm:inline">Retour</span>
-          </button>
-          <div className="min-w-0">
-            <h1 className="truncate text-sm font-black sm:text-base">Fichiers</h1>
-            <p className="truncate text-[11px] text-zinc-400">{companyName} · Votre bibliothèque</p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={onBack}
-          className="rounded-xl p-2 text-zinc-400 hover:bg-white/10 hover:text-white"
-          aria-label="Fermer"
-        >
-          <X className="size-5" />
-        </button>
-      </header>
+    <div className="fixed inset-0 z-[75] flex min-h-dvh w-full flex-col overflow-hidden bg-[#050505] text-white animate-in fade-in">
+      <SubpageHeader title="Fichiers" onBack={onBack} fallbackHref="/app" />
 
       <main className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
@@ -202,13 +178,11 @@ export const ClientFilesView: React.FC<ClientFilesViewProps> = ({
                     Les fichiers disponibles apparaîtront ici dès qu’ils seront associés à votre
                     accès.
                   </p>
-                  <button
-                    type="button"
-                    onClick={onBack}
-                    className="mt-6 rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-zinc-200 hover:bg-white/5"
-                  >
-                    Retour à l’entreprise
-                  </button>
+                  <BackButton
+                    onBack={onBack}
+                    ariaLabel="Retour à l’entreprise"
+                    className="mx-auto mt-6"
+                  />
                 </div>
               )}
 

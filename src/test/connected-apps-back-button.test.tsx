@@ -33,7 +33,8 @@ vi.mock("@/mansa/services/supabaseProfileService", async (importOriginal) => ({
   fetchPublicCreatorProfileIdentity: fetchPublicCreatorProfileIdentityMock,
 }));
 
-const BAR_BACK = "Retour à la navigation de l’entreprise";
+const DISCORD_BACK = "Retour à Discord";
+const CATALOG_BACK = "Retour à Applications & Intégrations";
 
 const renderOwnerSpace = () =>
   render(
@@ -96,10 +97,9 @@ describe("bouton retour des écrans Telegram et Discord", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Discord" }));
 
-    // L’écran Discord affiche son propre retour libellé ; la barre mobile ne doit
-    // plus ajouter sa flèche au-dessus.
-    expect(screen.getByRole("button", { name: "Retour à l'accueil" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: BAR_BACK })).not.toBeInTheDocument();
+    // L’écran Discord affiche un seul retour via le composant partagé.
+    expect(screen.getByRole("button", { name: DISCORD_BACK })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: CATALOG_BACK })).not.toBeInTheDocument();
   });
 
   it("conserve le retour de la barre sur le catalogue des applications", async () => {
@@ -108,9 +108,9 @@ describe("bouton retour des écrans Telegram et Discord", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Ajouter une application" }));
 
-    // Le catalogue n’a pas de retour à lui : la barre mobile doit rester son seul chemin.
-    expect(screen.getByRole("button", { name: BAR_BACK })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Retour à l'accueil" })).not.toBeInTheDocument();
+    // Le catalogue utilise maintenant le composant partagé comme unique retour.
+    expect(screen.getByRole("button", { name: CATALOG_BACK })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: DISCORD_BACK })).not.toBeInTheDocument();
   });
 });
 
@@ -185,7 +185,7 @@ describe("Fichiers et Cours dans l’espace membre", () => {
 
     // Référence : la page atteinte par le retour de Telegram.
     fireEvent.click(screen.getByRole("button", { name: "Telegram" }));
-    fireEvent.click(screen.getByRole("button", { name: "Retour à l'accueil" }));
+    fireEvent.click(screen.getByRole("button", { name: "Retour à Telegram" }));
     const telegramHome = container.innerHTML;
 
     fireEvent.click(screen.getByRole("button", { name: label }));

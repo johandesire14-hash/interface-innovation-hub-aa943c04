@@ -7,7 +7,6 @@ import {
   Copy,
   RefreshCw,
   Trash2,
-  ChevronLeft,
   Video,
   ExternalLink,
   ShieldCheck,
@@ -32,6 +31,7 @@ import {
 } from "lucide-react";
 import { CustomerPurchasesView } from "./CustomerPurchasesView";
 import { ModalOverlay } from "../common/ModalOverlay";
+import { SubpageHeader } from "../common/SubpageHeader";
 
 // Telegram Logo SVG (Exact match to screenshot)
 export const TelegramIcon: React.FC<{ className?: string }> = ({ className = "size-5" }) => (
@@ -602,21 +602,34 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
       {/* ========================================================================= */}
       {/* FAN / CUSTOMER PURCHASES VIEW ("Vos achats")                              */}
       {/* ========================================================================= */}
-      {subView === "fan_purchases" && <CustomerPurchasesView lang={lang} />}
+      {subView === "fan_purchases" && (
+        <div className="space-y-6 animate-in fade-in duration-200">
+          <SubpageHeader
+            title="Vos achats"
+            onBack={() => {
+              if (onBackToDashboard && initialSubView === "fan_purchases") onBackToDashboard();
+              else setSubView("catalog");
+            }}
+            fallbackHref="/app"
+          />
+          <CustomerPurchasesView lang={lang} />
+        </div>
+      )}
 
       {/* ========================================================================= */}
       {/* 1. VIEW: APP CATALOG / DIRECTORY ("Ajouter une application")             */}
       {/* ========================================================================= */}
       {subView === "catalog" && (
         <div className="space-y-6 animate-in fade-in duration-200">
-          {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Applications & Intégrations
-              </h1>
-            </div>
-          </div>
+          <SubpageHeader
+            title="Applications & Intégrations"
+            onBack={() => {
+              if (onBackToDashboard && initialSubView === "catalog") onBackToDashboard();
+              else if (onBackToDashboard) onBackToDashboard();
+              else setSubView("catalog");
+            }}
+            fallbackHref="/app"
+          />
 
           {/* Connected Apps Highlights Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -784,28 +797,14 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
       {/* ========================================================================= */}
       {subView === "telegram" && (
         <div className="space-y-6 animate-in fade-in duration-200">
-          {/* Top Bar: "< Retour aux applications" (Sans logo dupliqué) */}
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-            <button
-              onClick={() => {
-                if (onBackToDashboard && initialSubView === "telegram") {
-                  onBackToDashboard();
-                } else {
-                  setSubView("catalog");
-                }
-              }}
-              className="flex items-center gap-2 text-zinc-300 hover:text-white transition-colors cursor-pointer group"
-            >
-              <div className="p-1 rounded-lg hover:bg-white/5 text-zinc-400 group-hover:text-white">
-                <ChevronLeft className="size-5" />
-              </div>
-              <span className="text-sm font-semibold text-zinc-300 group-hover:text-white">
-                {onBackToDashboard && initialSubView === "telegram"
-                  ? "Retour à l'accueil"
-                  : "Retour aux applications"}
-              </span>
-            </button>
-          </div>
+          <SubpageHeader
+            title="Telegram"
+            onBack={() => {
+              if (onBackToDashboard && initialSubView === "telegram") onBackToDashboard();
+              else setSubView("catalog");
+            }}
+            fallbackHref="/app"
+          />
 
           {/* Banner if linked from a product */}
           {activeLinkedProduct && (
@@ -967,23 +966,12 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
       {/* ========================================================================= */}
       {subView === "telegram_wizard" && (
         <div className="space-y-6 max-w-4xl mx-auto animate-in fade-in duration-200">
-          {/* Header Bar */}
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-            <button
-              onClick={() => setSubView("telegram")}
-              className="flex items-center gap-2 text-zinc-300 hover:text-white transition-colors cursor-pointer group"
-            >
-              <div className="p-1 rounded-lg hover:bg-white/5 text-zinc-400 group-hover:text-white">
-                <ChevronLeft className="size-5" />
-              </div>
-              <span className="text-base font-bold text-white">Vérification Telegram</span>
-            </button>
-
-            <span className="text-xs text-zinc-400 font-mono flex items-center gap-1.5">
-              <span className="size-2 rounded-full bg-[#00C805] animate-pulse" />
-              Bot officiel : <strong className="text-white">@MansaAccess_Bot</strong>
-            </span>
-          </div>
+          <SubpageHeader
+            title="Vérification Telegram"
+            onBack={() => setSubView("telegram")}
+            fallbackHref="/app"
+            rightAction={<span className="size-2 rounded-full bg-[#00C805]" aria-label="Bot connecté" />}
+          />
 
           {/* Step 1: Add Mansa Bot to your Telegram (Exact match to Screenshot 1) */}
           <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d0e] p-6 space-y-5">
@@ -1167,14 +1155,7 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
             </div>
           </div>
 
-          <div className="flex justify-between items-center pt-2">
-            <button
-              onClick={() => setSubView("telegram")}
-              className="text-xs text-zinc-400 hover:text-white transition-colors cursor-pointer"
-            >
-              ← Retour aux canaux Telegram
-            </button>
-
+          <div className="flex justify-end items-center pt-2">
             {isVerifiedLive && (
               <button
                 onClick={() => setSubView("telegram")}
@@ -1192,28 +1173,14 @@ export const ConnectedAppsView: React.FC<ConnectedAppsViewProps> = ({
       {/* ========================================================================= */}
       {subView === "discord" && (
         <div className="space-y-6 animate-in fade-in duration-200">
-          {/* Top Bar: "< Retour aux applications" (Sans logo dupliqué) */}
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-            <button
-              onClick={() => {
-                if (onBackToDashboard && initialSubView === "discord") {
-                  onBackToDashboard();
-                } else {
-                  setSubView("catalog");
-                }
-              }}
-              className="flex items-center gap-2 text-zinc-300 hover:text-white transition-colors cursor-pointer group"
-            >
-              <div className="p-1 rounded-lg hover:bg-white/5 text-zinc-400 group-hover:text-white">
-                <ChevronLeft className="size-5" />
-              </div>
-              <span className="text-sm font-semibold text-zinc-300 group-hover:text-white">
-                {onBackToDashboard && initialSubView === "discord"
-                  ? "Retour à l'accueil"
-                  : "Retour aux applications"}
-              </span>
-            </button>
-          </div>
+          <SubpageHeader
+            title="Discord"
+            onBack={() => {
+              if (onBackToDashboard && initialSubView === "discord") onBackToDashboard();
+              else setSubView("catalog");
+            }}
+            fallbackHref="/app"
+          />
 
           {/* Banner if linked from a product */}
           {activeLinkedProduct && (
