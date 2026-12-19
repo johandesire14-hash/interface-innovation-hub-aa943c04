@@ -87,6 +87,10 @@ describe("CustomersView local development memberships", () => {
       (await screen.findAllByText("Je n’arrive pas à ouvrir mon espace.")).length,
     ).toBeGreaterThan(0);
     expect(screen.getAllByText("Membre Test").length).toBeGreaterThan(0);
+    expect(screen.queryByLabelText("Écrire un message")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Ouvrir la conversation" }));
+    expect(screen.getByLabelText("Écrire un message")).toBeVisible();
   });
 
   it("opens the member profile and saves a private note from the actions menu", async () => {

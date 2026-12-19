@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Bot, CheckCircle2, Loader2, Settings } from "lucide-react";
+import { CheckCircle2, Settings } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { Company } from "../../types";
 import {
@@ -73,7 +73,7 @@ export const AssistanceView: React.FC<AssistanceViewProps> = ({
       const next = getLocalSupportConversations(companyId);
       setConversations(next);
       setSelectedConversationId((current) =>
-        current && next.some((item) => item.id === current) ? current : next[0]?.id || null,
+        current && next.some((item) => item.id === current) ? current : null,
       );
     };
     const handleStorage = (event: StorageEvent) => {
@@ -132,10 +132,9 @@ export const AssistanceView: React.FC<AssistanceViewProps> = ({
   const settingsContent = isSettingsOpen && isCreator ? (
     <form
       onSubmit={save}
-      className="shrink-0 space-y-3 border-b border-white/10 bg-[#101114] p-4 sm:p-5"
+      className="shrink-0 space-y-3 border-b border-[#222429] bg-[#111214] p-4 sm:p-5"
     >
       <div className="flex items-center gap-2">
-        <Bot className="size-4 text-blue-400" />
         <h2 className="text-sm font-bold text-white">Message automatique</h2>
       </div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -146,10 +145,10 @@ export const AssistanceView: React.FC<AssistanceViewProps> = ({
             onChange={(event) => setMessage(event.target.value)}
             rows={3}
             maxLength={5000}
-            className="mt-1 resize-none rounded-xl border border-white/10 bg-[#0c0d0e] p-3 text-xs text-white outline-none focus:border-[#00C805]"
+            className="mt-1 resize-none rounded-[16px] border border-[#222429] bg-[#111214] p-3 text-base text-white outline-none focus:border-[#00C805]"
           />
         </label>
-        <label className="flex items-center gap-2 rounded-xl border border-white/10 px-3 py-3 text-xs text-zinc-300">
+        <label className="flex items-center gap-2 rounded-xl border border-[#222429] px-3 py-3 text-xs text-zinc-300">
           <input
             type="checkbox"
             checked={enabled}
@@ -163,7 +162,6 @@ export const AssistanceView: React.FC<AssistanceViewProps> = ({
           disabled={isSaving}
           className="ui-btn-primary inline-flex items-center justify-center gap-2 px-4 py-3 text-xs"
         >
-          {isSaving && <Loader2 className="size-3.5 animate-spin" />}
           {isSaving ? "Enregistrement…" : "Enregistrer"}
         </button>
       </div>

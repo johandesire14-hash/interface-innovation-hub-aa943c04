@@ -83,6 +83,7 @@ import { useAuth } from "../context/AuthContext";
 import { SubpageHeader } from "./common/SubpageHeader";
 import { BackButton } from "./common/BackButton";
 import { safeStorage } from "../utils/storage";
+import { retainAvailableConversationSelection } from "../utils/privateConversationSelection";
 import { getUserFacingErrorMessage } from "../utils/userFacingError";
 import { supabase } from "../services/supabase";
 import { deleteOfferFile, uploadOfferFile } from "../services/supabaseStorageService";
@@ -1802,6 +1803,11 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
   // Tab change with skeleton loading transition
   const switchTab = (tab: typeof activeNav) => {
     setIsMobileSidebarOpen(false);
+    if (tab === "messages") {
+      setSelectedPrivateConversationId(null);
+      setViewedPrivateProfile(null);
+      setNewChatInput("");
+    }
 
     // If leaving community without having joined the preview enterprise:
     // "si on la rejoint pas et qu'on quitte la page de l'entreprise elle disparait de 'communauté'"
@@ -1881,9 +1887,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
           setPrivateConversations(next);
           setUnreadMessagesCount(next.reduce((total, item) => total + item.unreadCount, 0));
           setSelectedPrivateConversationId((current) =>
-            current && next.some((conversation) => conversation.id === current)
-              ? current
-              : next[0]?.id || null,
+            retainAvailableConversationSelection(current, next),
           );
         }
       } catch (error) {
@@ -4078,26 +4082,21 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             )}
 
             {/* VIEW: MESSAGES */}
-            {activeNav === "messages" &&
-              (isTabLoading ? (
-                <div className="max-w-3xl mx-auto space-y-5">
-                  <DashboardProductsSkeleton />
-                </div>
-              ) : (
-                <div className="mansa-keyboard-scroll mx-auto flex h-[calc(100dvh-140px)] max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121316]">
+            {activeNav === "messages" && (
+                <div className="mansa-keyboard-scroll mansa-safe-bottom mx-auto flex h-[calc(100dvh-140px)] max-w-6xl flex-col overflow-hidden rounded-[16px] border border-[#222429] bg-[#050505]">
                   <SubpageHeader title="Messages" fallbackHref="/app" />
                   <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[300px_1fr]">
                     <aside
-                      className={`min-h-0 border-b border-white/10 lg:border-b-0 lg:border-r ${selectedPrivateConversationId ? "hidden lg:block" : "block"}`}
+                      className={`min-h-0 border-b border-[#222429] lg:border-b-0 lg:border-r ${selectedPrivateConversationId ? "hidden lg:block" : "block"}`}
                     >
-                      <div className="space-y-2 border-b border-white/10 p-3">
+                      <div className="space-y-2 border-b border-[#222429] p-3">
                         <div className="relative">
                           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
                           <input
                             value={messageSearchQuery}
                             onChange={(event) => setMessageSearchQuery(event.target.value)}
                             placeholder="Rechercher…"
-                            className="w-full rounded-xl border border-white/10 bg-[#0c0d0e] py-2.5 pl-9 pr-3 text-xs text-white outline-none focus:border-[#00C805]"
+                            className="h-10 w-full rounded-[16px] border border-[#222429] bg-[#111214] py-2.5 pl-9 pr-3 text-base text-white outline-none focus:border-[#00C805]"
                           />
                         </div>
                         <select
@@ -4105,7 +4104,8 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           onChange={(event) =>
                             setMessageSortOrder(event.target.value as "recent" | "oldest")
                           }
-                          className="rounded-lg border border-white/10 bg-[#0c0d0e] px-2.5 py-2 text-[11px] text-zinc-300 outline-none"
+                          className="h-10 w-full rounded-[16px] border border-[#222429] bg-[#111214] px-2.5 py-2 text-base text-zinc-300 outline-none focus:border-[#00C805]"
+                          aria-label="Trier les conversations"
                         >
                           <option value="recent">Dernière activité</option>
                           <option value="oldest">Plus ancienne</option>
@@ -4127,9 +4127,9 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                   setViewedPrivateProfile(null);
                                   setSelectedPrivateConversationId(conversation.id);
                                 }}
-                                className={`flex w-full items-start gap-3 border-b border-white/[0.06] p-4 text-left ${selectedPrivateConversationId === conversation.id ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"}`}
+                                className={`flex w-full items-start gap-3 border-b border-[#222429] p-4 text-left ${selectedPrivateConversationId === conversation.id ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"}`}
                               >
-                                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#252830] text-xs font-bold text-white">
+                                <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#222429] bg-[#111214] text-xs font-bold text-white">
                                   {conversation.memberName?.[0]?.toUpperCase() || "M"}
                                 </div>
                                 <div className="min-w-0">
@@ -4188,7 +4188,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                       conversation.participantUsername || conversation.memberEmail,
                                   })
                                 }
-                                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#252830] text-xs font-bold text-white hover:ring-2 hover:ring-[#00C805]/50"
+                                className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#222429] bg-[#111214] text-xs font-bold text-white hover:border-[#00C805]"
                                 aria-label="Ouvrir le profil"
                               >
                                 {conversation.memberName?.[0]?.toUpperCase() || "M"}
@@ -4214,11 +4214,11 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                       className={`flex ${mine ? "justify-end" : "justify-start"}`}
                                     >
                                       <div
-                                        className={`max-w-[82%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${mine ? "bg-[#00C805] text-black" : "bg-white/[0.06] text-zinc-200"}`}
+                                        className={`max-w-[82%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${mine ? "bg-[#00C805] text-[#050505]" : "border border-[#222429] bg-[#111214] text-zinc-200"}`}
                                       >
                                         <div>{item.text}</div>
                                         <div
-                                          className={`mt-1 text-[10px] ${mine ? "text-[#00C805]" : "text-zinc-500"}`}
+                                          className={`mt-1 text-[10px] ${mine ? "text-black/60" : "text-zinc-500"}`}
                                         >
                                           {formatMessageTime(item.time)}
                                         </div>
@@ -4230,7 +4230,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                             </div>
                             <form
                               onSubmit={handleSendMessage}
-                              className="flex shrink-0 gap-2 border-t border-white/10 p-3 sm:p-4"
+                              className="flex shrink-0 gap-2 border-t border-[#222429] p-3 sm:p-4"
                             >
                               <textarea
                                 value={newChatInput}
@@ -4238,7 +4238,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                                 rows={2}
                                 placeholder="Écrire un message…"
                                 enterKeyHint="send"
-                                className="min-w-0 flex-1 resize-none rounded-xl border border-white/10 bg-[#101114] p-3 text-xs text-white outline-none focus:border-[#00C805]"
+                                className="min-w-0 flex-1 resize-none rounded-[16px] border border-[#222429] bg-[#111214] p-3 text-base text-white outline-none focus:border-[#00C805]"
                               />
                               <button
                                 type="submit"
@@ -4254,7 +4254,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                     </main>
                   </div>
                 </div>
-              ))}
+            )}
 
             {/* VIEW: PAIEMENTS */}
             {activeNav === "paiements" &&

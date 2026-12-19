@@ -2086,6 +2086,10 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
   const [accessDeniedToast, setAccessDeniedToast] = useState<string | null>(null);
 
   const [isSupportConversationOpen, setIsSupportConversationOpen] = useState(false);
+  React.useEffect(() => {
+    if (activeTab !== "support") setIsSupportConversationOpen(false);
+  }, [activeTab]);
+
   // Which screen the apps view is showing, so the mobile bar doesn't duplicate its back button.
   const [connectedAppsSubView, setConnectedAppsSubView] = useState<
     "catalog" | "telegram" | "telegram_wizard" | "discord" | "fan_purchases"
@@ -3610,7 +3614,11 @@ export const EnterpriseMemberView: React.FC<EnterpriseMemberViewProps> = ({
                 })),
               },
             ]}
-            selectedConversationId={`${subscription.companyId || subscription.id}:${user?.email || "membre@mansa.app"}`}
+            selectedConversationId={
+              isSupportConversationOpen
+                ? `${subscription.companyId || subscription.id}:${user?.email || "membre@mansa.app"}`
+                : null
+            }
             mobileConversationOpen={isSupportConversationOpen}
             onSelectConversation={(conversationId) =>
               setIsSupportConversationOpen(Boolean(conversationId))

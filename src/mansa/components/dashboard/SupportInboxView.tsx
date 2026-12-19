@@ -111,7 +111,7 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
 
   return (
     <div
-      className={`mansa-support-inbox ${safeAreaClass} mx-auto flex min-h-dvh w-full ${heightClass} max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#050505] animate-in fade-in duration-200`}
+      className={`mansa-support-inbox ${safeAreaClass} mx-auto flex min-h-dvh w-full ${heightClass} max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#222429] bg-[#050505] animate-in fade-in duration-200`}
     >
       <SubpageHeader
         title={heading}
@@ -122,7 +122,7 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
       {settingsContent}
       <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[300px_1fr]">
         <aside
-          className={`min-h-0 border-b border-white/10 lg:border-b-0 lg:border-r ${isConversationOpenOnMobile ? "hidden lg:block" : "block"}`}
+          className={`min-h-0 border-b border-[#222429] lg:border-b-0 lg:border-r ${isConversationOpenOnMobile ? "hidden lg:block" : "block"}`}
         >
           <div className="grid shrink-0 grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] gap-2 p-3">
             <div className="relative">
@@ -131,13 +131,13 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Rechercher…"
-                className="h-10 w-full rounded-[16px] border border-white/10 bg-[#111214] py-2.5 pl-9 pr-3 text-xs text-white outline-none focus:border-[#00C805]"
+                className="h-10 w-full rounded-[16px] border border-[#222429] bg-[#111214] py-2.5 pl-9 pr-3 text-base text-white outline-none focus:border-[#00C805]"
               />
             </div>
             <select
               value={sortOrder}
               onChange={(event) => setSortOrder(event.target.value as "recent" | "oldest")}
-              className="h-10 w-full min-w-0 rounded-[16px] border border-white/10 bg-[#111214] px-2.5 py-2 text-[11px] text-zinc-300 outline-none focus:border-[#00C805]"
+              className="h-10 w-full min-w-0 rounded-[16px] border border-[#222429] bg-[#111214] px-2.5 py-2 text-base text-zinc-300 outline-none focus:border-[#00C805]"
               aria-label="Trier les conversations"
             >
               <option value="recent">Dernière activité</option>
@@ -157,7 +157,7 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
                 return (
                   <div
                     key={conversation.id}
-                    className={`border-b border-white/[0.06] p-4 ${isSelected ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"}`}
+                    className={`border-b border-[#222429] p-4 ${isSelected ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"}`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       {isMember ? (
@@ -229,7 +229,7 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
                       className={`flex ${isOutgoing ? "justify-end" : "justify-start"}`}
                     >
                       <div
-                        className={`max-w-[82%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${isOutgoing ? "bg-[#00C805] text-[#050505]" : "bg-[#111214] text-zinc-200"}`}
+                        className={`max-w-[82%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${isOutgoing ? "bg-[#00C805] text-[#050505]" : "border border-[#222429] bg-[#111214] text-zinc-200"}`}
                       >
                         <div>{item.text}</div>
                         <div
@@ -245,7 +245,7 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
               </div>
               <form
                 onSubmit={handleSend}
-                className={`flex shrink-0 gap-2 border-t border-white/10 p-3 sm:p-4 ${safeArea ? "mansa-safe-bottom" : ""}`}
+                className={`flex shrink-0 gap-2 border-t border-[#222429] p-3 sm:p-4 ${safeArea ? "mansa-safe-bottom" : ""}`}
               >
                 <textarea
                   value={reply}
@@ -253,7 +253,7 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
                   rows={2}
                   placeholder="Écrire un message…"
                   enterKeyHint="send"
-                  className="min-w-0 flex-1 resize-none rounded-xl border border-white/10 bg-[#101114] p-3 text-xs text-white outline-none focus:border-[#00C805]"
+                  className="min-w-0 flex-1 resize-none rounded-[16px] border border-[#222429] bg-[#111214] p-3 text-base text-white outline-none focus:border-[#00C805]"
                   aria-label="Écrire un message"
                 />
                 <button

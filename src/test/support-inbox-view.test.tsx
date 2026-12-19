@@ -38,9 +38,33 @@ describe("SupportInboxView", () => {
       expect(screen.getByPlaceholderText("Rechercher…")).toBeInTheDocument();
       expect(screen.getByLabelText("Trier les conversations")).toBeInTheDocument();
       expect(screen.getByLabelText("Écrire un message")).toBeVisible();
+      expect(screen.getByPlaceholderText("Rechercher…")).toHaveClass("text-base");
+      expect(screen.getByLabelText("Trier les conversations")).toHaveClass("text-base");
+      expect(screen.getByLabelText("Écrire un message")).toHaveClass("text-base");
       expect(screen.getByRole("button", { name: "Envoyer" })).toBeInTheDocument();
     },
   );
+
+  it("affiche d’abord la liste sans conversation sélectionnée", () => {
+    render(
+      <SupportInboxView
+        mode="member"
+        companyName="Entreprise Démo"
+        conversations={[conversation]}
+        selectedConversationId={null}
+        onSelectConversation={vi.fn()}
+        onSendMessage={vi.fn()}
+        mobileConversationOpen={false}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: "Ouvrir la conversation" })).toBeInTheDocument();
+    expect(screen.queryByLabelText("Écrire un message")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retour à Chats de support" })).toHaveClass(
+      "size-9",
+      "rounded-full",
+    );
+  });
 
   it("envoie un message et déclenche le retour côté membre", () => {
     const onSendMessage = vi.fn();
