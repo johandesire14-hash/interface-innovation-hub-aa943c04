@@ -98,13 +98,6 @@ import {
 } from "./ProductCreationStudio";
 import { AfhubLogo } from "./AfhubLogo";
 import { ConfirmActionModal } from "./common/ConfirmActionModal";
-import {
-  Skeleton,
-  DashboardMetricsSkeleton,
-  DashboardProductsSkeleton,
-  DashboardPulseSkeleton,
-  DashboardChartSkeleton,
-} from "./common/Skeleton";
 const PaymentsView = React.lazy(() =>
   import("./dashboard/PaymentsView").then((m) => ({ default: m.PaymentsView })),
 );
@@ -410,12 +403,10 @@ export const CreatorCoursesWorkspace: React.FC<{
     chapters: CourseChapter[];
   };
   const [courses, setCourses] = useState<CreatorCourse[]>([]);
-  const [isLoadingCourses, setIsLoadingCourses] = useState(true);
   const [saveError, setSaveError] = useState<string | null>(null);
   useEffect(() => {
     let cancelled = false;
     const loadCourses = async () => {
-      setIsLoadingCourses(true);
       try {
         const { data, error } = await supabase
           .from("offer_courses")
@@ -450,8 +441,6 @@ export const CreatorCoursesWorkspace: React.FC<{
       } catch (error) {
         if (!cancelled)
           setSaveError(getUserFacingErrorMessage(error, "Impossible de charger les cours."));
-      } finally {
-        if (!cancelled) setIsLoadingCourses(false);
       }
     };
     void loadCourses();
@@ -814,51 +803,47 @@ export const CreatorCoursesWorkspace: React.FC<{
           </p>
         </div>
       </div>
-      {isLoadingCourses ? (
-        <p className="text-sm text-zinc-400">Chargement des cours…</p>
-      ) : (
-        <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <button
-              onClick={startNewCourse}
-              className="flex min-h-44 flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-[#0c0d0e] text-zinc-400 hover:border-[#00C805]/60 hover:text-white"
-            >
-              <span className="mb-3 flex size-12 items-center justify-center rounded-full border border-white/15 text-3xl">
-                +
-              </span>
-              <span className="text-sm font-semibold">Ajouter un cours</span>
-            </button>
-          </div>
-          {linkedProducts.map((product) => {
-            const productCourses = courses.filter((course) => course.offerId === product.id);
-            if (!productCourses.length) return null;
-            return (
-              <section key={product.id} className="space-y-2">
-                <span className="inline-flex rounded-lg border border-[#00C805]/20 bg-[#00C805]/10 px-3 py-1.5 text-[11px] font-semibold text-[#8DF5BC]">
-                  Lié à {product.title || product.name}
-                </span>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {productCourses.map((course) => (
-                    <button
-                      key={course.id}
-                      onClick={() => editCourse(course)}
-                      className="min-h-44 rounded-xl border border-white/10 bg-[#121316] p-4 text-left hover:border-[#00C805]/50"
-                    >
-                      <div className="flex size-10 items-center justify-center rounded-lg bg-[#00C805]/15 text-[#8DF5BC]">
-                        <GraduationCap className="size-5" />
-                      </div>
-                      <div className="mt-5 text-sm font-bold text-white">{course.title}</div>
-                      <div className="mt-1 text-xs text-zinc-500">
-                        {course.chapters.length} chapitre(s)
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
+      <div className="space-y-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <button
+            onClick={startNewCourse}
+            className="flex min-h-44 flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-[#0c0d0e] text-zinc-400 hover:border-[#00C805]/60 hover:text-white"
+          >
+            <span className="mb-3 flex size-12 items-center justify-center rounded-full border border-white/15 text-3xl">
+              +
+            </span>
+            <span className="text-sm font-semibold">Ajouter un cours</span>
+          </button>
         </div>
-      )}
+        {linkedProducts.map((product) => {
+          const productCourses = courses.filter((course) => course.offerId === product.id);
+          if (!productCourses.length) return null;
+          return (
+            <section key={product.id} className="space-y-2">
+              <span className="inline-flex rounded-lg border border-[#00C805]/20 bg-[#00C805]/10 px-3 py-1.5 text-[11px] font-semibold text-[#8DF5BC]">
+                Lié à {product.title || product.name}
+              </span>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {productCourses.map((course) => (
+                  <button
+                    key={course.id}
+                    onClick={() => editCourse(course)}
+                    className="min-h-44 rounded-xl border border-white/10 bg-[#121316] p-4 text-left hover:border-[#00C805]/50"
+                  >
+                    <div className="flex size-10 items-center justify-center rounded-lg bg-[#00C805]/15 text-[#8DF5BC]">
+                      <GraduationCap className="size-5" />
+                    </div>
+                    <div className="mt-5 text-sm font-bold text-white">{course.title}</div>
+                    <div className="mt-1 text-xs text-zinc-500">
+                      {course.chapters.length} chapitre(s)
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 };
@@ -1753,7 +1738,6 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
   } | null>(null);
   const [messageSearchQuery, setMessageSearchQuery] = useState("");
   const [messageSortOrder, setMessageSortOrder] = useState<"recent" | "oldest">("recent");
-  const [isTabLoading, setIsTabLoading] = useState(false);
   const [creatorAppsLoadAttempt, setCreatorAppsLoadAttempt] = useState(0);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [isMemberCheckoutOpen, setIsMemberCheckoutOpen] = useState(false);
@@ -1823,11 +1807,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
     }
 
     if (tab === activeNav) return;
-    setIsTabLoading(true);
     setActiveNav(tab);
-    setTimeout(() => {
-      setIsTabLoading(false);
-    }, 380);
   };
 
   // Sync real-time African pulse feed strictly from real Firestore transactions
@@ -2268,14 +2248,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
               const companyProducts = filterByCompanyId(productsList, creatorCompany.id);
               return (
                 <React.Suspense
-                  fallback={
-                    <div
-                      className="rounded-2xl border border-white/10 bg-[#0c0d0e] p-8 text-center text-sm text-zinc-300"
-                      role="status"
-                    >
-                      Chargement de l’application…
-                    </div>
-                  }
+                  fallback={null}
                 >
                   {app === "courses" ? (
                     <CreatorCoursesWorkspace
@@ -3173,19 +3146,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
             {/* VIEW: ACCUEIL (Exact layout of screenshot) */}
             {activeNav === "accueil" &&
-              (isTabLoading ? (
-                <div className="space-y-6 max-w-[1400px]">
-                  <DashboardMetricsSkeleton />
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div className="lg:col-span-8">
-                      <DashboardChartSkeleton />
-                    </div>
-                    <div className="lg:col-span-4">
-                      <DashboardPulseSkeleton />
-                    </div>
-                  </div>
-                </div>
-              ) : (
+              ((
                 <div
                   id="dashboard-overview"
                   className="dashboard-overview space-y-8 max-w-[1400px]"
@@ -4258,11 +4219,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
             {/* VIEW: PAIEMENTS */}
             {activeNav === "paiements" &&
-              (isTabLoading ? (
-                <div className="max-w-7xl mx-auto space-y-5">
-                  <DashboardProductsSkeleton />
-                </div>
-              ) : (
+              ((
                 <PaymentsView
                   key={activeWorkspaceId}
                   lang={lang}
@@ -4274,11 +4231,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
             {/* VIEW: CLIENTS */}
             {activeNav === "clients" &&
-              (isTabLoading ? (
-                <div className="max-w-7xl mx-auto space-y-5">
-                  <DashboardProductsSkeleton />
-                </div>
-              ) : (
+              ((
                 <CustomersView
                   key={activeWorkspaceId}
                   lang={lang}
@@ -4290,17 +4243,9 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
             {/* VIEW: ASSISTANCE (Chat & Support Membres) */}
             {activeNav === "assistance" &&
-              (isTabLoading ? (
-                <div className="max-w-7xl mx-auto space-y-5">
-                  <DashboardProductsSkeleton />
-                </div>
-              ) : (
+              ((
                 <React.Suspense
-                  fallback={
-                    <div className="max-w-7xl mx-auto space-y-5">
-                      <DashboardProductsSkeleton />
-                    </div>
-                  }
+                  fallback={null}
                 >
                   <AssistanceView
                     key={activeWorkspaceId}
@@ -4315,12 +4260,8 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
             {/* VIEW: PARRAINAGE */}
             {activeNav === "affilies" &&
-              (isTabLoading ? (
-                <div className="max-w-7xl mx-auto space-y-5">
-                  <DashboardProductsSkeleton />
-                </div>
-              ) : activeWorkspaceId !== "personnel" ? (
-                <React.Suspense fallback={<DashboardProductsSkeleton />}>
+              (activeWorkspaceId !== "personnel" ? (
+                <React.Suspense fallback={null}>
                   <CreatorAffiliatesView
                     key={activeWorkspaceId}
                     currency={currency}
@@ -4360,20 +4301,9 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                 }}
               >
                 <React.Suspense
-                  fallback={
-                    <div
-                      className="rounded-2xl border border-white/10 bg-[#0c0d0e] p-8 text-center text-sm text-zinc-300"
-                      role="status"
-                    >
-                      Chargement de l’application…
-                    </div>
-                  }
+                  fallback={null}
                 >
-                  {isTabLoading ? (
-                    <div className="max-w-7xl mx-auto space-y-5">
-                      <DashboardProductsSkeleton />
-                    </div>
-                  ) : creatorAppWorkflow ? (
+                  {creatorAppWorkflow ? (
                     !activeCompany || activeCompany.id !== creatorAppWorkflow.companyId ? (
                       <div
                         className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-6"
@@ -4467,11 +4397,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
             {/* VIEW: TELEGRAM CONNECTED APP & CHANNELS */}
             {activeNav === "telegram_app" &&
-              (isTabLoading ? (
-                <div className="max-w-7xl mx-auto space-y-5">
-                  <DashboardProductsSkeleton />
-                </div>
-              ) : (
+              ((
                 <ConnectedAppsView
                   lang={lang}
                   initialSubView="telegram"
@@ -4488,11 +4414,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
             {/* VIEW: DISCORD CONNECTED APP & SERVERS */}
             {activeNav === "discord_app" &&
-              (isTabLoading ? (
-                <div className="max-w-7xl mx-auto space-y-5">
-                  <DashboardProductsSkeleton />
-                </div>
-              ) : (
+              ((
                 <ConnectedAppsView
                   lang={lang}
                   initialSubView="discord"
@@ -4509,11 +4431,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
             {/* VIEW: DÉCOUVRIR LES AUTRES CRÉATEURS */}
             {activeNav === "decouvrir" &&
-              (isTabLoading ? (
-                <div className="max-w-7xl mx-auto space-y-5">
-                  <DashboardProductsSkeleton />
-                </div>
-              ) : (
+              ((
                 <DiscoverCreatorsView
                   lang={lang}
                   user={user}
@@ -4523,11 +4441,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
             {/* VIEW: PARAMÈTRES DU COMPTE */}
             {activeNav === "parametres_compte" &&
-              (isTabLoading ? (
-                <div className="max-w-7xl mx-auto space-y-5">
-                  <DashboardProductsSkeleton />
-                </div>
-              ) : (
+              ((
                 <SettingsView
                   lang={lang}
                   user={user}
@@ -4545,11 +4459,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
               activeNav === "parametres_boutique" ||
               activeNav === "parametres") &&
               activeCompany &&
-              (isTabLoading ? (
-                <div className="max-w-7xl mx-auto space-y-5">
-                  <DashboardProductsSkeleton />
-                </div>
-              ) : (
+              ((
                 <SettingsView
                   lang={lang}
                   user={user}
@@ -4567,11 +4477,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             {(activeNav === "workforce" ||
               activeNav === "main_doeuvre" ||
               activeNav === "equipe") &&
-              (isTabLoading ? (
-                <div className="max-w-7xl mx-auto space-y-5">
-                  <DashboardProductsSkeleton />
-                </div>
-              ) : (
+              ((
                 <WorkforceView
                   key={activeWorkspaceId}
                   lang={lang}
@@ -4584,11 +4490,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
 
             {/* VIEW: PARTENAIRES & COLLABORATIONS */}
             {(activeNav === "partenaires" || activeNav === "partners") &&
-              (isTabLoading ? (
-                <div className="max-w-7xl mx-auto space-y-5">
-                  <DashboardProductsSkeleton />
-                </div>
-              ) : (
+              ((
                 <PartnersView
                   key={activeWorkspaceId}
                   lang={lang}

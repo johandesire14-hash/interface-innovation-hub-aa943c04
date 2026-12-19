@@ -13,6 +13,19 @@ describe("affiliate public route", () => {
     expect(matches.at(-1)?.routeId).toBe("/affiliate/$code");
   });
 
+  it("does not replace the public page with a loading screen while resolving a link", () => {
+    render(
+      createElement(AffiliateLandingContent, {
+        loading: true,
+        error: "",
+        result: null,
+      }),
+    );
+
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Chargement des informations du produit/i)).not.toBeInTheDocument();
+  });
+
   it("shows creator-set terms, commission and nontechnical purchase guidance", () => {
     render(
       createElement(AffiliateLandingContent, {

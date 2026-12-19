@@ -74,14 +74,7 @@ export function AffiliateLandingContent({
           <Link2 className="size-5" />
           <span className="text-sm font-semibold">Lien affilié Mansa</span>
         </div>
-        {loading ? (
-          <p
-            role="status"
-            className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm text-zinc-300"
-          >
-            Chargement des informations du produit…
-          </p>
-        ) : error ? (
+        {loading ? null : error ? (
           <div
             role="alert"
             className="rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] p-6 text-sm leading-relaxed text-amber-100"
