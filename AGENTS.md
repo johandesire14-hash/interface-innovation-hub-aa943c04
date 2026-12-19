@@ -46,3 +46,28 @@ Les règles ci-dessous décrivent des ressources appartenant au projet. Utilisez
 
 ## Communication with the user
 - Assume the user has no technical or programming background. Explain diagnoses, changes, risks, and next steps in clear everyday language; avoid unexplained technical terms and code-level detail unless the user asks for it.
+
+# Consignes permanentes — Mansa / afhub (Frontend & UX)
+
+## 1. Charte visuelle stricte
+- Fond principal : `#050505` (plein écran, sans coupure ni bande grise visible sous le contenu).
+- Cartes / surfaces : `#111214`, bordures `1px solid #222429`, rayon `16px` sur les cartes internes.
+- Couleur active unique : `#00C805`.
+- Zéro écran de chargement (`loader`), zéro couleur parasite.
+
+## 2. Bouton retour & en-têtes
+- Bouton retour universel (icône seule) : cercle `36px × 36px` (`rounded-full`), fond `#111214`, bordure `1px solid #222429`, chevron gauche `<` blanc fin centré.
+- Remplace toutes les variantes (`← Retour`, flèches pleines, croix `×` de retour) sur l'ensemble du site, en gardant l'historique avec repli vers la route parente.
+- Pas de cadre ou bandeau rectangulaire distinct autour du header : aligner directement sur `#050505` avec `env(safe-area-inset-top)` sans vide noir excessif.
+
+## 3. Ergonomie & plein écran
+- Conteneurs racines en `min-h-dvh` / `h-full` avec fond `#050505` et `padding-bottom` incluant `env(safe-area-inset-bottom)`.
+- Vérifier qu'aucun conteneur parent ne tronque la hauteur ni n'impose un fond gris foncé (notamment sur « Chats de support »).
+
+## 4. Nettoyages UI obligatoires
+- « Fichiers » : ne jamais afficher le compteur `0 fichier` (ni compteur nul) à côté des filtres (Tous, Documents, Autres fichiers).
+- « Cours & Formations » : supprimer la pastille verte / icône étoile (sparkles) au-dessus de « Continuez à progresser ».
+
+## 5. Clôture de tâche
+- Exécuter `npm run build` avant de conclure.
+- Lister les fichiers modifiés et les éléments retirés.
