@@ -113,9 +113,9 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
 
   return (
     <div
-      className={`mansa-support-inbox ${safeAreaClass} mx-auto flex w-full ${heightClass} max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121316] animate-in fade-in duration-200`}
+      className={`mansa-support-inbox ${safeAreaClass} mx-auto flex w-full ${heightClass} max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#050505] animate-in fade-in duration-200`}
     >
-      <header className="flex shrink-0 items-center justify-between border-b border-white/10 bg-[#16171b] px-4 py-3 sm:px-5">
+      <header className="flex shrink-0 items-center justify-between border-b border-white/10 bg-[#050505] px-4 py-3">
         <div className="flex items-center gap-3">
           {onBack && (
             <button
@@ -140,20 +140,20 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
         <aside
           className={`min-h-0 border-b border-white/10 lg:border-b-0 lg:border-r ${isConversationOpenOnMobile ? "hidden lg:block" : "block"}`}
         >
-          <div className="space-y-2 border-b border-white/10 p-3">
+          <div className="grid shrink-0 grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] gap-2 p-3">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
               <input
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Rechercher…"
-                className="w-full rounded-xl border border-white/10 bg-[#0c0d0e] py-2.5 pl-9 pr-3 text-xs text-white outline-none focus:border-[#00C805]"
+                className="h-10 w-full rounded-[16px] border border-white/10 bg-[#111214] py-2.5 pl-9 pr-3 text-xs text-white outline-none focus:border-[#00C805]"
               />
             </div>
             <select
               value={sortOrder}
               onChange={(event) => setSortOrder(event.target.value as "recent" | "oldest")}
-              className="rounded-lg border border-white/10 bg-[#0c0d0e] px-2.5 py-2 text-[11px] text-zinc-300 outline-none"
+              className="h-10 w-full min-w-0 rounded-[16px] border border-white/10 bg-[#111214] px-2.5 py-2 text-[11px] text-zinc-300 outline-none focus:border-[#00C805]"
               aria-label="Trier les conversations"
             >
               <option value="recent">Dernière activité</option>
@@ -162,10 +162,9 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
           </div>
           <div className="max-h-56 overflow-y-auto lg:max-h-none">
             {visibleConversations.length === 0 ? (
-              <div className="p-5 text-xs leading-relaxed text-zinc-500">
-                {isPersonal
-                  ? "Vos demandes d’assistance apparaîtront ici."
-                  : "Les demandes des membres apparaîtront ici."}
+              <div className="flex min-h-0 items-center justify-center gap-2 px-4 py-8 text-center text-xs text-zinc-500">
+                <MessageSquare className="size-4 shrink-0 text-zinc-600" aria-hidden="true" />
+                <span>Aucune demande pour le moment.</span>
               </div>
             ) : (
               visibleConversations.map((conversation) => {
@@ -267,11 +266,11 @@ export const SupportInboxView: React.FC<SupportInboxViewProps> = ({
                       className={`flex ${isOutgoing ? "justify-end" : "justify-start"}`}
                     >
                       <div
-                        className={`max-w-[82%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${isOutgoing ? "bg-blue-500 text-white" : "bg-white/[0.06] text-zinc-200"}`}
+                        className={`max-w-[82%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${isOutgoing ? "bg-[#00C805] text-[#050505]" : "bg-[#111214] text-zinc-200"}`}
                       >
                         <div>{item.text}</div>
                         <div
-                          className={`mt-1 text-[10px] ${isOutgoing ? "text-blue-100" : "text-zinc-500"}`}
+                          className={`mt-1 text-[10px] ${isOutgoing ? "text-black/60" : "text-zinc-500"}`}
                         >
                           {formatMessageTime(item.time)}
                         </div>
